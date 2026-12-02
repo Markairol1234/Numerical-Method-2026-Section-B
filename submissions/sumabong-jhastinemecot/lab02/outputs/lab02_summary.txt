@@ -1,0 +1,29 @@
+Student: SUMABONG, JHASTINE MECOT
+Section: BSCE - 3H
+Activity: Numerical Methods Lab 02 — Reservoir Stage Analysis
+Number of valid readings: 288
+Observation start: 2026-07-21 00:00:00 PHT
+Observation end: 2026-07-23 23:45:00 PHT
+Elapsed time: 71.7500 h
+Sampling interval (median): 0.2500 h
+Depth range: 14.1800 to 21.1400 m
+Maximum first derivative: 0.96000000 m/h at t = 29.2500 h
+Second derivative interpretation: The computed second derivative changes sign near 0.500 h; this indicates a change in the trend of the rate of stage change.
+Model: h(t) = c + a / (1 + exp(-k(t - t0)))
+Initial parameter estimates were derived from the observed minimum, range, midpoint level, and observation duration.
+Fitting method: scipy.optimize.curve_fit, Levenberg-Marquardt (method='lm')
+SSE: 42.4125368776
+SST: 2034.0779413194
+R-squared: 0.9791490110
+Standard error of estimate: 0.38644523 m
+Degrees of freedom: 284
+Area under fitted curve (adaptive quadrature): 1260.9238782984 m·h
+Area under fitted curve (trapezoidal cross-check): 1260.9238782984 m·h
+Parameter estimates:
+  c (lower asymptote): 14.37753257 | SE=0.0379047 | t=379.308 | p=0
+  a (amplitude): 5.513908406 | SE=0.0499415 | t=110.407 | p=2.62566e-235
+  k (rate, 1/h): 0.8555037941 | SE=0.0624696 | t=13.6947 | p=4.01508e-33
+  t0 (inflection time, h): 30.15773919 | SE=0.0978377 | t=308.243 | p=0
+
+Data handling note: timestamps were reconstructed from the workbook's Date and Time fields.
+The workbook's original Timestamp column was not used because it did not agree with Date + Time.
