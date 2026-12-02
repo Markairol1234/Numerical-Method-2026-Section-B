@@ -1,0 +1,10 @@
+Python     : 3.13.5
+NumPy      : 2.3.5
+SciPy      : 1.17.0
+Matplotlib : 3.10.8
+
+mean of sin(x) over one period : 0.0
+integral of sin(x) from 0 to pi : 2.0 (exact value 2)
+
+figure written to figures/lab00_check.png
+PLATFORM READY.
