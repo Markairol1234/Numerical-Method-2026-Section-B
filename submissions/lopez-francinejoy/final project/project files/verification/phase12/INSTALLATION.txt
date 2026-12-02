@@ -1,0 +1,24 @@
+Phase 11 candidate: 882 ZIP entries and 881 SHA-256 payloads verified before extraction and again from extracted files.
+Extraction path with spaces: C:\Users\lowelle\AppData\Local\Temp\Forth Bridge Phase 12 9zuvrogo\Forth_Bridge_Project
+Fresh environment created with Python 3.14.7 and installed using python -m pip install -r requirements.txt PyOpenGL==3.1.10 pyqtgraph==0.14.0.
+Pinned PyQt6 6.10.2 and all required import symbols were checked before application replay.
+Python 3.14.7
+No broken requirements found.
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+PyOpenGL==3.1.10
+pyparsing==3.3.3
+PyQt6==6.10.2
+PyQt6-Qt6==6.10.2
+PyQt6_sip==13.13.1
+pyqtgraph==0.14.0
+python-dateutil==4.0.0
+scipy==1.18.1
+tzdata==2026.6

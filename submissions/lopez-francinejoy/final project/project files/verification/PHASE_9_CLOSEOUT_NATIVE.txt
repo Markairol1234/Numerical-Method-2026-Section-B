@@ -1,0 +1,11 @@
+DPR 1.25: OpenGL picks ['M1266', 'M2'], modeless reuse, empty-space fit and drag passed.
+PDF provenance, pages and three full-precision member CSV values verified.
+DPR 1.25: Matplotlib Model with Results axial overlay opened M1; eight plots, 3 columns, stale clearing passed.
+DPR 1: OpenGL picks ['M1266', 'M2'], modeless reuse, empty-space fit and drag passed.
+DPR 1: Matplotlib Model with Results axial overlay opened M1; eight plots, 3 columns, stale clearing passed.
+DPR 1.5: OpenGL picks ['M1267', 'M2'], modeless reuse, empty-space fit and drag passed.
+DPR 1.5: Matplotlib Model with Results axial overlay opened M1; eight plots, 3 columns, stale clearing passed.
+DPR 2: OpenGL picks ['M1267', 'M2'], modeless reuse, empty-space fit and drag passed.
+DPR 2: Matplotlib Model with Results axial overlay opened M1; eight plots, 2 columns, stale clearing passed.
+
+Verified selected item index and member ID after direct picking at every measured scale. All six final PDF render hashes matched the visually inspected pages.

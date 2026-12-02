@@ -1,0 +1,5 @@
+35 equilibrium passes
+M1 C1 moment_y_kNm: 18.929208667 at 17.13 m
+M1 C1 moment_z_kNm: 221.834387709 at 11.8034577632 m
+54-page report with confirmed professor; three exactly matched CSV companions
+pid=17036 state=solved exit=0 close_elapsed=3.0057s

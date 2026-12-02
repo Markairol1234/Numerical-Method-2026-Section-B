@@ -1,0 +1,8 @@
+Qt scaling 1.0 available PyQt6.QtCore.QSize(1920, 1020)
+  Checks viewport 740 × 295 logical pixels
+Qt scaling 1.25 available PyQt6.QtCore.QSize(1536, 816)
+  Checks viewport 740 × 288 logical pixels
+Qt scaling 1.5 available PyQt6.QtCore.QSize(1280, 680)
+  Checks viewport 740 × 288 logical pixels
+Qt scaling 2.0 available PyQt6.QtCore.QSize(960, 510)
+  Checks viewport 740 × 224 logical pixels

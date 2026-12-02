@@ -1,0 +1,4 @@
+pid=18260 state=pending exit=0 close_elapsed=2.9057s
+pid=30760 state=failed exit=0 close_elapsed=0.0555s
+35 equilibrium passes
+pid=8572 state=repeat exit=0 close_elapsed=0.2078s

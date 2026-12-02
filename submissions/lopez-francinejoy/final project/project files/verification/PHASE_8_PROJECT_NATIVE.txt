@@ -1,0 +1,3 @@
+Ribbon Open Project performed detached A/B/A dispatch with PIDs [19884, 9864, 21780].
+Three 861-row exports had scoped project, case, and analysis identities and identical A replay; original inputs matched.
+Each detached app used a valid OpenGL Model viewport and its own project geometry and empty initial selection.

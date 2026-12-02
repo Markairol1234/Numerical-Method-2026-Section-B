@@ -1,0 +1,8 @@
+66 application, input, test and dependency/launcher files match the accepted Git blobs.
+Both poster originals, both protected PDFs, three protected CSVs and both predecessor ZIPs matched.
+Poster PNG: (9933, 7015) (299.9994, 299.9994)
+C1 rows 861 N860 FY 44927.99839879717 N143 UY -0.32545305634168037
+Accepted and clean replay calculation reports match extracted text on pages (17, 19, 22, 23, 29, 40)
+documentation\user_manual\Forth_Bridge_User_Manual.pdf 9
+documentation\poster\Forth_Bridge_A1_Poster.pdf 1
+verification\phase10_5_label_correction\Drawing-Set.pdf 5

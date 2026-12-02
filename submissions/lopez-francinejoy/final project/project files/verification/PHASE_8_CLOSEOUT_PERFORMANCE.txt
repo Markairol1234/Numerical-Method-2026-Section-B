@@ -1,0 +1,4 @@
+Matplotlib | Wireframe | C2 | DPR 1.25 | viewport 969x334 logical px | 24 updates p50/p95 [569.41 795.28] ms | no rebuilds
+OpenGL | Wireframe | C2 | DPR 1.25 | viewport 969x334 logical px | 24 updates p50/p95 [13.87 25.59] ms | no rebuilds
+Matplotlib | Rendered | C2 | DPR 1.25 | viewport 969x334 logical px | 24 updates p50/p95 [469.13 726.8 ] ms | no rebuilds
+OpenGL | Rendered | C2 | DPR 1.25 | viewport 969x334 logical px | 24 updates p50/p95 [13.92 16.84] ms | no rebuilds

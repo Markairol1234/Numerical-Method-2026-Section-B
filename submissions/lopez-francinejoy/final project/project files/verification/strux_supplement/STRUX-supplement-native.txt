@@ -1,0 +1,3 @@
+PyQt6.QtCore.QSize(1450, 844) 1.25 118 11 417 PyQt6.QtCore.QSize(119, 24) PyQt6.QtCore.QSize(119, 24)
+Light OpenGL selection, zoom and deselection passed
+Dark Matplotlib selection, zoom and deselection passed

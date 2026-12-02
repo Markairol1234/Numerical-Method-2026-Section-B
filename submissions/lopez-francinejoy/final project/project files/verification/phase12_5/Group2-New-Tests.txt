@@ -1,0 +1,12 @@
+test_project_search_routes_through_shared_selection (test_phase_12_5_usability.UsabilityTests.test_project_search_routes_through_shared_selection) ... ok
+test_explicit_zero_is_stored_but_not_numerically_nonzero (test_phase_12_5_inspection.InspectionTests.test_explicit_zero_is_stored_but_not_numerically_nonzero) ... ok
+test_two_node_frame_equation_inventory_and_stale_filter (test_phase_12_5_inspection.InspectionTests.test_two_node_frame_equation_inventory_and_stale_filter) ... ok
+test_saved_validation_flags_draft_and_interrupted_save (test_phase_12_5_summary.SummaryTests.test_saved_validation_flags_draft_and_interrupted_save) ... ok
+test_signed_member_extrema_use_correct_station_and_side (test_phase_12_5_summary.SummaryTests.test_signed_member_extrema_use_correct_station_and_side) ... ok
+test_verified_rows_and_export_precision (test_phase_12_5_benchmarks.BenchmarkPresentationTests.test_verified_rows_and_export_precision) ... ok
+test_walkthrough_uses_production_matrices_and_accepted_references (test_phase_12_5_benchmarks.BenchmarkPresentationTests.test_walkthrough_uses_production_matrices_and_accepted_references) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.148s
+
+OK

@@ -1,0 +1,7 @@
+# Phase 3 pre-implementation audit
+
+The baseline was phase-2.5-torsion-closeout at 7dac5aecf70be39a3894297c0f4eb90acd783464. Its verified 134-file software archive and the all-refs preimplementation bundle preserve it. The baseline ran 167 tests, 548 benchmark checks, and matched all 2,410,434 full-model comparison values.
+
+Before Phase 3, the six CSVs and the FORTH_BRIDGE_MODEL_DATA directory defined a process-local project. bridge_core imported the model once, and bridge_app, bridge_render, gl_viewer, bridge_results, and report modules consumed it through module imports or call arguments. The existing pick-and-save assignment workflow validated a single candidate file. The node writer already reversed the solver/file coordinate transform. Fresh Qt processes already served alternate windows. There was no table editor, load settings persistence, draft lifecycle, or recoverable multi-file transaction.
+
+Solver arrays assumed node IDs were consecutive. The default geometry fits that convention but editing an unreferenced interior node would break the assumption. Phase 3 assigns each node a separate sorted vector slot while preserving all public IDs and original array ordering. Wind and seismic depend on actual bridge deck groups and upper-node geometry; model-only projects do not receive these named bridge loads. Standalone report prose now uses the active parameters rather than baseline numbers.

@@ -1,0 +1,2 @@
+F1 and Escape, editor arrow/Backspace/Delete, Tab and Shift+Tab passed.
+Fresh docks, five tabs, counts, collapsed ribbon restore, selection, offscreen floating recovery and reset passed.

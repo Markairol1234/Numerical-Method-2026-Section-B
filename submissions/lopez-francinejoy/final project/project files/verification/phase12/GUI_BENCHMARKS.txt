@@ -1,0 +1,4 @@
+GUI benchmark relative tolerance (%) 1e-06
+{'benchmark': 'Independent cantilever; 10 kN tip load', 'actual_m': 0.008888888888888889, 'reference_m': 0.008888888888888889, 'absolute_error_m': 0.0, 'relative_error_pct': 0.0, 'ok': True, 'error': None}
+{'benchmark': 'Independent simply supported beam; 3 kN/m UDL', 'actual_m': 0.00041666666666666675, 'reference_m': 0.0004166666666666667, 'absolute_error_m': 5.421010862427522e-20, 'relative_error_pct': 1.3010426069826053e-14, 'ok': True, 'error': None}
+{'benchmark': '3-member pinned-base portal; 1 kN lateral top load', 'actual_m': 1.5811447811447825e-07, 'reference_m': 1.5811447811447817e-07, 'absolute_error_m': 7.940933880509066e-23, 'relative_error_pct': 5.022268659521278e-14, 'ok': True, 'error': None}

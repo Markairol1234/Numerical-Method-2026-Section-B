@@ -1,0 +1,124 @@
+{
+  "reference": {
+    "project": "C:\\Projects\\Forth_Bridge_Project\\model_data",
+    "model_revision": "f53c10691d9483c8af8c3f63b691064dce3956c84d773c066e6693080bba13bd",
+    "analysis_revision": "62f6bc3859f5b6daa372b567d58f62c99c73607f80513d63e074437aaa883e06",
+    "validity": "current"
+  },
+  "inventory": [
+    861,
+    2008,
+    16,
+    1,
+    14
+  ],
+  "cases": 9,
+  "defined_combinations": 30,
+  "executed_combinations": 26,
+  "equilibrium_passed": 35,
+  "dofs": [
+    5166,
+    48,
+    5118
+  ],
+  "full": [
+    [
+      5166,
+      5166
+    ],
+    93318,
+    93318
+  ],
+  "reduced": [
+    [
+      5118,
+      5118
+    ],
+    92606,
+    92606
+  ],
+  "c1": {
+    "backward": 8.629350290290631e-18,
+    "force": 1.8823424939738965e-09,
+    "moment": 1.085482993756718e-06,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "uy_n143": -0.32545305634168037,
+    "fy_n860": 44927.99839879717,
+    "m1_mz": {
+      "component": "moment_z_kNm",
+      "extremum": "max",
+      "signed_value": 221.83438770880298,
+      "station_m": 11.803457763166616,
+      "side": "",
+      "method": "critical stations and one-sided limits"
+    },
+    "m1_vy": {
+      "component": "shear_y_kN",
+      "extremum": "min",
+      "signed_value": -72.70929982110636,
+      "station_m": 0.0,
+      "side": "",
+      "method": "critical stations and one-sided limits"
+    },
+    "m1602_t": {
+      "component": "torsion_kNm",
+      "extremum": "min",
+      "signed_value": -1343.4385001040157,
+      "station_m": 0.0,
+      "side": "",
+      "method": "critical stations and one-sided limits"
+    }
+  },
+  "peak": [
+    1.1233110231124556e-17,
+    2.6160805771233966e-08,
+    1.7577909841484395e-05
+  ],
+  "takeoff": 427546.6197201484,
+  "report_pages": {
+    "Method, limitations and references": 3,
+    "Validation and diagnostics": 16,
+    "Governing member force envelopes": 29,
+    "S-05 Representative analytical section": 54
+  },
+  "report_page_count": 54,
+  "changed_pages": [
+    3,
+    16,
+    17
+  ],
+  "model_inputs": {
+    "materials.csv": "22b02e521dd8492e620a532bd0aab03598e24dea3596486c926acc2d95a6b5d7",
+    "members.csv": "5013a94f15c0b76873266b5527193e54447ff813821d2e3d0c37e2dbc9ea29a2",
+    "nodes.csv": "bc5ae1a0bea2174f2a5af0e6f2c67270461817b3ce8f6e4692db4767d2a47652",
+    "sections.csv": "46709befb7c4dc0c97d5ae6aa4ba6b726a8db362d09c7873e3fa76d8f132aa41",
+    "supports.csv": "2cf0db6b82561a8cb521290b1d11de494102cf6bfc894451f063b0941e70c5a1",
+    "visual_context.csv": "521fbdb2996bbf740deb2ebabb32c55c830abc2d012768883dc08f004f79ed30"
+  },
+  "publication_assets": {
+    "regression": "verification/phase12_5/Group4B-Regression.txt",
+    "benchmarks": "verification/phase12_5/Group4B-Independent-Benchmarks.csv",
+    "application_capture": "verification/phase12_5/Group4B-Model-Viewport.png",
+    "calculation_report": "verification/phase12_5/Group4B-Report/Academic-Calculation-Report.pdf",
+    "deformation_figure": "documentation/poster/assets/C1-deformation.png",
+    "member_figure": "documentation/poster/assets/C1-M1-Mz.png"
+  },
+  "poster_figures": {
+    "deformation": {
+      "path": "documentation/poster/assets/C1-deformation.png",
+      "sha256": "48eaf898d59db1cb839027a66cd747f03da1ce7ed44f5bf300b753cb9c424194",
+      "scope": "case 1",
+      "scale": 156.7
+    },
+    "member_force": {
+      "path": "documentation/poster/assets/C1-M1-Mz.png",
+      "sha256": "c72643c2b321f9f6d3ec69ef0735ef6af21e1fb40a5ca9137340f619998d9571",
+      "scope": "case 1",
+      "scale": null
+    }
+  }
+}

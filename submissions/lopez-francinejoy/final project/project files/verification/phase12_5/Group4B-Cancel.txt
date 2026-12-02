@@ -1,0 +1,2 @@
+Benchmark cancellation reaped the child process before normal app close
+pid=33440 state=cancel-job exit=0 close_elapsed=0.0570s

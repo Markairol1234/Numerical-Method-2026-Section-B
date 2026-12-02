@@ -1,0 +1,14 @@
+test_project_search_routes_through_shared_selection (test_phase_12_5_usability.UsabilityTests.test_project_search_routes_through_shared_selection) ... ok
+test_editor_focus_suppresses_viewport_and_analysis_shortcuts (test_phase_7_commands.Phase7CommandTests.test_editor_focus_suppresses_viewport_and_analysis_shortcuts) ... ok
+test_filtered_edit_maps_to_original_identity_and_bad_bulk_paste_is_rejected (test_phase_7_commands.Phase7CommandTests.test_filtered_edit_maps_to_original_identity_and_bad_bulk_paste_is_rejected) ... ok
+test_hidden_menu_preserves_commands_and_collapsed_ribbon_recovery (test_phase_7_commands.Phase7CommandTests.test_hidden_menu_preserves_commands_and_collapsed_ribbon_recovery) ... ok
+test_local_icons_render (test_phase_7_commands.Phase7CommandTests.test_local_icons_render) ... ok
+test_read_only_combo_and_table_keep_keyboard_context (test_phase_7_commands.Phase7CommandTests.test_read_only_combo_and_table_keep_keyboard_context) ... ok
+test_run_and_fullscreen_share_keyboard_actions (test_phase_7_commands.Phase7CommandTests.test_run_and_fullscreen_share_keyboard_actions) ... ok
+test_spreadsheet_routes_and_numeric_identity (test_phase_7_commands.Phase7CommandTests.test_spreadsheet_routes_and_numeric_identity) ... ok
+test_transaction_uses_original_schema_and_rolls_back_invalid_paste (test_phase_7_commands.Phase7CommandTests.test_transaction_uses_original_schema_and_rolls_back_invalid_paste) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 34.268s
+
+OK

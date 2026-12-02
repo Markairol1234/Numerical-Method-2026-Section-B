@@ -1,0 +1,2 @@
+Model command overflow maximum: 1018
+Eight ribbon categories, five workspaces, routed editor, Explorer selection, proxy sort/filter, clipboard copy and validated draft paste passed.

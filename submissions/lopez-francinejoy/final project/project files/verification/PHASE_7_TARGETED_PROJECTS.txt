@@ -1,0 +1,2 @@
+Ribbon Open Project performed detached A/B/A dispatch with PIDs [57820, 43076, 54876].
+Three 861-row exports had scoped project, case, and analysis identities and identical A replay; original inputs matched.

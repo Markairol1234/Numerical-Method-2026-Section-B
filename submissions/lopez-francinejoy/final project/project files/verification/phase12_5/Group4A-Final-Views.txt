@@ -1,0 +1,4 @@
+All seven selectable benchmark load patterns use their captured fixture and restrained DOFs.
+All four matrix choices have correct dimensions and readable frozen DOF headers. Qt DPR 1.25
+All seven selectable benchmark load patterns use their captured fixture and restrained DOFs.
+All four matrix choices have correct dimensions and readable frozen DOF headers. Qt DPR 2.0

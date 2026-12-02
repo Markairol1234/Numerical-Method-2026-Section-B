@@ -1,0 +1,11 @@
+Same PNG SHA256 across two generations: EF8C3BA18D1A0071C842A621B275AE2F7BCBA6B033ABA9543DF5015516AE8492
+documentation/poster/Forth_Bridge_A1_Poster.pdf — 1 pages; confirmed academic credits; SHA-256 51302525e3736469b9a963893cdb1782bd6538523a370070b28030c567f8e82b
+documentation/user_manual/Forth_Bridge_User_Manual.pdf — 11 pages; confirmed academic credits; SHA-256 2fd7342cdb5019d404cded51f38d1951f972db817d002a8a1a34e00bb11a4147
+documentation/validation/Forth_Bridge_Validation_Report.pdf — 6 pages; confirmed academic credits; SHA-256 2aafbcd91c4730bef9e3cddfc1e374702497722b2813bc75485ec350c04b5f5a
+verification/phase12_5/Group4A-Report/Academic-Calculation-Report.pdf — 52 pages; confirmed academic credits; SHA-256 5d066ef768cf0afa2297dfac412c07d3469a8d12a07d76c196028313d244d85d
+A1 raster (9933, 7015), DPI (299.9994, 299.9994); SHA-256 ef8c3ba18d1a0071c842a621b275ae2f7bcba6b033aba9543df5015516ae8492
+All three calculation companion CSVs remain byte-identical to Group 1.
+Pages:           1
+Page size:       2383.94 x 1683.78 pts (A1)
+Recovered original pdf matches Git blob d9e5b6847d1b9410717a23a710b63e9095c86d9c
+Recovered original png matches Git blob 341ef283b38f01d2527380ef4365f24cb1b07fae

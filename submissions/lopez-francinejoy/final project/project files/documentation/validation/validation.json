@@ -1,0 +1,165 @@
+{
+  "academic_cover": true,
+  "title": "Forth Bridge Validation Report",
+  "series": "Consolidated validation report",
+  "output": "Forth_Bridge_Validation_Report.pdf",
+  "pages": [
+    {
+      "title": "01  Scope and evidence",
+      "intro": "Academic validation of Forth Bridge Structural Analysis Software",
+      "sections": [
+        [
+          "Document basis",
+          "Phase 12.5 Group 4B on Windows, Python 3.14.7 x64, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, PyQt6 6.10.2, PyOpenGL 3.1.10 and pyqtgraph 0.14.0."
+        ],
+        [
+          "Reference bridge",
+          "861 nodes, 2,008 members, 16 supports, one provisional nominal steel material and 14 sections. The bounding dimensions are 1,457.200 m (X), 107.000 m (vertical Y) and 37.920 m (transverse Z) in solver coordinates. File coordinates store vertical as Z."
+        ],
+        [
+          "Formulation",
+          "The linear elastic Euler–Bernoulli frame uses 12 DOFs per element. Transform local stiffness and equivalent loads, assemble the sparse system, apply boundary conditions and solve via SuperLU. Recover global motion and reactions and signed local station actions."
+        ],
+        [
+          "Three forms of evidence",
+          "An independent numerical or closed-form fixture provides an external expectation for the idealized system. Equilibrium checks consistency of the assembled forces and moments. Exact regression compares unchanged software responses against a prior accepted snapshot."
+        ],
+        [
+          "Read the report",
+          "02 Independent beams · 03 Independent portal frames · 04 Reference bridge verification · 05 Evidence lineage and integration · 06 Interpretation and limits."
+        ]
+      ]
+    },
+    {
+      "title": "02  Independent beam checks",
+      "intro": "Closed-form Euler-Bernoulli references · values retain direction where applicable",
+      "sections": [
+        [
+          "Common beam properties",
+          "E = 200,000 MPa, G = 80,000 MPa, A = 0.02 m², Iy = 6.0e-5 m⁴, Iz = 1.2e-4 m⁴ and J = 9.0e-5 m⁴ in the isolated fixtures. Global Y loads bend about local z. Fixture length 4 m."
+        ],
+        [
+          "Cantilever in the Y direction",
+          "Fixed root and free tip, with +10 kN at the tip. PL³/(3EIz) = +0.008888888889 m. Computed +0.008888888889 m, absolute and relative error 0, pass. Root FY = −10 kN exactly. Root MZ and I-end moment: expected −40 kN·m, computed −39.99999999999999 kN·m, absolute error 7.105e-15 kN·m and relative error 1.776e-16."
+        ],
+        [
+          "Simply supported beam in the Y direction",
+          "Two 2-m elements, pin and roller idealization with out-of-plane translations restrained at the ends and a twist restraint at I. Uniform 3 kN/m downward. −5wL⁴/(384EIz) = −0.0004166666666666667 m, computed −0.00041666666666666675 m. Absolute error 5.421e-20 m and relative error 1.301e-16, pass. RY = +6 kN each, peak moment magnitude = 6 kN·m. Both exact for the reported sample."
+        ],
+        [
+          "Criteria and refinement",
+          "The expanded runner uses |computed − reference| ≤ atol + 1e-9 × |reference|. atol is 1e-11 m/rad or 1e-8 kN/kN·m. Near zero use the absolute criterion. The recorded fixture family includes 2/4/8 divisions for simple beams and 1/2/4/8 for cantilevers in both bending directions. Instructor acceptance of the tolerances is pending."
+        ],
+        [
+          "Evidence records",
+          "Current Group4A-Independent-Benchmarks.csv rows cantilever-Y-1-1 and simple-Y-2-2. The independent run covers 216 cantilever checks and 120 simply supported beam checks. The session GUI fixtures use their own relative percent tolerance."
+        ]
+      ]
+    },
+    {
+      "title": "03  Independent portal checks",
+      "intro": "The GUI pinned portal and expanded fixed-base portal are distinct fixtures.",
+      "sections": [
+        [
+          "GUI lateral benchmark",
+          "Two 4 m columns and a 6 m beam in global X–Y, pin translations at the bases and constrain out-of-plane DOFs. Apply +1 kN global X at the right top. The accepted fixture uses nominal E = 200,000 MPa and MAIN_TOWER_LEG properties A = 0.6 m², Iy = Iz = 0.8 m⁴. The independent planar axial/bending matrix solves the same restrained planar system."
+        ],
+        [
+          "GUI comparison",
+          "Right-top UX: reference 1.5811447811447817e-7 m, computed 1.5811447811447825e-7 m. Absolute error 7.941e-23 m and relative error 5.022e-14 percent. Passed the GUI limit of 1e-6 percent."
+        ],
+        [
+          "Expanded fixed-base portal",
+          "Two 3 m columns and a 5 m beam, with the isolated beam material and section from page 02. Fixed bases. The lateral fixture applies +12 kN X at the right top. The separate gravity fixture applies −8 kN Y at each top node. Independent dense planar energy integration supplies displacements, support reactions and local member actions for matched restraints and axes."
+        ],
+        [
+          "Lateral comparisons",
+          "N3 DX: reference 0.0015415771816442232 m, computed 0.0015415771816442345 m, absolute error 1.128e-17 m, relative error 7.314e-15. N1 support FX: −5.989393781844589 vs −5.989393781844631 kN, absolute error 4.263e-14 kN, relative error 7.118e-15. M2 I-end bending: −7.887879725244063 vs −7.887879725244121 kN·m, absolute error 5.773e-14 kN·m, relative error 7.319e-15. All pass the expanded criteria on page 02."
+        ],
+        [
+          "Evidence records",
+          "Group4A-Independent-Benchmarks.csv records 68 fixed-base portal checks. The three displayed families contribute 404 of the 548 expanded checks. The other 144 cover axial, torsional and thermal responses."
+        ]
+      ]
+    },
+    {
+      "title": "04  Reference bridge verification",
+      "intro": "Global and joint residuals, load transfer and response recovery",
+      "sections": [
+        [
+          "Scenario coverage",
+          "Nine basic cases and 26 default executed combinations give 35 scenarios. Thirty combinations are configured. The isolated historical audit also solved all 30 combinations. Sign, case ID, member station and left/right limits are retained. The calculation-report sample scopes its result tables to the nine basic cases."
+        ],
+        [
+          "Equilibrium",
+          "All 35 executed default scenarios passed. Peak force and origin-moment norms were 2.61608e-08 kN and 1.75779e-05 kN·m. C1 reduced-system backward error was 8.62935e-18 (dimensionless), with global norms 1.88234e-09 kN and 1.08548e-06 kN·m about (0, 0, 0) m. The advisory limit is 1e-6 + 1e-9 × the corresponding characteristic scale."
+        ],
+        [
+          "Reactions and applied resultants",
+          "C1 global FY applied = −427,546.620 kN, balanced by the opposite sum of support FY. N860 contributes +44,928 kN. The applied CSV compares physical load resultants and assembled equivalents about the origin. For C1, the FY difference is 2.328e-9 kN. The case 1 take-off weight reconciles the same members."
+        ],
+        [
+          "Recovery and envelopes",
+          "The accepted regression covers signed six-component station recovery and separately sampled translations. Phase 5 independently reduced 36,144 governing records for each of six scopes, including basic, LRFD, ASD, all combinations, all executed, and a selected pair. Governing records carry member, scenario, station, side and compatible state."
+        ],
+        [
+          "Evidence records",
+          "Group4A-Reference.json supplies current model and analysis revisions. The loaded system has 5,166 DOFs, 48 support restraints and 5,118 independent DOFs. Full and reduced CSR have 93,318 and 92,606 nonzeros. The current calculation report records the default basic-case scope."
+        ]
+      ]
+    },
+    {
+      "title": "05  Regression and integration",
+      "intro": "Current checks and historical comparisons are separate evidence.",
+      "sections": [
+        [
+          "Independent comparisons",
+          "The Group 4B expanded run passed 548 response checks. Its machine-readable output matches the Phase 12 CSV byte-for-byte. Session GUI fixture comparisons remain separate, including the pinned-base portal."
+        ],
+        [
+          "Current suite and historical numerical parity",
+          "Group 4B complete discovery passed 274 tests in 171.784 seconds with zero failures, errors or skips. Focused publication and GUI checks are overlapping evidence, so their counts are reported separately. Phase 12 previously passed 256 tests. Phase 7 recorded 23,305,785 exact recovered-value comparisons across 35 scenarios; the current analytical implementation and inputs preserve their applicability."
+        ],
+        [
+          "Windows integration",
+          "Group 4B native Qt exercised both renderers, editor tables, the method and benchmark walkthrough, governing summaries and protected reports. The process exited normally after completed, failed and repeated analysis, and after a close request during analysis. Human rehearsal, physical print approval and instructor confirmations remain pending."
+        ],
+        [
+          "Historical performance",
+          "Group 3 measured median benchmark-family switching at 111.4 ms before and 56.1 ms after, across seven repetitions on Windows at 125%. These observations describe that workload."
+        ],
+        [
+          "Evidence records",
+          "See the Group 4B full regression log, independent benchmark CSV, native replay, reference JSON and corrective register under verification/phase12_5 and the acceptance record."
+        ]
+      ]
+    },
+    {
+      "title": "06  Limits and conclusion",
+      "intro": "The evidence supports an academic software baseline.",
+      "sections": [
+        [
+          "Geometry and restraints",
+          "GEO-001 records two absent direct member incidences at X = 0 m and corresponding records at the opposite terminal. The intended configuration awaits instructor clarification. The model and publications retain the recorded geometry. Support flags and section data describe academic idealizations."
+        ],
+        [
+          "Engineering basis",
+          "NSCP 2015 applicability, site inputs and factors require instructor approval. The model uses provisional wind, equivalent-static seismic and thermal loads. Physical profile dimensions and connection details are unavailable. Catalog J remains separate from effective torsion Iy + Iz."
+        ],
+        [
+          "Interpretation of results",
+          "Signed extrema can govern at different stations and under different load factors. Sampled member translations are total local values. Serviceability limits, physical validation, valid design resistance and utilization remain unavailable under the accepted scope. Avoid inferring operational or construction suitability from numerical agreement."
+        ],
+        [
+          "Outstanding review",
+          "Confirm instructor-approved tolerances, code inputs and assumptions, team details, human-operated demonstration and physical print review. Phase 12 completed controlled technical checks for the academic candidate."
+        ],
+        [
+          "Bounded conclusion",
+          "Independent idealized fixtures, reference equilibrium and regression evidence support the analytical and reporting behavior exercised. The intended historical geometry and real bridge structural design adequacy remain outside the evidence."
+        ]
+      ]
+    }
+  ],
+  "revision": "Phase 12.5 Group 4B evidence"
+}

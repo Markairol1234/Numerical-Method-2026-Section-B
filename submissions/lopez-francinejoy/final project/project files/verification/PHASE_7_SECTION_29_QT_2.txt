@@ -1,0 +1,1 @@
+Seven ribbon pages plus independent File menu, report action identity, full width, aligned docks, reset and fixed zoom text passed.

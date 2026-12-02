@@ -1,0 +1,6 @@
+Qt scaling 1.25 available PyQt6.QtCore.QSize(1536, 816)
+Current case and combination results 9 26
+C1 torsion governor M1602 opened exact station and verified underlying signed value.
+Filtered C1 envelope row opened M1602 at the same recovered torsion station.
+Stale governor rejected for edited project.
+Publication menu routes shared actions. Results CSV refused an existing companion and wrote five current C2 outputs after switching on another tab.

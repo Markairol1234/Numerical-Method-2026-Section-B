@@ -1,0 +1,6 @@
+DPR 150: case 2, matching 1300 scaled arrows
+Camera saved and transferred to Matplotlib: (19.6, -60.8, 1.0793228834786908, (np.float64(-0.014394357267437308), np.float64(0.038591198059127134))) (19.6, -60.8, 1.0793228834786908, (-0.014654161781946073, 0.039603960396039604))
+DPR 150: native checks passed, including camera round trip and live PNG export.
+DPR 200: case 2, matching 1300 scaled arrows
+Camera saved and transferred to Matplotlib: (19.6, -60.8, 1.6065695914213822, (np.float64(-0.02142825765789504), np.float64(0.03248092156314099))) (19.6, -60.8, 1.6065695914213822, (-0.02181500872600349, 0.03125))
+DPR 200: native checks passed, including camera round trip and live PNG export.

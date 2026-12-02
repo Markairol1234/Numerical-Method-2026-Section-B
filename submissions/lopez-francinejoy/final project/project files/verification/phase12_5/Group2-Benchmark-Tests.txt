@@ -1,0 +1,6 @@
+test_verified_rows_and_export_precision (test_phase_12_5_benchmarks.BenchmarkPresentationTests.test_verified_rows_and_export_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+OK

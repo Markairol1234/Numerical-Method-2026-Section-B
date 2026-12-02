@@ -1,0 +1,15 @@
+Initial working set MiB: 78.8
+Solving Dead, Live, and Wind cases...
+Wrote C:\Users\lowelle\AppData\Local\Temp\tmppmzyc6jq\repeat.pdf (7 pages)
+Cycle 1, working set MiB: 102.8
+Solving Dead, Live, and Wind cases...
+Wrote C:\Users\lowelle\AppData\Local\Temp\tmppmzyc6jq\repeat.pdf (7 pages)
+Cycle 2, working set MiB: 31.6
+Solving Dead, Live, and Wind cases...
+Wrote C:\Users\lowelle\AppData\Local\Temp\tmppmzyc6jq\repeat.pdf (7 pages)
+Cycle 3, working set MiB: 68.3
+Solving Dead, Live, and Wind cases...
+Wrote C:\Users\lowelle\AppData\Local\Temp\tmppmzyc6jq\repeat.pdf (7 pages)
+Cycle 4, working set MiB: 51.4
+analysis seconds min/median/max: 1.315/1.741/3.010
+report seconds min/median/max: 5.575/6.879/7.191

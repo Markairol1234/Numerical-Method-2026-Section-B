@@ -1,0 +1,9 @@
+# Stability and conditioning
+
+For models without a diaphragm, the solver finds member-connected components, rejects isolated nodes, and checks each component's restraint rank on the six rigid motions. The rank matrix uses centroid-relative coordinates divided by component radius. An isolated or unrestrained component raises a diagnostic. Independent fully restrained components generate a warning. Where multipoint diaphragm constraints are present, the reduced sparse matrix instead verifies stability, since the constraints can transfer restraint across components.
+
+The existing sparse factorization and unscaled weak-pivot threshold are retained for compatibility. Empty, nonfinite and zero-diagonal reduced stiffness fail. Singular factorization and weak pivots report candidate node IDs. These node IDs are localization hints and do not constitute a mechanism mode shape. No stabilizing spring or pseudoinverse is applied.
+
+Conditioning uses a sparse one-norm estimate for S K S, with S_ii = 1/sqrt(K_ii), and solves using the existing factor to estimate the inverse norm. The 1e10 threshold is advisory: double precision times this amplification is on the order of 1e-6, before model and scaling effects. This estimates sensitivity in the equilibrated system, rather than a physical buckling or safety criterion. The reduced normwise backward error uses native reduced coordinates and 1e-10 as a rejection threshold with substantial margin over observed floating-point residuals. It is a numerical solve check, independent of engineering acceptance. No bridge matrix is converted to dense.
+
+Tests include isolated nodes, unrestrained rigid motions, restrained disconnected components, a near-dependent scaled matrix, nonfinite displacement, excessive backward error, and unsupported release input. Retained limitations include the legacy unscaled pivot guard and no diagnostic eigenmode extraction.

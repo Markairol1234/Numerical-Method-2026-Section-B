@@ -1,0 +1,8 @@
+scale=1 stage=After window=PyQt6.QtCore.QSize(1536, 793) quick=34 ribbon=117 nav=30 workspace=PyQt6.QtCore.QSize(1040, 614) file=PyQt6.QtCore.QRect(0, 39, 61, 27) run=PyQt6.QtCore.QRect(8, 69, 90, 46) tabBar=PyQt6.QtCore.QRect(61, 36, 1475, 30)
+Controlled Qt checks passed at scale 1.
+scale=1.25 stage=After window=PyQt6.QtCore.QSize(1229, 634) quick=34 ribbon=117 nav=30 workspace=PyQt6.QtCore.QSize(913, 455) file=PyQt6.QtCore.QRect(0, 39, 61, 27) run=PyQt6.QtCore.QRect(8, 69, 90, 46) tabBar=PyQt6.QtCore.QRect(61, 36, 1168, 30)
+Controlled Qt checks passed at scale 1.25.
+scale=1.5 stage=After window=PyQt6.QtCore.QSize(1024, 529) quick=34 ribbon=117 nav=30 workspace=PyQt6.QtCore.QSize(708, 350) file=PyQt6.QtCore.QRect(0, 39, 61, 27) run=PyQt6.QtCore.QRect(8, 69, 90, 46) tabBar=PyQt6.QtCore.QRect(61, 36, 963, 30)
+Controlled Qt checks passed at scale 1.5.
+scale=2 stage=After window=PyQt6.QtCore.QSize(768, 396) quick=34 ribbon=117 nav=30 workspace=PyQt6.QtCore.QSize(454, 217) file=PyQt6.QtCore.QRect(0, 39, 61, 27) run=PyQt6.QtCore.QRect(8, 69, 90, 46) tabBar=PyQt6.QtCore.QRect(61, 36, 707, 30)
+Controlled Qt checks passed at scale 2.

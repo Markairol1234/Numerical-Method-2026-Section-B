@@ -1,0 +1,8 @@
+scale 1: picked node 86
+scale 1: picked member M3
+scale 1.25: picked node 86
+scale 1.25: picked member M3
+scale 1.5: picked node 86
+scale 1.5: picked member M3
+scale 2: picked node 86
+scale 2: picked member M3

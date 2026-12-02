@@ -1,0 +1,6 @@
+DPR 1.25: duplicate rejected, live node selection synchronized, saved coordinate edit invalidated analysis.
+Detached reopen dispatched: (True, 25664)
+Solving Dead, Live, and Wind cases...
+Wrote C:\Users\lowelle\AppData\Local\Temp\tmpd498c_tj\outputs\forth_bridge_outputs\Forth_Bridge_Calculation_Report.pdf (7 pages)
+DPR 1.25: reopened geometry, both renderers, signed combination, six results, three CSVs, envelope, report, benchmarks, live PNG, and failed-result viewport and Properties clearing passed.
+Original model revision preserved.

@@ -1,0 +1,9 @@
+Native device pixel ratio 1.875. Section A-A at 692.6 m: 12 in-plane members and 34 crossing centerlines.
+Report 52 pages in 30.081 s. Current analysis, selected members, take-off, code limitations and embedded sheets verified.
+Five SVG views and their expected instance IDs verified. Five-page vector set in 4.329 s.
+Stale preview blocked and cancelled export returned safely.
+Standalone S-01 vector PDF passed at device pixel ratio 1.5625 with no raster image objects.
+Detached disposable edited project: independent 6 m frame, current versus stale PDF, local provenance and regenerated vector IDs passed.
+Standalone benchmark CLI: 548 response checks, zero failures.
+All five final standalone sheets and five embedded sheets matched inspected rasters. Visually inspected report pages 1–2, 11–12 and 48–52.
+Unaffected report body: 43 pages matched the Phase 10 extracted text after normalizing the footer title.

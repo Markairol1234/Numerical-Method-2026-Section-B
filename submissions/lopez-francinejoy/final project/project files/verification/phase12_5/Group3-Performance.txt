@@ -1,0 +1,4 @@
+Windows Qt 6, Python 3.14.7 screen DPR 1.25
+7 repetitions per version, 3 visible family switches per repetition, historical check table visible and Qt event processing.
+Before refresh min/median/max ms: 98.267 / 111.441 / 127.002
+After refresh min/median/max ms: 45.154 / 56.127 / 74.301

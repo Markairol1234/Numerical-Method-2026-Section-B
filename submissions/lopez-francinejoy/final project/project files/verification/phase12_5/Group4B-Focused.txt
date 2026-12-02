@@ -1,0 +1,16 @@
+test_close_requested_during_analysis_is_deferred (test_phase_12_5_group4b.CloseTests.test_close_requested_during_analysis_is_deferred) ... ok
+test_editor_window_close_emits_finished_once (test_phase_12_5_group4b.CloseTests.test_editor_window_close_emits_finished_once) ... ok
+test_bridge_records_leave_capacity_and_utilization_unavailable (test_phase_6_assessment.TestSteelAssessment.test_bridge_records_leave_capacity_and_utilization_unavailable) ... ok
+test_candidate_inputs_keep_reference_and_method_gates_and_csv_protection (test_phase_6_assessment.TestSteelAssessment.test_candidate_inputs_keep_reference_and_method_gates_and_csv_protection) ... ok
+test_compatible_state_keeps_one_selected_side_and_rejects_stale (test_phase_6_assessment.TestSteelAssessment.test_compatible_state_keeps_one_selected_side_and_rejects_stale) ... ok
+test_member_settings_validate_lengths_and_isolate_saved_project (test_phase_6_assessment.TestSteelAssessment.test_member_settings_validate_lengths_and_isolate_saved_project) ... ok
+test_reference_metadata_round_trips_without_approving_capacity (test_phase_6_assessment.TestSteelAssessment.test_reference_metadata_round_trips_without_approving_capacity) ... ok
+test_coordinate_constraints_preview_and_draft_transaction (test_phase_7_targeted.Phase7TargetedTests.test_coordinate_constraints_preview_and_draft_transaction) ... ok
+test_live_selection_from_table_and_viewport_pick_dispatch (test_phase_7_targeted.Phase7TargetedTests.test_live_selection_from_table_and_viewport_pick_dispatch) ... ok
+test_result_export_protects_inputs_and_rejects_stale_data (test_phase_7_targeted.Phase7TargetedTests.test_result_export_protects_inputs_and_rejects_stale_data) ... ok
+test_result_tables_reference_values_and_read_only_provenance (test_phase_7_targeted.Phase7TargetedTests.test_result_tables_reference_values_and_read_only_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 28.196s
+
+OK

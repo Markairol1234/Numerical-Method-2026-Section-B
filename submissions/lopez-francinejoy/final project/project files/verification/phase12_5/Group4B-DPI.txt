@@ -1,0 +1,12 @@
+QT_SCALE_FACTOR=1
+35 equilibrium passes
+pid=23240 state=editor exit=0 close_elapsed=0.2412s
+QT_SCALE_FACTOR=1.25
+35 equilibrium passes
+pid=32856 state=editor exit=0 close_elapsed=0.3345s
+QT_SCALE_FACTOR=1.5
+35 equilibrium passes
+pid=21800 state=editor exit=0 close_elapsed=0.2161s
+QT_SCALE_FACTOR=2
+35 equilibrium passes
+pid=28416 state=editor exit=0 close_elapsed=0.1581s

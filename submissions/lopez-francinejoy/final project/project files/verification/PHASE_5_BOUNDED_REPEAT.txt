@@ -1,0 +1,6 @@
+35-scenario recovery and table preview: 49.225s
+66561 CSV extrema, 12048 member/component pairs
+Solving Dead, Live, and Wind cases...
+Wrote C:\Users\lowelle\AppData\Local\Temp\tmpk4wkc_vb\envelopes.pdf (8 pages)
+Selected case 4 station-wise report generated.
+Stale envelope computation rejected.

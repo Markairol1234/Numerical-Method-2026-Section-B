@@ -1,0 +1,4 @@
+Viewer figure saved: C:\Users\lowelle\AppData\Local\Temp\tmp8whuwgxm\rev3_loads_case1_BRIDGE_SELF-WEIGHT.png
+Viewer figure saved: C:\Users\lowelle\AppData\Local\Temp\tmp8whuwgxm\rev3_combination_LRFD_1_1.4D.png
+Modal coordinate Enter accepted, manual-load Escape cancelled, and combination editor Ctrl+A/Escape preserved configuration.
+Model/Results settings display, preview, cancel, apply and persistence; PNG batch case/combination, stale blocking; validation export cancel/protection; Windows clipboard paste passed.

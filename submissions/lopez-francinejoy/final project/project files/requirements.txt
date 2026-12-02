@@ -1,0 +1,8 @@
+numpy
+matplotlib
+# Pinned to 6.10.2: PyQt6 6.11.0's QtWidgets.pyd is blocked by this machine's
+# Windows Application Control (Code Integrity) policy ("DLL load failed while
+# importing QtWidgets: An Application Control policy has blocked this file").
+# 6.10.2 launches cleanly on Windows + Python 3.14.
+PyQt6==6.10.2
+scipy

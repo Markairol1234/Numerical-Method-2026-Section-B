@@ -1,0 +1,4 @@
+Window construction and first event processing: 7.266 s
+Matplotlib switch/resize/reset 3 runs, seconds min/median/max: 0.148/0.235/0.365
+OpenGL switch/resize/reset 3 runs, seconds min/median/max: 0.028/0.039/0.771
+Window closed cleanly.

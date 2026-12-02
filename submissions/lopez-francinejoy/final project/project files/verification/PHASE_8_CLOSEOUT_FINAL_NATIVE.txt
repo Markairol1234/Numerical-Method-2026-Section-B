@@ -1,0 +1,23 @@
+DPR 100: case 2, matching 1300 scaled arrows
+Camera saved and transferred to Matplotlib: (19.6, -60.8, 1.5605084713417197, (np.float64(-0.008975424778696669), np.float64(0.014516613696322699))) (19.6, -60.8, 1.5605084713417197, (-0.008771929824561403, 0.0148975791433892))
+DPR 100: native checks passed, including camera round trip and live PNG export.
+DPR 125: case 1, matching 2008 scaled arrows
+DPR 125: case 2, matching 1300 scaled arrows
+DPR 125: case 3, matching 1300 scaled arrows
+DPR 125: case 4, matching 590 scaled arrows
+DPR 125: case 5, matching 425 scaled arrows
+DPR 125: case 6, matching 425 scaled arrows
+DPR 125: case 7, matching 425 scaled arrows
+DPR 125: case 8, matching 425 scaled arrows
+DPR 125: case 9, matching 1004 scaled arrows
+Camera saved and transferred to Matplotlib: (19.6, -60.8, 1.370252591332591, (np.float64(-0.012671206285265045), np.float64(0.02333957729584898))) (19.6, -60.8, 1.370252591332591, (0.0, -0.0014970059880239522))
+wireframe with load overlay: 36 native paints in 1.076s; paint p50/p95=[1.25 2.48] ms; input-to-event-drain p50/p95=[17.74 32.48] ms; zero scene rebuilds
+shaded with load overlay: 36 native paints in 1.408s; paint p50/p95=[1.49 2.94] ms; input-to-event-drain p50/p95=[17.33 36.58] ms; zero scene rebuilds
+shaded with force diagram: 36 native paints in 3.445s; paint p50/p95=[4.05 5.1 ] ms; input-to-event-drain p50/p95=[ 30.67 119.85] ms; zero scene rebuilds
+DPR 125: native checks passed, including camera round trip and live PNG export.
+DPR 150: case 2, matching 1300 scaled arrows
+Camera saved and transferred to Matplotlib: (19.6, -60.8, 1.0793228834786908, (np.float64(-0.014394357267437308), np.float64(0.038591198059127134))) (19.6, -60.8, 1.0793228834786908, (-0.014654161781946073, 0.039603960396039604))
+DPR 150: native checks passed, including camera round trip and live PNG export.
+DPR 200: case 2, matching 1300 scaled arrows
+Camera saved and transferred to Matplotlib: (19.6, -60.8, 1.6065695914213822, (np.float64(-0.02142825765789504), np.float64(0.03248092156314099))) (19.6, -60.8, 1.6065695914213822, (-0.02181500872600349, 0.03125))
+DPR 200: native checks passed, including camera round trip and live PNG export.

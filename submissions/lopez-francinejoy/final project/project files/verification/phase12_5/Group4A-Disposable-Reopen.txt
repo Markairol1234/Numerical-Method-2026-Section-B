@@ -1,0 +1,3 @@
+Saved 6 kN/m on disposable copy, with stale results before reanalysis.
+Reopened copy, reran and regenerated current results. C2 global FY: −53,406 kN.
+Original bundled inputs match their pre-demo revision.

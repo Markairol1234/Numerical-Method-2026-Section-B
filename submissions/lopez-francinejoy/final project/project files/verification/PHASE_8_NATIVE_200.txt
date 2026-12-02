@@ -1,0 +1,3 @@
+GL version=b'4.6.0 - Build 32.0.101.6733' hardware=b'Intel(R) UHD Graphics' DPR=2.0
+Three shaded framebuffer timings, ms (min/median/max): 7.9 10.54 11.41
+Scale 1.6: 16 fixture clicks, wireframe, shading, pan, camera, load overlays and fallback passed.

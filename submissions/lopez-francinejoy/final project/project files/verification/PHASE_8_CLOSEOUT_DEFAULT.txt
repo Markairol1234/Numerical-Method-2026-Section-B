@@ -1,0 +1,3 @@
+fresh: entry point selected OpenGL; DPR 1.25; clean shutdown.
+explicit: entry point selected Matplotlib; DPR 1.25; clean shutdown.
+legacy: entry point selected Matplotlib; DPR 1.25; clean shutdown.

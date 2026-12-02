@@ -1,0 +1,11 @@
+Nodes: filtered copy/CSV, inspect, invalid paste rollback, Duplicate form, valid Paste and Delete.
+Members: filtered copy/CSV, inspect, invalid paste rollback, Duplicate form, valid Paste and Delete.
+Supports: filtered copy/CSV, inspect, invalid paste rollback, Duplicate form, valid Paste and Delete.
+Materials: filtered copy/CSV, inspect, invalid paste rollback, Duplicate form, valid Paste and Delete.
+Sections: filtered copy/CSV, inspect, invalid paste rollback, Duplicate form, valid Paste and Delete.
+All three manual load sheets preserve the empty original configuration.
+Nodal Displacements: filter, sort, selection, full-precision copy/CSV, provenance and read-only flags.
+Support Reactions: filter, sort, selection, full-precision copy/CSV, provenance and read-only flags.
+Member End Forces: filter, sort, selection, full-precision copy/CSV, provenance and read-only flags.
+Member Station Results: filter, sort, selection, full-precision copy/CSV, provenance and read-only flags.
+Combination definitions and factors, plus nine validation CSV rows verified.

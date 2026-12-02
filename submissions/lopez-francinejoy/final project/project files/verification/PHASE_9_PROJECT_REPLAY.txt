@@ -1,0 +1,21 @@
+Native application entry, disposable A/B/A reopen, selection persistence, revision, length and signed displacement:
+[
+  {
+    "project": "C:\\Users\\lowelle\\AppData\\Local\\Temp\\tmpc1eue0p4\\A",
+    "revision": "f53c10691d9483c8af8c3f63b691064dce3956c84d773c066e6693080bba13bd",
+    "length": 40008.750911132374,
+    "displacement": -15.722869354282007
+  },
+  {
+    "project": "C:\\Users\\lowelle\\AppData\\Local\\Temp\\tmpc1eue0p4\\B",
+    "revision": "c955b092121c1e3e0b0ef317da2362a6d69b3f0e4d34600fccf2be4716b89494",
+    "length": 40008.850010691254,
+    "displacement": -15.710886903080995
+  },
+  {
+    "project": "C:\\Users\\lowelle\\AppData\\Local\\Temp\\tmpc1eue0p4\\A",
+    "revision": "f53c10691d9483c8af8c3f63b691064dce3956c84d773c066e6693080bba13bd",
+    "length": 40008.750911132374,
+    "displacement": -15.722869354282007
+  }
+]

@@ -1,0 +1,16 @@
+test_reduced_matrix_labels_follow_actual_equation_numbers (test_phase_12_5_group3.Group3Tests.test_reduced_matrix_labels_follow_actual_equation_numbers) ... ok
+test_result_bundle_protects_existing_companion_and_rejects_stale_publication (test_phase_12_5_group3.Group3Tests.test_result_bundle_protects_existing_companion_and_rejects_stale_publication) ... ok
+test_result_bundle_stages_before_final_publish (test_phase_12_5_group3.Group3Tests.test_result_bundle_stages_before_final_publish) ... ok
+test_staged_worker_export_cannot_replace_existing_path (test_phase_12_5_group3.Group3Tests.test_staged_worker_export_cannot_replace_existing_path) ... ok
+test_stale_wrong_scenario_and_deleted_governors_are_rejected (test_phase_12_5_group3.Group3Tests.test_stale_wrong_scenario_and_deleted_governors_are_rejected) ... ok
+test_verified_rows_and_export_precision (test_phase_12_5_benchmarks.BenchmarkPresentationTests.test_verified_rows_and_export_precision) ... ok
+test_walkthrough_uses_production_matrices_and_accepted_references (test_phase_12_5_benchmarks.BenchmarkPresentationTests.test_walkthrough_uses_production_matrices_and_accepted_references) ... ok
+test_saved_validation_flags_draft_and_interrupted_save (test_phase_12_5_summary.SummaryTests.test_saved_validation_flags_draft_and_interrupted_save) ... ok
+test_signed_member_extrema_use_correct_station_and_side (test_phase_12_5_summary.SummaryTests.test_signed_member_extrema_use_correct_station_and_side) ... ok
+test_explicit_zero_is_stored_but_not_numerically_nonzero (test_phase_12_5_inspection.InspectionTests.test_explicit_zero_is_stored_but_not_numerically_nonzero) ... ok
+test_two_node_frame_equation_inventory_and_stale_filter (test_phase_12_5_inspection.InspectionTests.test_two_node_frame_equation_inventory_and_stale_filter) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.657s
+
+OK

@@ -1,0 +1,5 @@
+Saved 6 kN/m on disposable copy, with stale results before reanalysis.
+Stale export rejected without a destination picker.
+Reopened copy, reran and regenerated current results. C2 global FY: −53,406 kN.
+Verified M1 shear on both sides of an actual disposable member point load: 8.565 left 4.987913831189137 right -5.012086168810863
+Reference model unchanged across disposable edit, save and reopen.

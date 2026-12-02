@@ -1,0 +1,7 @@
+test_explicit_zero_is_stored_but_not_numerically_nonzero (test_phase_12_5_inspection.InspectionTests.test_explicit_zero_is_stored_but_not_numerically_nonzero) ... ok
+test_two_node_frame_equation_inventory_and_stale_filter (test_phase_12_5_inspection.InspectionTests.test_two_node_frame_equation_inventory_and_stale_filter) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.145s
+
+OK

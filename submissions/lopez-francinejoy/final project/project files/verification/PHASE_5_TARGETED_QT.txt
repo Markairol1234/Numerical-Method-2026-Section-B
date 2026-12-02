@@ -1,0 +1,3 @@
+Two scenarios: 2.550s, 45 Qt ticks
+Full C4 station export: 769644 rows, 2008 members in 28.663s
+Selected station/nodal provenance agrees with envelope revision.

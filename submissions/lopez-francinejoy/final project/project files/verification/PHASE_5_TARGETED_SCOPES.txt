@@ -1,0 +1,7 @@
+Recovered 35 scenarios once in 39.268 s
+Basic cases: 9 scenarios, 36144 exact governing records
+Strength (LRFD): 12 scenarios, 36144 exact governing records
+Service (ASD): 14 scenarios, 36144 exact governing records
+All combinations: 26 scenarios, 36144 exact governing records
+All executed scenarios: 35 scenarios, 36144 exact governing records
+Selected case 4 and combination 2: 2 scenarios, 36144 exact governing records

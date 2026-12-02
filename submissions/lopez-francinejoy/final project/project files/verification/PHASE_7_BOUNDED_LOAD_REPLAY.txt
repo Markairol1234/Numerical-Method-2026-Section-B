@@ -1,0 +1,2 @@
+Create and edit: sheets, schema, exact displacement and reaction arrays, forces and provenance checked.
+Reopen and delete: sheets, schema, exact displacement and reaction arrays, forces and provenance checked.

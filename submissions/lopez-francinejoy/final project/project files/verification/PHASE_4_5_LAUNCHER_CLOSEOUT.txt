@@ -1,0 +1,17 @@
+Requirement already satisfied: numpy in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from -r requirements.txt (line 1)) (2.5.5)
+Requirement already satisfied: matplotlib in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from -r requirements.txt (line 2)) (3.11.2)
+Requirement already satisfied: PyQt6==6.10.2 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from -r requirements.txt (line 7)) (6.10.2)
+Requirement already satisfied: scipy in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from -r requirements.txt (line 8)) (1.18.1)
+Requirement already satisfied: PyQt6-sip<14,>=13.8 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from PyQt6==6.10.2->-r requirements.txt (line 7)) (13.13.1)
+Requirement already satisfied: PyQt6-Qt6<6.11.0,>=6.10.0 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from PyQt6==6.10.2->-r requirements.txt (line 7)) (6.10.2)
+Requirement already satisfied: contourpy>=1.0.1 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (4.68.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (1.5.1)
+Requirement already satisfied: packaging>=20.0 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (26.4)
+Requirement already satisfied: pillow>=9 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (13.0.0)
+Requirement already satisfied: pyparsing>=3 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (3.3.3)
+Requirement already satisfied: python-dateutil>=2.7 in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from matplotlib->-r requirements.txt (line 2)) (4.0.0)
+Requirement already satisfied: tzdata in C:\Projects\Forth_Bridge_Project\.venv\Lib\site-packages (from python-dateutil>=2.7->matplotlib->-r requirements.txt (line 2)) (2026.6)
+Windows batch launcher initialized Qt from: C:\Users\lowelle\AppData\Local\Temp\forth-launcher-5peryut2\Bridge with spaces\.venv\Scripts\python.exe
+Windows batch launcher initialized Qt from: C:\Users\lowelle\AppData\Local\Temp\forth-launcher-5peryut2\Bridge with spaces\.venv\Scripts\python.exe

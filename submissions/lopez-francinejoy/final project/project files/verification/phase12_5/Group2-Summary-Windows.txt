@@ -1,0 +1,62 @@
+Windows Qt display scale 1.25
+Ctrl+F restored Explorer; M12 and N5 selected via Enter without camera motion.
+N5 stayed selected across Matplotlib and OpenGL switching.
+ (loaded DOF map)
+Per node: DX, DY, DZ (m); RX, RY, RZ (rad).
+Total: 5,166 · Support-restrained: 48 · Support-unrestrained: 5,118
+Independent solve DOFs: 5,118 · Dependent diaphragm DOFs: 0
+Full stiffness: CSR 5,166 × 5,166 · stored 93,318 · nonzero 93,318 · density 0.3497%
+Active stiffness: CSR 5,118 × 5,118 · stored 92,606 · nonzero 92,606 · density 0.3535%
+Reduced stiffness: CSR 5,118 × 5,118 · stored 92,606 · nonzero 92,606 · density 0.3535%
+Density = nonzero entries / (rows × columns). Stored entries include any explicit zeros.
+Scaled stiffness condition estimate (one-norm): 345136
+
+Measured solver phases
+Restraint screening: 0.007106 s
+Active stiffness assembly: 0.459920 s
+Full stiffness assembly for recovery: 0.165989 s
+Sparse LU factorization: 0.087708 s
+Scaled condition estimation: 0.028606 s
+Accumulated equilibrium checks: 0.167432 s
+Separate solve, member recovery, envelope, display and export timings: unavailable here.
+
+Scenario: case 1 · BRIDGE SELF-WEIGHT
+Reduced-system backward error: 8.62935e-18 (dimensionless, limit 1e-10).
+Definition: ‖Kᵣuᵣ − Fᵣ‖∞ / (‖Kᵣ‖∞‖uᵣ‖∞ + ‖Fᵣ‖∞).
+Global force residual (X, Y, Z): (-1.77351e-10, +1.82263e-09, -4.35648e-10) kN; L2 1.88234e-09 kN, advisory limit 0.00088599 kN.
+Global moment residual (X, Y, Z): (-3.64962e-08, +4.19095e-08, +1.08406e-06) kN·m; L2 1.08548e-06 kN·m, advisory limit 0.625051 kN·m.
+Moment reference (X, Y, Z): (+0, +0, +0) m.
+Largest joint force residual: 1.23927e-09 kN at N26.
+Largest joint moment residual: 4.03483e-10 kN·m at N482.
+Numerical equilibrium status: pass.
+
+
+ in this scenario (governors are independent)
+Nodal DX (m): min -0.0580191 at N797 · max +0.057088 at N527 · |max| 0.0580191 (-0.0580191) at N797
+Nodal DY (m): min -0.325453 at N143 · max +3.26848e-05 at N595 · |max| 0.325453 (-0.325453) at N143
+Nodal DZ (m): min -0.0605035 at N821 · max +0.0616287 at N630 · |max| 0.0616287 (+0.0616287) at N630
+Nodal RX (rad): min -0.00130332 at N241 · max +0.00130064 at N15 · |max| 0.00130332 (-0.00130332) at N241
+Nodal RY (rad): min -0.000485193 at N599 · max +0.000649532 at N604 · |max| 0.000649532 (+0.000649532) at N604
+Nodal RZ (rad): min -0.0025453 at N642 · max +0.00252242 at N857 · |max| 0.0025453 (-0.0025453) at N642
+Support FX (kN): min -8403.62 at N426 · max +8698.35 at N728 · |max| 8698.35 (+8698.35) at N728
+Support FY (kN): min +624.316 at N426 · max +44928 at N860 · |max| 44928 (+44928) at N860
+Support FZ (kN): min -2605.81 at N860 · max +2596.71 at N639 · |max| 2605.81 (-2605.81) at N860
+Support MX (kN·m): unavailable
+Support MY (kN·m): unavailable
+Support MZ (kN·m): unavailable
+N (kN): min -44928 at M1877, s=0 m from I · max +28023.3 at M1660, s=0 m from I · |max| 44928 (-44928) at M1877, s=0 m from I
+Vy (kN): min -2596.71 at M1437, s=0 m from I · max +2605.81 at M1877, s=0 m from I · |max| 2605.81 (+2605.81) at M1877, s=0 m from I
+Vz (kN): min -6443.72 at M1871, s=0 m from I · max +6511.89 at M1443, s=0 m from I · |max| 6511.89 (+6511.89) at M1443, s=0 m from I
+T (kN·m): min -1343.44 at M1602, s=0 m from I · max +1161.66 at M1168, s=0 m from I · |max| 1343.44 (-1343.44) at M1602, s=0 m from I
+My (kN·m): min -45106 at M1871, s=7 m from I · max +45583.2 at M1443, s=7 m from I · |max| 45583.2 (+45583.2) at M1443, s=7 m from I
+Mz (kN·m): min -20642.3 at M1167, s=18.4832 m from I · max +18177 at M1437, s=7 m from I · |max| 20642.3 (-20642.3) at M1167, s=18.4832 m from I
+M12 sampled Local X total translation (mm): min +4.4605 at s=0 m from I · max +4.50661 at s=18 m from I · |max| 4.50661 (+4.50661) at s=18 m from I
+M12 sampled Local Y total translation (mm): min -17.7171 at s=18 m from I · max -12.0313 at s=0 m from I · |max| 17.7171 (-17.7171) at s=18 m from I
+M12 sampled Local Z total translation (mm): min -7.33738 at s=18 m from I · max -5.8479 at s=0 m from I · |max| 7.33738 (-7.33738) at s=18 m from I
+Sampled total translations include endpoint movement. Chord-relative deflection and serviceability checks are separate quantities.
+
+
+Summary matched authoritative C1 data. Diagnostics navigated to the actual joint force residual governor.
+Numerical Method verified for unsolved, current case, current combination and stale input.
+Disposable saved edit: stale, real rejected rerun, failure and stale-result suppression verified.
+Reopened alternate project with saved edit, solved and verified its own identity and results.

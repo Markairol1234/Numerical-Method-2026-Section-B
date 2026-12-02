@@ -1,0 +1,1 @@
+Fresh docks, five tabs, counts, collapsed ribbon restore, selection, offscreen floating recovery and reset passed.

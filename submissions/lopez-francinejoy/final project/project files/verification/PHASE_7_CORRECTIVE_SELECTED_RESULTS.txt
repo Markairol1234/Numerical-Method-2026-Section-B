@@ -1,0 +1,10 @@
+Members: 2008 rows, headers ('member_id', 'start_node', 'end_node', 'group', 'section_id', 'material_id')
+Nodes: 861 rows, headers ('node_id', 'x_m', 'y_m', 'z_m', 'geometry_status')
+Supports: 16 rows, headers ('node_id', 'UX', 'UY', 'UZ', 'RX', 'RY', 'RZ', 'status', 'notes')
+Materials: 1 rows, headers ('material_id', 'name', 'designation', 'E_MPa', 'G_MPa', 'poisson_ratio', 'Fy_MPa', 'Fu_MPa', 'unit_weight_kN_m3', 'alpha_micro_per_C', 'source', 'verification_status', 'notes')
+Sections: 14 rows, headers ('section_id', 'name', 'shape_classification', 'area_m2', 'Iy_m4', 'Iz_m4', 'J_m4', 'torsion_basis', 'source', 'verification_status', 'notes')
+Nodal Displacements: 861 read-only rows
+Support Reactions: 16 read-only rows
+Member End Forces: 4016 read-only rows
+Member Station Results: 22 read-only rows
+Load and combination dispatch, validation filter/sort/copy/rerun and dock reset passed.
