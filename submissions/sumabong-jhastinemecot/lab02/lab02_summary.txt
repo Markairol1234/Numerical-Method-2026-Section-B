@@ -1,0 +1,7 @@
+LAB 02 — RESERVOIR STAGE ANALYSIS
+Student: SUMABONG, JHASTINE MECOT
+Section: BSCE - 3H
+
+The supplied Python workflow loads the Sensor Log worksheet, computes first and second finite-difference derivatives, fits a four-parameter logistic curve, evaluates fit statistics, integrates the fitted curve, and generates an HTML dashboard.
+
+IMPORTANT: Data 01.xlsx was not present in the uploaded archive. Therefore the dashboard and numerical outputs must be regenerated using the original workbook before submission. The revised script accepts --input and uses the actual timestamp intervals for numerical differentiation.
