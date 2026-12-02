@@ -1,0 +1,109 @@
+============================================================
+LINEAR REGRESSION ANALYSIS
+Numerical Methods - Section BSCE - 3H
+SUMABONG, JHASTINE MECOT
+============================================================
+
+Number of observations: 15
+
+Data (x = Year - 2000):
+Year   x     CO2 (ppm)
+------------------------------
+2010   10         389.85
+2011   11         391.61
+2012   12         393.88
+2013   13         396.44
+2014   14         398.58
+2015   15         400.83
+2016   16         404.24
+2017   17         406.55
+2018   18         408.54
+2019   19         411.43
+2020   20         414.24
+2021   21         416.41
+2022   22         418.56
+2023   23         421.08
+2024   24         424.61
+
+============================================================
+REGRESSION RESULTS
+============================================================
+
+Regression Equation (centered): y = 364.2056 + 2.4854(Year-2000)
+Regression Equation (original): y = -4606.5087 + 2.4854Year
+
+Slope (a1):     2.4854 ppm/year
+Intercept (a0): -4606.5087 ppm
+
+Sum of Squared Errors (SSE / Sr): 2.3741
+Coefficient of Determination (r²): 0.998629
+Standard Error (s_y/x):           0.4273 ppm
+
+============================================================
+DETAILED STATISTICS
+============================================================
+Sum of x (Year-2000):   255.00
+Sum of y:               6096.85
+Sum of xy:              104342.35
+Sum of x²:              4615.00
+Sum of y²:              2479837.26
+Mean of x:              17.00
+Mean of y:              406.46
+n:                      15
+
+============================================================
+PREDICTION
+============================================================
+
+Predicted CO₂ concentration for 2026:
+y = -4606.5087 + 2.4854(2026)
+y = 428.82 ppm
+
+============================================================
+INTERPRETATION SUMMARY
+============================================================
+
+1. SLOPE: The slope of 2.4854 ppm/year indicates that CO₂ 
+   concentration increases by approximately 2.49 ppm each year.
+
+2. INTERCEPT: The intercept of -4606.51 ppm is the theoretical CO₂ 
+   level at year 0 (not meaningful in practical terms).
+
+3. FIT QUALITY: 
+   - r² = 0.998629 means 99.9% of the variation in CO₂ 
+     concentration is explained by the year.
+   - Standard error = 0.4273 ppm, meaning typical predictions 
+     are within ±0.4273 ppm of actual values.
+
+4. RESIDUALS: The residual plot shows random scatter around zero
+   with no clear pattern, suggesting a linear model is appropriate.
+   Residuals are small (mostly within ±1 ppm), indicating good fit.
+
+5. PREDICTION: For 2026, the predicted CO₂ is 428.82 ppm, which 
+   is meaningful for climate change monitoring and policy planning.
+
+
+============================================================
+RESIDUAL ANALYSIS TABLE
+============================================================
+Year   Observed   Predicted   Residual
+---------------------------------------------
+2010     389.85     389.06      0.791
+2011     391.61     391.54      0.065
+2012     393.88     394.03     -0.150
+2013     396.44     396.52     -0.075
+2014     398.58     399.00     -0.421
+2015     400.83     401.49     -0.656
+2016     404.24     403.97      0.269
+2017     406.55     406.46      0.093
+2018     408.54     408.94     -0.402
+2019     411.43     411.43      0.003
+2020     414.24     413.91      0.327
+2021     416.41     416.40      0.012
+2022     418.56     418.88     -0.323
+2023     421.08     421.37     -0.289
+2024     424.61     423.85      0.756
+
+============================================================
+END OF ANALYSIS
+============================================================

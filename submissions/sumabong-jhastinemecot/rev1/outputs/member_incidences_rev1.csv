@@ -1,0 +1,13 @@
+Member ID,i (start node),j (end node),Beta Angle (deg),Connection
+0,0,1,0.0,Node 0 → Node 1
+1,1,2,0.0,Node 1 → Node 2
+2,2,3,0.0,Node 2 → Node 3
+3,3,0,0.0,Node 3 → Node 0
+4,4,5,0.0,Node 4 → Node 5
+5,5,6,0.0,Node 5 → Node 6
+6,6,7,0.0,Node 6 → Node 7
+7,7,4,0.0,Node 7 → Node 4
+8,0,4,30.0,Node 0 → Node 4
+9,1,5,0.0,Node 1 → Node 5
+10,2,6,0.0,Node 2 → Node 6
+11,3,7,0.0,Node 3 → Node 7
