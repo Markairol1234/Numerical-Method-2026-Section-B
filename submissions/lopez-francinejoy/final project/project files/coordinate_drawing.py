@@ -4,7 +4,7 @@ from engineering_units import METRIC, base_value, display_unit, display_value
 
 from PyQt6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit,
-    QPushButton,
+    QHBoxLayout, QInputDialog, QPushButton,
 )
 
 
@@ -162,7 +162,11 @@ class FrameDrawingDialog(QDialog):
             self.material.addItem(f"RISA · {label}", preset)
         self.material.setToolTip("Project materials and provisional presets from Material.zip")
         form.addRow("Material", self.material)
-        form.addRow("Section", self.section)
+        section_controls = QHBoxLayout()
+        section_controls.addWidget(self.section, 1)
+        section_catalog = QPushButton("Choose AISC Section…")
+        section_controls.addWidget(section_catalog)
+        form.addRow("Section", section_controls)
         self.message = QLabel()
         self.message.setWordWrap(True)
         form.addRow(self.message)
@@ -171,12 +175,36 @@ class FrameDrawingDialog(QDialog):
         submit.setText("Add to Draft")
         submit.setEnabled(bool(self.material.count() and self.section.count()))
         if not self.section.count():
-            self.message.setText("Add a section in Model Editor before drawing.")
+            self.message.setText("Choose an AISC section to add it with the draft member.")
         if catalog_error:
             self.message.setText(" ".join(filter(None, (self.message.text(), catalog_error))))
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         form.addRow(buttons)
+
+        def choose_section():
+            try:
+                sections = project_presets("sections.csv")
+            except (ValueError, OSError) as error:
+                self.message.setText(f"Section catalog unavailable: {error}")
+                return
+            label, accepted = QInputDialog.getItem(
+                self, "AISC Section Catalog", "Section", sorted(sections), 0, True)
+            if not accepted:
+                return
+            if label not in sections:
+                self.message.setText("Select a complete section designation.")
+                return
+            caption = f"AISC · {label}"
+            index = self.section.findText(caption)
+            if index < 0:
+                self.section.addItem(caption, sections[label])
+                index = self.section.count() - 1
+            self.section.setCurrentIndex(index)
+            submit.setEnabled(self.material.count() > 0)
+            self.message.setText(catalog_error)
+
+        section_catalog.clicked.connect(choose_section)
 
     def accept(self):
         try:
@@ -204,10 +232,13 @@ class FrameDrawingDialog(QDialog):
                     raise ValueError("Choose three non-collinear vertices for the triangle.")
             selected_material = self.material.currentData()
             preset = selected_material if isinstance(selected_material, dict) else None
+            selected_section = self.section.currentData()
+            section_preset = selected_section if isinstance(selected_section, dict) else None
             self.member_ids = self.parent().workspace.insert_frame(
                 points, closed=self.shape != "Line",
                 material=None if preset is not None else selected_material,
-                section=self.section.currentData(), material_preset=preset)
+                section=None if section_preset is not None else selected_section,
+                material_preset=preset, section_preset=section_preset)
         except (ValueError, OverflowError, OSError) as error:
             self.message.setText(str(error))
             return

@@ -812,3 +812,4 @@ Continued from 0f6982c. The structured loading editor, marker sizing and
 colors, unit relocation and compact command widths are implemented in the
 Francine checkout. Native and regression evidence is linked from the
 [refinement record](verification/STRUX_INTERFACE_REFINEMENT.md).
+2026-12-03 · Verified course fork main 454ebfb on Windows using its individual source files and the submitted STRUX model. Nine cases plus 26 combinations passed equilibrium, the bundled and submitted BSCE 3H poster matched byte-for-byte, and the saved model was preserved. Separately added an AISC section option to blank-project drafting on hmm. Native preview and draft undo/redo and save/reopen passed. Six focused tests passed.

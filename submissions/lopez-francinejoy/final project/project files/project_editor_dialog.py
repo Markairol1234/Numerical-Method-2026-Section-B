@@ -552,7 +552,7 @@ class ProjectEditor(QDialog):
             "Only nodes and members on this drafting plane are shown. Scroll to zoom. Use 3D Model to orbit the draft."
         )
         if not self.workspace.rows["sections.csv"]:
-            hint += " Use Add Properties to add a section before drawing. Material presets are available when you draw."
+            hint += " Material and AISC section presets are available when you draw."
         self.sketch_hint.setText(hint)
         self.sketch_nodes = {
             int(row["node_id"]): tuple(display_value(float(row[f"{axis}_m"]), "m", system) for axis in "xyz")

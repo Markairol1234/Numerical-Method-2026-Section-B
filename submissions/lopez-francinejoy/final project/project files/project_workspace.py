@@ -356,7 +356,7 @@ class ProjectWorkspace:
         self._check_references(table, self.rows[table][index][key])
         self._apply(table, [row for i, row in enumerate(self.rows[table]) if i != index])
 
-    def insert_frame(self, points, *, closed, material, section, material_preset=None):
+    def insert_frame(self, points, *, closed, material, section, material_preset=None, section_preset=None):
         """Add connected draft members and any missing joints in one transaction."""
         from math import isclose, isfinite
 
@@ -364,27 +364,14 @@ class ProjectWorkspace:
             len(point) != 3 or not all(map(isfinite, point)) for point in points
         ):
             raise ValueError("Enter finite X, Y, Z coordinates for every vertex.")
-        material_table = "materials.csv"
-        old_materials = self.rows[material_table]
-        materials = old_materials
-        if material_preset is not None:
-            preset = {field: str(material_preset.get(field, "")).strip()
-                      for field in self.headers[material_table] if field != "material_id"}
-            existing = next((row for row in old_materials
-                             if all(row.get(field) == value for field, value in preset.items())), None)
-            if existing is not None:
-                material = existing["material_id"]
-            else:
-                base = f"RISA {preset['designation']}"
-                taken = {row["material_id"] for row in old_materials}
-                material = base
-                suffix = 2
-                while material in taken:
-                    material = f"{base} ({suffix})"
-                    suffix += 1
-                materials = [*old_materials, dict(preset, material_id=material)]
+        material_table, section_table = "materials.csv", "sections.csv"
+        old_materials, old_sections = self.rows[material_table], self.rows[section_table]
+        material, materials = self._draft_catalog_assignment(
+            material_table, "material_id", material, material_preset, "RISA", "designation")
+        section, sections = self._draft_catalog_assignment(
+            section_table, "section_id", section, section_preset, "AISC", "name")
         for rows, key, value in ((materials, "material_id", material),
-                                  (self.rows["sections.csv"], "section_id", section)):
+                                  (sections, "section_id", section)):
             if not value or not any(row[key] == value for row in rows):
                 raise ValueError("Select a material and section already defined in this project.")
         node_table, member_table = "nodes.csv", "members.csv"
@@ -425,14 +412,35 @@ class ProjectWorkspace:
             next_member += 1
         self.rows[node_table], self.rows[member_table] = nodes, members
         self.rows[material_table] = materials
+        self.rows[section_table] = sections
         try:
             self.validate()
         except (ValueError, OSError):
             self.rows[node_table], self.rows[member_table] = old_nodes, old_members
             self.rows[material_table] = old_materials
+            self.rows[section_table] = old_sections
             raise
         self.dirty = True
         return tuple(range(first_member, next_member))
+
+    def _draft_catalog_assignment(self, table, key, identity, source, prefix, designation):
+        rows = self.rows[table]
+        if source is None:
+            return identity, rows
+        preset = {field: str(source.get(field, "")).strip()
+                  for field in self.headers[table] if field != key}
+        existing = next((row for row in rows
+                         if all(row.get(field) == value for field, value in preset.items())), None)
+        if existing is not None:
+            return existing[key], rows
+        base = f"{prefix} {preset[designation]}"
+        taken = {row[key] for row in rows}
+        identity = base
+        suffix = 2
+        while identity in taken:
+            identity = f"{base} ({suffix})"
+            suffix += 1
+        return identity, [*rows, {**preset, key: identity}]
 
     def _check_references(self, table, value):
         references = self.references(table, value)
