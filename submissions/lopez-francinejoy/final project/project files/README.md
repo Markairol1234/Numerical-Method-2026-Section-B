@@ -3,7 +3,7 @@
 **Forth Bridge Structural Analysis Software**\
 Roallos, Gene Lowelle / Lopez, Francine Joy\
 Technological University of the Philippines – Manila\
-Bachelor of Science in Civil Engineering · BSCE - 3D\
+Bachelor of Science in Civil Engineering · BSCE - 3H\
 Numerical Method Solutions\
 Professor: Mark Airol B. Escranda
 
