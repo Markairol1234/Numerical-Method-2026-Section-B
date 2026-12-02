@@ -1,0 +1,2 @@
+material_id,name,designation,E_MPa,G_MPa,poisson_ratio,Fy_MPa,Fu_MPa,unit_weight_kN_m3,alpha_micro_per_C,source,verification_status,notes
+BridgeSteel,BridgeSteel,ASTM A709,200000.0,76923.0,0.3,345.0,450.0,77.0,12.0,Phase 0.5 solver be6ccce,PROVISIONAL_ACADEMIC,"Nominal academic steel, properties unverified for the historical bridge."

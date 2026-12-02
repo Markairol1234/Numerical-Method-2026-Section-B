@@ -1,0 +1,13 @@
+Phase 2.5 Windows test results, 25 November 2026
+Command: .venv\Scripts\python.exe -B -m unittest discover -s . -p "test*.py" -v
+161 previous tests preserved; 6 new; 167 passed; zero failures, errors or skips.
+Independent benchmarks: 548 response checks passed. Original tolerances retained.
+
+test_cache_and_results_are_separate_across_conventions (test_phase_2_5_torsion.TestTorsionCloseout.test_cache_and_results_are_separate_across_conventions) ... ok
+test_companion_csv_distinguishes_effective_and_catalog (test_phase_2_5_torsion.TestTorsionCloseout.test_companion_csv_distinguishes_effective_and_catalog) ... ok
+test_gui_detail_and_failed_results_invalidation (test_phase_2_5_torsion.TestTorsionCloseout.test_gui_detail_and_failed_results_invalidation) ... ok
+test_individual_assignment_reaches_gj_over_length (test_phase_2_5_torsion.TestTorsionCloseout.test_individual_assignment_reaches_gj_over_length) ... ok
+test_invalid_basis_or_required_property_is_diagnostic (test_phase_2_5_torsion.TestTorsionCloseout.test_invalid_basis_or_required_property_is_diagnostic) ... ok
+test_original_catalog_and_effective_values_are_distinct (test_phase_2_5_torsion.TestTorsionCloseout.test_original_catalog_and_effective_values_are_distinct) ... ok
+Ran 167 tests in 37.761s
+OK

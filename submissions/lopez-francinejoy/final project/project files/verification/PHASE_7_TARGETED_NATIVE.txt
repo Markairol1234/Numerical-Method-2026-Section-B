@@ -1,0 +1,6 @@
+Screen 1536, docks [223, 259], viewport 1006 x 363
+Solving Dead, Live, and Wind cases...
+Wrote C:\Users\lowelle\AppData\Local\Temp\tmpk7248zgs\forth_bridge_outputs\Forth_Bridge_Calculation_Report.pdf (7 pages)
+Viewer figure saved: C:\Users\lowelle\AppData\Local\Temp\tmpk7248zgs\rev3_loads_case1_BRIDGE_SELF-WEIGHT.png
+Eight ribbon categories, five workspaces, native bidirectional picking, coordinate draft, all four result grids and exports, settings preview/cancel/default/apply, legacy CSV companions, PNG, calculation PDF, and clean shutdown passed.
+New Project opened a disposable draft; Save As wrote a verified copy and requested detached Open. Filtered draft CSV contained the confirmed snapped record.

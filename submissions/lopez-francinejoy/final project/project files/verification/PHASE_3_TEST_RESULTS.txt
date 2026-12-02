@@ -1,0 +1,17 @@
+Windows Phase 3, 26 November 2026
+Command: .venv\Scripts\python.exe -B -m unittest discover -s . -p "test*.py" -v
+Baseline: 167 tests, all preserved. Added: 9. Passed: 176. Failures, errors, and skips: 0.
+Independent benchmark command: .venv\Scripts\python.exe -B solver_benchmarks.py
+548 response checks passed.
+
+test_coordinate_round_trips_and_independent_nodes (test_phase_3_editor.TestProjectWorkspace.test_coordinate_round_trips_and_independent_nodes) ... ok
+test_edit_properties_bulk_and_delete (test_phase_3_editor.TestProjectWorkspace.test_edit_properties_bulk_and_delete) ... ok
+test_invalid_mutations_and_parallel_warning (test_phase_3_editor.TestProjectWorkspace.test_invalid_mutations_and_parallel_warning) ... ok
+test_new_empty_save_and_analysis_gate (test_phase_3_editor.TestProjectWorkspace.test_new_empty_save_and_analysis_gate) ... ok
+test_partial_save_rolls_back_and_keeps_draft_dirty (test_phase_3_editor.TestProjectWorkspace.test_partial_save_rolls_back_and_keeps_draft_dirty) ... ok
+test_process_isolation_and_independent_axial_and_bending (test_phase_3_editor.TestProjectWorkspace.test_process_isolation_and_independent_axial_and_bending) ... ok
+test_project_load_parameters_drive_bridge_and_survive_reopen (test_phase_3_editor.TestProjectWorkspace.test_project_load_parameters_drive_bridge_and_survive_reopen) ... ok
+test_report_benchmarks_do_not_read_current_member_geometry (test_phase_3_editor.TestProjectWorkspace.test_report_benchmarks_do_not_read_current_member_geometry) ... ok
+test_save_as_external_conflict_and_invalid_open (test_phase_3_editor.TestProjectWorkspace.test_save_as_external_conflict_and_invalid_open) ... ok
+Ran 176 tests in 68.478s
+OK

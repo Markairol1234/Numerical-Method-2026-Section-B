@@ -1,0 +1,9 @@
+documentation\poster\Forth_Bridge_A1_Poster.pdf 1 pages 841.00x594.00 mm
+documentation\user_manual\Forth_Bridge_User_Manual.pdf 9 pages 210.06x296.93 mm
+documentation\validation\Forth_Bridge_Validation_Report.pdf 6 pages 210.06x296.93 mm
+verification\phase10_5_report_samples\Academic-Calculation-Report.pdf 52 pages 296.93x210.06 mm
+verification\phase10_5_label_correction\Drawing-Set.pdf 5 pages 420.12x296.93 mm
+Poster PNG (9933, 7015) (299.9994, 299.9994)
+45 relative documentation links verified.
+Eight manual screenshot inputs present. Report values, model inventory and all 548 recorded benchmark statuses checked.
+Application sources, model CSVs, requirements and launchers unchanged. Protected PDFs, CSVs and predecessor ZIP match.

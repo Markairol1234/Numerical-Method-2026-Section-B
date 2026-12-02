@@ -1,0 +1,3 @@
+Four load dialogs opened, closed and processed deferred deletion.
+Three detached probe children completed and no tracked child remained running.
+Application window closed.

@@ -1,0 +1,549 @@
+benchmark,quantity,units,reference,expected,actual,absolute_error,relative_error,absolute_tolerance,relative_tolerance,passed
+simple-Y-2-1,reaction N1,kN,"symmetry, sum(F)=0",5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-1,reaction N3,kN,"symmetry, sum(F)=0",5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-1,midspan displacement,m,Euler-Bernoulli midspan,-0.0005555555555555556,-0.0005555555555555557,1.0842021724855044e-19,1.951563910473908e-16,1e-11,1e-09,True
+simple-Y-2-1,midspan rotation,rad,symmetry,0.0,0.0,0.0,,1e-11,1e-09,True
+simple-Y-2-1,midspan moment magnitude,kN.m,simple-span equilibrium,10.0,10.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-1,first-element i-end shear,kN,simple-span vertical reaction,5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-1,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-2-1,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-2-1,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-2-1,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-2-2,reaction N1,kN,"symmetry, sum(F)=0",6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-2,reaction N3,kN,"symmetry, sum(F)=0",6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-2,midspan displacement,m,Euler-Bernoulli midspan,-0.0004166666666666667,-0.00041666666666666675,5.421010862427522e-20,1.3010426069826053e-16,1e-11,1e-09,True
+simple-Y-2-2,midspan rotation,rad,symmetry,0.0,5.782411586589358e-21,5.782411586589358e-21,,1e-11,1e-09,True
+simple-Y-2-2,midspan moment magnitude,kN.m,simple-span equilibrium,6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-2,first-element i-end shear,kN,simple-span vertical reaction,6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-2-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-2-2,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-2-2,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-2-2,joint moment residual max,kN.m,joint balance,0.0,8.881784197001252e-16,8.881784197001252e-16,,1e-08,1e-09,True
+simple-Y-4-1,reaction N1,kN,"symmetry, sum(F)=0",5.0,4.999999999999993,7.105427357601002e-15,1.4210854715202005e-15,1e-08,1e-09,True
+simple-Y-4-1,reaction N5,kN,"symmetry, sum(F)=0",5.0,4.999999999999979,2.1316282072803006e-14,4.263256414560601e-15,1e-08,1e-09,True
+simple-Y-4-1,midspan displacement,m,Euler-Bernoulli midspan,-0.0005555555555555556,-0.0005555555555555545,1.0842021724855044e-18,1.951563910473908e-15,1e-11,1e-09,True
+simple-Y-4-1,midspan rotation,rad,symmetry,0.0,6.784696261598179e-20,6.784696261598179e-20,,1e-11,1e-09,True
+simple-Y-4-1,midspan moment magnitude,kN.m,simple-span equilibrium,10.0,9.999999999999986,1.4210854715202004e-14,1.4210854715202005e-15,1e-08,1e-09,True
+simple-Y-4-1,first-element i-end shear,kN,simple-span vertical reaction,5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-4-1,global force residual norm,kN,sum(force),0.0,2.842170943040401e-14,2.842170943040401e-14,,1e-08,1e-09,True
+simple-Y-4-1,global moment residual norm,kN.m,sum(r x F + M),0.0,8.526512829121202e-14,8.526512829121202e-14,,1e-08,1e-09,True
+simple-Y-4-1,joint force residual max,kN,joint balance,0.0,4.973799150320701e-14,4.973799150320701e-14,,1e-08,1e-09,True
+simple-Y-4-1,joint moment residual max,kN.m,joint balance,0.0,2.1316282072803006e-14,2.1316282072803006e-14,,1e-08,1e-09,True
+simple-Y-4-2,reaction N1,kN,"symmetry, sum(F)=0",6.0,6.000000000000014,1.4210854715202004e-14,2.3684757858670005e-15,1e-08,1e-09,True
+simple-Y-4-2,reaction N5,kN,"symmetry, sum(F)=0",6.0,5.999999999999986,1.4210854715202004e-14,2.3684757858670005e-15,1e-08,1e-09,True
+simple-Y-4-2,midspan displacement,m,Euler-Bernoulli midspan,-0.0004166666666666667,-0.0004166666666666657,9.75781955236954e-19,2.3418766925686896e-15,1e-11,1e-09,True
+simple-Y-4-2,midspan rotation,rad,symmetry,0.0,7.915478971864542e-20,7.915478971864542e-20,,1e-11,1e-09,True
+simple-Y-4-2,midspan moment magnitude,kN.m,simple-span equilibrium,6.0,5.999999999999993,7.105427357601002e-15,1.1842378929335002e-15,1e-08,1e-09,True
+simple-Y-4-2,first-element i-end shear,kN,simple-span vertical reaction,6.0,6.000000000000014,1.4210854715202004e-14,2.3684757858670005e-15,1e-08,1e-09,True
+simple-Y-4-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Y-4-2,global moment residual norm,kN.m,sum(r x F + M),0.0,5.684341886080802e-14,5.684341886080802e-14,,1e-08,1e-09,True
+simple-Y-4-2,joint force residual max,kN,joint balance,0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+simple-Y-4-2,joint moment residual max,kN.m,joint balance,0.0,1.9539925233402755e-14,1.9539925233402755e-14,,1e-08,1e-09,True
+simple-Y-8-1,reaction N1,kN,"symmetry, sum(F)=0",5.0,4.9999999999998295,1.7053025658242404e-13,3.410605131648481e-14,1e-08,1e-09,True
+simple-Y-8-1,reaction N9,kN,"symmetry, sum(F)=0",5.0,4.999999999999744,2.5579538487363607e-13,5.1159076974727215e-14,1e-08,1e-09,True
+simple-Y-8-1,midspan displacement,m,Euler-Bernoulli midspan,-0.0005555555555555556,-0.000555555555555541,1.452830911130576e-17,2.6150956400350367e-14,1e-11,1e-09,True
+simple-Y-8-1,midspan rotation,rad,symmetry,0.0,1.5597893347300384e-18,1.5597893347300384e-18,,1e-11,1e-09,True
+simple-Y-8-1,midspan moment magnitude,kN.m,simple-span equilibrium,10.0,9.999999999999716,2.8421709430404007e-13,2.842170943040401e-14,1e-08,1e-09,True
+simple-Y-8-1,first-element i-end shear,kN,simple-span vertical reaction,5.0,4.9999999999998295,1.7053025658242404e-13,3.410605131648481e-14,1e-08,1e-09,True
+simple-Y-8-1,global force residual norm,kN,sum(force),0.0,4.263256414560601e-13,4.263256414560601e-13,,1e-08,1e-09,True
+simple-Y-8-1,global moment residual norm,kN.m,sum(r x F + M),0.0,1.0231815394945443e-12,1.0231815394945443e-12,,1e-08,1e-09,True
+simple-Y-8-1,joint force residual max,kN,joint balance,0.0,4.831690603168681e-13,4.831690603168681e-13,,1e-08,1e-09,True
+simple-Y-8-1,joint moment residual max,kN.m,joint balance,0.0,2.0605739337042905e-13,2.0605739337042905e-13,,1e-08,1e-09,True
+simple-Y-8-2,reaction N1,kN,"symmetry, sum(F)=0",6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-8-2,reaction N9,kN,"symmetry, sum(F)=0",6.0,5.999999999999886,1.1368683772161603e-13,1.8947806286936004e-14,1e-08,1e-09,True
+simple-Y-8-2,midspan displacement,m,Euler-Bernoulli midspan,-0.0004166666666666667,-0.00041666666666665563,1.1058862159352145e-17,2.6541269182445145e-14,1e-11,1e-09,True
+simple-Y-8-2,midspan rotation,rad,symmetry,0.0,1.1983747327803953e-18,1.1983747327803953e-18,,1e-11,1e-09,True
+simple-Y-8-2,midspan moment magnitude,kN.m,simple-span equilibrium,6.0,5.9999999999998295,1.7053025658242404e-13,2.842170943040401e-14,1e-08,1e-09,True
+simple-Y-8-2,first-element i-end shear,kN,simple-span vertical reaction,6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Y-8-2,global force residual norm,kN,sum(force),0.0,1.1368683772161603e-13,1.1368683772161603e-13,,1e-08,1e-09,True
+simple-Y-8-2,global moment residual norm,kN.m,sum(r x F + M),0.0,4.547473508864641e-13,4.547473508864641e-13,,1e-08,1e-09,True
+simple-Y-8-2,joint force residual max,kN,joint balance,0.0,3.979039320256561e-13,3.979039320256561e-13,,1e-08,1e-09,True
+simple-Y-8-2,joint moment residual max,kN.m,joint balance,0.0,8.662226491651393e-14,8.662226491651393e-14,,1e-08,1e-09,True
+cantilever-Y-1-1,tip displacement,m,Euler-Bernoulli cantilever,0.008888888888888889,0.008888888888888889,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-1-1,tip rotation,rad,Euler-Bernoulli cantilever,0.0033333333333333335,0.003333333333333333,4.336808689942018e-19,1.3010426069826053e-16,1e-11,1e-09,True
+cantilever-Y-1-1,support force,kN,sum(F)=0,-10.0,-10.0,0.0,0.0,1e-08,1e-09,True
+cantilever-Y-1-1,support moment,kN.m,sum(M)=0,-40.0,-39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Y-1-1,i-end moment,kN.m,root action,-40.0,-39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Y-1-1,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-1,global moment residual norm,kN.m,sum(r x F + M),0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Y-1-1,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-1,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-2,tip displacement,m,Euler-Bernoulli cantilever,0.002,0.002,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-1-2,tip rotation,rad,Euler-Bernoulli cantilever,0.001,0.001,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-1-2,support force,kN,sum(F)=0,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-2,support moment,kN.m,sum(M)=0,-6.0,-5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Y-1-2,i-end moment,kN.m,root action,-6.0,-5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Y-1-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-2,global moment residual norm,kN.m,sum(r x F + M),0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+cantilever-Y-1-2,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-2,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-3,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.004,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-1-3,tip rotation,rad,Euler-Bernoulli cantilever,0.0013333333333333333,0.0013333333333333333,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-1-3,support force,kN,sum(F)=0,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+cantilever-Y-1-3,support moment,kN.m,sum(M)=0,-24.0,-23.999999999999996,3.552713678800501e-15,1.4802973661668753e-16,1e-08,1e-09,True
+cantilever-Y-1-3,i-end moment,kN.m,root action,-24.0,-23.999999999999996,3.552713678800501e-15,1.4802973661668753e-16,1e-08,1e-09,True
+cantilever-Y-1-3,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-3,global moment residual norm,kN.m,sum(r x F + M),0.0,3.552713678800501e-15,3.552713678800501e-15,,1e-08,1e-09,True
+cantilever-Y-1-3,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-1-3,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-2-1,tip displacement,m,Euler-Bernoulli cantilever,0.008888888888888889,0.008888888888888889,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-2-1,tip rotation,rad,Euler-Bernoulli cantilever,0.0033333333333333335,0.003333333333333333,4.336808689942018e-19,1.3010426069826053e-16,1e-11,1e-09,True
+cantilever-Y-2-1,support force,kN,sum(F)=0,-10.0,-10.0,0.0,0.0,1e-08,1e-09,True
+cantilever-Y-2-1,support moment,kN.m,sum(M)=0,-40.0,-39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Y-2-1,i-end moment,kN.m,root action,-40.0,-39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Y-2-1,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-2-1,global moment residual norm,kN.m,sum(r x F + M),0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Y-2-1,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-2-1,joint moment residual max,kN.m,joint balance,0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Y-2-2,tip displacement,m,Euler-Bernoulli cantilever,0.002,0.002,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-2-2,tip rotation,rad,Euler-Bernoulli cantilever,0.001,0.001,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-2-2,support force,kN,sum(F)=0,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-2-2,support moment,kN.m,sum(M)=0,-6.0,-5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Y-2-2,i-end moment,kN.m,root action,-6.0,-5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Y-2-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-2-2,global moment residual norm,kN.m,sum(r x F + M),0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+cantilever-Y-2-2,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Y-2-2,joint moment residual max,kN.m,joint balance,0.0,3.552713678800501e-15,3.552713678800501e-15,,1e-08,1e-09,True
+cantilever-Y-2-3,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.004,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-2-3,tip rotation,rad,Euler-Bernoulli cantilever,0.0013333333333333333,0.001333333333333333,2.168404344971009e-19,1.6263032587282567e-16,1e-11,1e-09,True
+cantilever-Y-2-3,support force,kN,sum(F)=0,-12.0,-12.000000000000014,1.4210854715202004e-14,1.1842378929335002e-15,1e-08,1e-09,True
+cantilever-Y-2-3,support moment,kN.m,sum(M)=0,-24.0,-24.000000000000007,7.105427357601002e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Y-2-3,i-end moment,kN.m,root action,-24.0,-24.000000000000007,7.105427357601002e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Y-2-3,global force residual norm,kN,sum(force),0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Y-2-3,global moment residual norm,kN.m,sum(r x F + M),0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Y-2-3,joint force residual max,kN,joint balance,0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Y-2-3,joint moment residual max,kN.m,joint balance,0.0,1.0658141036401503e-14,1.0658141036401503e-14,,1e-08,1e-09,True
+cantilever-Y-4-1,tip displacement,m,Euler-Bernoulli cantilever,0.008888888888888889,0.008888888888888898,8.673617379884035e-18,9.75781955236954e-16,1e-11,1e-09,True
+cantilever-Y-4-1,tip rotation,rad,Euler-Bernoulli cantilever,0.0033333333333333335,0.0033333333333333327,8.673617379884035e-19,2.6020852139652106e-16,1e-11,1e-09,True
+cantilever-Y-4-1,support force,kN,sum(F)=0,-10.0,-10.000000000000057,5.684341886080802e-14,5.684341886080802e-15,1e-08,1e-09,True
+cantilever-Y-4-1,support moment,kN.m,sum(M)=0,-40.0,-40.000000000000085,8.526512829121202e-14,2.1316282072803005e-15,1e-08,1e-09,True
+cantilever-Y-4-1,i-end moment,kN.m,root action,-40.0,-40.00000000000009,9.237055564881302e-14,2.3092638912203257e-15,1e-08,1e-09,True
+cantilever-Y-4-1,global force residual norm,kN,sum(force),0.0,5.684341886080802e-14,5.684341886080802e-14,,1e-08,1e-09,True
+cantilever-Y-4-1,global moment residual norm,kN.m,sum(r x F + M),0.0,8.526512829121202e-14,8.526512829121202e-14,,1e-08,1e-09,True
+cantilever-Y-4-1,joint force residual max,kN,joint balance,0.0,1.7053025658242404e-13,1.7053025658242404e-13,,1e-08,1e-09,True
+cantilever-Y-4-1,joint moment residual max,kN.m,joint balance,0.0,5.684341886080802e-14,5.684341886080802e-14,,1e-08,1e-09,True
+cantilever-Y-4-2,tip displacement,m,Euler-Bernoulli cantilever,0.002,0.0020000000000000018,1.734723475976807e-18,8.673617379884035e-16,1e-11,1e-09,True
+cantilever-Y-4-2,tip rotation,rad,Euler-Bernoulli cantilever,0.001,0.001,0.0,0.0,1e-11,1e-09,True
+cantilever-Y-4-2,support force,kN,sum(F)=0,0.0,-1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Y-4-2,support moment,kN.m,sum(M)=0,-6.0,-6.000000000000018,1.7763568394002505e-14,2.960594732333751e-15,1e-08,1e-09,True
+cantilever-Y-4-2,i-end moment,kN.m,root action,-6.0,-6.000000000000018,1.7763568394002505e-14,2.960594732333751e-15,1e-08,1e-09,True
+cantilever-Y-4-2,global force residual norm,kN,sum(force),0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Y-4-2,global moment residual norm,kN.m,sum(r x F + M),0.0,1.7763568394002505e-14,1.7763568394002505e-14,,1e-08,1e-09,True
+cantilever-Y-4-2,joint force residual max,kN,joint balance,0.0,2.842170943040401e-14,2.842170943040401e-14,,1e-08,1e-09,True
+cantilever-Y-4-2,joint moment residual max,kN.m,joint balance,0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Y-4-3,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.004000000000000005,5.204170427930421e-18,1.3010426069826053e-15,1e-11,1e-09,True
+cantilever-Y-4-3,tip rotation,rad,Euler-Bernoulli cantilever,0.0013333333333333333,0.001333333333333333,2.168404344971009e-19,1.6263032587282567e-16,1e-11,1e-09,True
+cantilever-Y-4-3,support force,kN,sum(F)=0,-12.0,-12.000000000000071,7.105427357601002e-14,5.921189464667502e-15,1e-08,1e-09,True
+cantilever-Y-4-3,support moment,kN.m,sum(M)=0,-24.0,-24.000000000000078,7.815970093361102e-14,3.2566542055671257e-15,1e-08,1e-09,True
+cantilever-Y-4-3,i-end moment,kN.m,root action,-24.0,-24.000000000000078,7.815970093361102e-14,3.2566542055671257e-15,1e-08,1e-09,True
+cantilever-Y-4-3,global force residual norm,kN,sum(force),0.0,7.105427357601002e-14,7.105427357601002e-14,,1e-08,1e-09,True
+cantilever-Y-4-3,global moment residual norm,kN.m,sum(r x F + M),0.0,7.815970093361102e-14,7.815970093361102e-14,,1e-08,1e-09,True
+cantilever-Y-4-3,joint force residual max,kN,joint balance,0.0,8.526512829121202e-14,8.526512829121202e-14,,1e-08,1e-09,True
+cantilever-Y-4-3,joint moment residual max,kN.m,joint balance,0.0,6.394884621840902e-14,6.394884621840902e-14,,1e-08,1e-09,True
+cantilever-Y-8-1,tip displacement,m,Euler-Bernoulli cantilever,0.008888888888888889,0.008888888888885954,2.9351521213527576e-15,3.3020461365218523e-13,1e-11,1e-09,True
+cantilever-Y-8-1,tip rotation,rad,Euler-Bernoulli cantilever,0.0033333333333333335,0.003333333333332325,1.0087417012805133e-15,3.02622510384154e-13,1e-11,1e-09,True
+cantilever-Y-8-1,support force,kN,sum(F)=0,-10.0,-9.999999999995566,4.433786671143025e-12,4.433786671143025e-13,1e-08,1e-09,True
+cantilever-Y-8-1,support moment,kN.m,sum(M)=0,-40.0,-39.99999999998418,1.581668129801983e-11,3.9541703245049574e-13,1e-08,1e-09,True
+cantilever-Y-8-1,i-end moment,kN.m,root action,-40.0,-39.999999999984176,1.582378672537743e-11,3.9559466813443576e-13,1e-08,1e-09,True
+cantilever-Y-8-1,global force residual norm,kN,sum(force),0.0,4.433786671143025e-12,4.433786671143025e-12,,1e-08,1e-09,True
+cantilever-Y-8-1,global moment residual norm,kN.m,sum(r x F + M),0.0,1.581668129801983e-11,1.581668129801983e-11,,1e-08,1e-09,True
+cantilever-Y-8-1,joint force residual max,kN,joint balance,0.0,1.1368683772161603e-12,1.1368683772161603e-12,,1e-08,1e-09,True
+cantilever-Y-8-1,joint moment residual max,kN.m,joint balance,0.0,1.4779288903810084e-12,1.4779288903810084e-12,,1e-08,1e-09,True
+cantilever-Y-8-2,tip displacement,m,Euler-Bernoulli cantilever,0.002,0.001999999999999398,6.019490461639521e-16,3.0097452308197603e-13,1e-11,1e-09,True
+cantilever-Y-8-2,tip rotation,rad,Euler-Bernoulli cantilever,0.001,0.0009999999999997914,2.0860049798621105e-16,2.0860049798621105e-13,1e-11,1e-09,True
+cantilever-Y-8-2,support force,kN,sum(F)=0,0.0,1.0231815394945443e-12,1.0231815394945443e-12,,1e-08,1e-09,True
+cantilever-Y-8-2,support moment,kN.m,sum(M)=0,-6.0,-5.99999999999684,3.1601388172930456e-12,5.266898028821743e-13,1e-08,1e-09,True
+cantilever-Y-8-2,i-end moment,kN.m,root action,-6.0,-5.99999999999684,3.1601388172930456e-12,5.266898028821743e-13,1e-08,1e-09,True
+cantilever-Y-8-2,global force residual norm,kN,sum(force),0.0,1.0231815394945443e-12,1.0231815394945443e-12,,1e-08,1e-09,True
+cantilever-Y-8-2,global moment residual norm,kN.m,sum(r x F + M),0.0,3.1601388172930456e-12,3.1601388172930456e-12,,1e-08,1e-09,True
+cantilever-Y-8-2,joint force residual max,kN,joint balance,0.0,6.821210263296962e-13,6.821210263296962e-13,,1e-08,1e-09,True
+cantilever-Y-8-2,joint moment residual max,kN.m,joint balance,0.0,1.8474111129762605e-13,1.8474111129762605e-13,,1e-08,1e-09,True
+cantilever-Y-8-3,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.0039999999999986175,1.3825746103535153e-15,3.456436525883788e-13,1e-11,1e-09,True
+cantilever-Y-8-3,tip rotation,rad,Euler-Bernoulli cantilever,0.0013333333333333333,0.0013333333333328597,4.735795089416683e-16,3.5518463170625125e-13,1e-11,1e-09,True
+cantilever-Y-8-3,support force,kN,sum(F)=0,-12.0,-11.999999999998181,1.8189894035458565e-12,1.5158245029548803e-13,1e-08,1e-09,True
+cantilever-Y-8-3,support moment,kN.m,sum(M)=0,-24.0,-23.999999999992518,7.482015007553855e-12,3.1175062531474396e-13,1e-08,1e-09,True
+cantilever-Y-8-3,i-end moment,kN.m,root action,-24.0,-23.999999999992514,7.485567721232655e-12,3.1189865505136066e-13,1e-08,1e-09,True
+cantilever-Y-8-3,global force residual norm,kN,sum(force),0.0,1.8189894035458565e-12,1.8189894035458565e-12,,1e-08,1e-09,True
+cantilever-Y-8-3,global moment residual norm,kN.m,sum(r x F + M),0.0,7.482015007553855e-12,7.482015007553855e-12,,1e-08,1e-09,True
+cantilever-Y-8-3,joint force residual max,kN,joint balance,0.0,1.4779288903810084e-12,1.4779288903810084e-12,,1e-08,1e-09,True
+cantilever-Y-8-3,joint moment residual max,kN.m,joint balance,0.0,9.663381206337363e-13,9.663381206337363e-13,,1e-08,1e-09,True
+simple-Z-2-1,reaction N1,kN,"symmetry, sum(F)=0",5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-1,reaction N3,kN,"symmetry, sum(F)=0",5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-1,midspan displacement,m,Euler-Bernoulli midspan,-0.0011111111111111111,-0.0011111111111111113,2.168404344971009e-19,1.951563910473908e-16,1e-11,1e-09,True
+simple-Z-2-1,midspan rotation,rad,symmetry,0.0,0.0,0.0,,1e-11,1e-09,True
+simple-Z-2-1,midspan moment magnitude,kN.m,simple-span equilibrium,10.0,10.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-1,first-element i-end shear,kN,simple-span vertical reaction,5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-1,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-2-1,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-2-1,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-2-1,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-2-2,reaction N1,kN,"symmetry, sum(F)=0",6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-2,reaction N3,kN,"symmetry, sum(F)=0",6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-2,midspan displacement,m,Euler-Bernoulli midspan,-0.0008333333333333334,-0.0008333333333333335,1.0842021724855044e-19,1.3010426069826053e-16,1e-11,1e-09,True
+simple-Z-2-2,midspan rotation,rad,symmetry,0.0,-1.1564823173178716e-20,1.1564823173178716e-20,,1e-11,1e-09,True
+simple-Z-2-2,midspan moment magnitude,kN.m,simple-span equilibrium,6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-2,first-element i-end shear,kN,simple-span vertical reaction,6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-2-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-2-2,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-2-2,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-2-2,joint moment residual max,kN.m,joint balance,0.0,8.881784197001252e-16,8.881784197001252e-16,,1e-08,1e-09,True
+simple-Z-4-1,reaction N1,kN,"symmetry, sum(F)=0",5.0,4.999999999999993,7.105427357601002e-15,1.4210854715202005e-15,1e-08,1e-09,True
+simple-Z-4-1,reaction N5,kN,"symmetry, sum(F)=0",5.0,4.999999999999979,2.1316282072803006e-14,4.263256414560601e-15,1e-08,1e-09,True
+simple-Z-4-1,midspan displacement,m,Euler-Bernoulli midspan,-0.0011111111111111111,-0.001111111111111109,2.168404344971009e-18,1.951563910473908e-15,1e-11,1e-09,True
+simple-Z-4-1,midspan rotation,rad,symmetry,0.0,-1.3569392523196357e-19,1.3569392523196357e-19,,1e-11,1e-09,True
+simple-Z-4-1,midspan moment magnitude,kN.m,simple-span equilibrium,10.0,9.999999999999986,1.4210854715202004e-14,1.4210854715202005e-15,1e-08,1e-09,True
+simple-Z-4-1,first-element i-end shear,kN,simple-span vertical reaction,5.0,5.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-4-1,global force residual norm,kN,sum(force),0.0,2.842170943040401e-14,2.842170943040401e-14,,1e-08,1e-09,True
+simple-Z-4-1,global moment residual norm,kN.m,sum(r x F + M),0.0,8.526512829121202e-14,8.526512829121202e-14,,1e-08,1e-09,True
+simple-Z-4-1,joint force residual max,kN,joint balance,0.0,4.973799150320701e-14,4.973799150320701e-14,,1e-08,1e-09,True
+simple-Z-4-1,joint moment residual max,kN.m,joint balance,0.0,2.1316282072803006e-14,2.1316282072803006e-14,,1e-08,1e-09,True
+simple-Z-4-2,reaction N1,kN,"symmetry, sum(F)=0",6.0,6.000000000000014,1.4210854715202004e-14,2.3684757858670005e-15,1e-08,1e-09,True
+simple-Z-4-2,reaction N5,kN,"symmetry, sum(F)=0",6.0,5.999999999999986,1.4210854715202004e-14,2.3684757858670005e-15,1e-08,1e-09,True
+simple-Z-4-2,midspan displacement,m,Euler-Bernoulli midspan,-0.0008333333333333334,-0.0008333333333333314,1.951563910473908e-18,2.3418766925686896e-15,1e-11,1e-09,True
+simple-Z-4-2,midspan rotation,rad,symmetry,0.0,-1.5830957943729085e-19,1.5830957943729085e-19,,1e-11,1e-09,True
+simple-Z-4-2,midspan moment magnitude,kN.m,simple-span equilibrium,6.0,5.999999999999993,7.105427357601002e-15,1.1842378929335002e-15,1e-08,1e-09,True
+simple-Z-4-2,first-element i-end shear,kN,simple-span vertical reaction,6.0,6.000000000000021,2.1316282072803006e-14,3.552713678800501e-15,1e-08,1e-09,True
+simple-Z-4-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+simple-Z-4-2,global moment residual norm,kN.m,sum(r x F + M),0.0,5.684341886080802e-14,5.684341886080802e-14,,1e-08,1e-09,True
+simple-Z-4-2,joint force residual max,kN,joint balance,0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+simple-Z-4-2,joint moment residual max,kN.m,joint balance,0.0,1.9539925233402755e-14,1.9539925233402755e-14,,1e-08,1e-09,True
+simple-Z-8-1,reaction N1,kN,"symmetry, sum(F)=0",5.0,4.9999999999998295,1.7053025658242404e-13,3.410605131648481e-14,1e-08,1e-09,True
+simple-Z-8-1,reaction N9,kN,"symmetry, sum(F)=0",5.0,4.999999999999744,2.5579538487363607e-13,5.1159076974727215e-14,1e-08,1e-09,True
+simple-Z-8-1,midspan displacement,m,Euler-Bernoulli midspan,-0.0011111111111111111,-0.001111111111111082,2.905661822261152e-17,2.6150956400350367e-14,1e-11,1e-09,True
+simple-Z-8-1,midspan rotation,rad,symmetry,0.0,-3.1195786694600768e-18,3.1195786694600768e-18,,1e-11,1e-09,True
+simple-Z-8-1,midspan moment magnitude,kN.m,simple-span equilibrium,10.0,9.999999999999659,3.410605131648481e-13,3.410605131648481e-14,1e-08,1e-09,True
+simple-Z-8-1,first-element i-end shear,kN,simple-span vertical reaction,5.0,4.999999999999858,1.4210854715202004e-13,2.842170943040401e-14,1e-08,1e-09,True
+simple-Z-8-1,global force residual norm,kN,sum(force),0.0,4.263256414560601e-13,4.263256414560601e-13,,1e-08,1e-09,True
+simple-Z-8-1,global moment residual norm,kN.m,sum(r x F + M),0.0,1.0231815394945443e-12,1.0231815394945443e-12,,1e-08,1e-09,True
+simple-Z-8-1,joint force residual max,kN,joint balance,0.0,4.831690603168681e-13,4.831690603168681e-13,,1e-08,1e-09,True
+simple-Z-8-1,joint moment residual max,kN.m,joint balance,0.0,2.0605739337042905e-13,2.0605739337042905e-13,,1e-08,1e-09,True
+simple-Z-8-2,reaction N1,kN,"symmetry, sum(F)=0",6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-8-2,reaction N9,kN,"symmetry, sum(F)=0",6.0,5.999999999999886,1.1368683772161603e-13,1.8947806286936004e-14,1e-08,1e-09,True
+simple-Z-8-2,midspan displacement,m,Euler-Bernoulli midspan,-0.0008333333333333334,-0.0008333333333333113,2.211772431870429e-17,2.6541269182445145e-14,1e-11,1e-09,True
+simple-Z-8-2,midspan rotation,rad,symmetry,0.0,-2.3967494655607906e-18,2.3967494655607906e-18,,1e-11,1e-09,True
+simple-Z-8-2,midspan moment magnitude,kN.m,simple-span equilibrium,6.0,5.9999999999998295,1.7053025658242404e-13,2.842170943040401e-14,1e-08,1e-09,True
+simple-Z-8-2,first-element i-end shear,kN,simple-span vertical reaction,6.0,6.0,0.0,0.0,1e-08,1e-09,True
+simple-Z-8-2,global force residual norm,kN,sum(force),0.0,1.1368683772161603e-13,1.1368683772161603e-13,,1e-08,1e-09,True
+simple-Z-8-2,global moment residual norm,kN.m,sum(r x F + M),0.0,4.547473508864641e-13,4.547473508864641e-13,,1e-08,1e-09,True
+simple-Z-8-2,joint force residual max,kN,joint balance,0.0,3.979039320256561e-13,3.979039320256561e-13,,1e-08,1e-09,True
+simple-Z-8-2,joint moment residual max,kN.m,joint balance,0.0,8.662226491651393e-14,8.662226491651393e-14,,1e-08,1e-09,True
+cantilever-Z-1-1,tip displacement,m,Euler-Bernoulli cantilever,0.017777777777777778,0.017777777777777778,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-1-1,tip rotation,rad,Euler-Bernoulli cantilever,-0.006666666666666667,-0.006666666666666666,8.673617379884035e-19,1.3010426069826053e-16,1e-11,1e-09,True
+cantilever-Z-1-1,support force,kN,sum(F)=0,-10.0,-10.0,0.0,0.0,1e-08,1e-09,True
+cantilever-Z-1-1,support moment,kN.m,sum(M)=0,40.0,39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Z-1-1,i-end moment,kN.m,root action,40.0,39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Z-1-1,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-1,global moment residual norm,kN.m,sum(r x F + M),0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Z-1-1,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-1,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-2,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.004,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-1-2,tip rotation,rad,Euler-Bernoulli cantilever,-0.002,-0.002,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-1-2,support force,kN,sum(F)=0,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-2,support moment,kN.m,sum(M)=0,6.0,5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Z-1-2,i-end moment,kN.m,root action,6.0,5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Z-1-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-2,global moment residual norm,kN.m,sum(r x F + M),0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+cantilever-Z-1-2,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-2,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-3,tip displacement,m,Euler-Bernoulli cantilever,0.008,0.008,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-1-3,tip rotation,rad,Euler-Bernoulli cantilever,-0.0026666666666666666,-0.0026666666666666666,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-1-3,support force,kN,sum(F)=0,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+cantilever-Z-1-3,support moment,kN.m,sum(M)=0,24.0,23.999999999999996,3.552713678800501e-15,1.4802973661668753e-16,1e-08,1e-09,True
+cantilever-Z-1-3,i-end moment,kN.m,root action,24.0,23.999999999999996,3.552713678800501e-15,1.4802973661668753e-16,1e-08,1e-09,True
+cantilever-Z-1-3,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-3,global moment residual norm,kN.m,sum(r x F + M),0.0,3.552713678800501e-15,3.552713678800501e-15,,1e-08,1e-09,True
+cantilever-Z-1-3,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-1-3,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-2-1,tip displacement,m,Euler-Bernoulli cantilever,0.017777777777777778,0.017777777777777778,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-2-1,tip rotation,rad,Euler-Bernoulli cantilever,-0.006666666666666667,-0.006666666666666666,8.673617379884035e-19,1.3010426069826053e-16,1e-11,1e-09,True
+cantilever-Z-2-1,support force,kN,sum(F)=0,-10.0,-10.0,0.0,0.0,1e-08,1e-09,True
+cantilever-Z-2-1,support moment,kN.m,sum(M)=0,40.0,39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Z-2-1,i-end moment,kN.m,root action,40.0,39.99999999999999,7.105427357601002e-15,1.7763568394002506e-16,1e-08,1e-09,True
+cantilever-Z-2-1,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-2-1,global moment residual norm,kN.m,sum(r x F + M),0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Z-2-1,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-2-1,joint moment residual max,kN.m,joint balance,0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Z-2-2,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.004,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-2-2,tip rotation,rad,Euler-Bernoulli cantilever,-0.002,-0.002,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-2-2,support force,kN,sum(F)=0,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-2-2,support moment,kN.m,sum(M)=0,6.0,5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Z-2-2,i-end moment,kN.m,root action,6.0,5.999999999999998,1.7763568394002505e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Z-2-2,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-2-2,global moment residual norm,kN.m,sum(r x F + M),0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+cantilever-Z-2-2,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+cantilever-Z-2-2,joint moment residual max,kN.m,joint balance,0.0,3.552713678800501e-15,3.552713678800501e-15,,1e-08,1e-09,True
+cantilever-Z-2-3,tip displacement,m,Euler-Bernoulli cantilever,0.008,0.008,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-2-3,tip rotation,rad,Euler-Bernoulli cantilever,-0.0026666666666666666,-0.002666666666666666,4.336808689942018e-19,1.6263032587282567e-16,1e-11,1e-09,True
+cantilever-Z-2-3,support force,kN,sum(F)=0,-12.0,-12.000000000000014,1.4210854715202004e-14,1.1842378929335002e-15,1e-08,1e-09,True
+cantilever-Z-2-3,support moment,kN.m,sum(M)=0,24.0,24.000000000000007,7.105427357601002e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Z-2-3,i-end moment,kN.m,root action,24.0,24.000000000000007,7.105427357601002e-15,2.9605947323337506e-16,1e-08,1e-09,True
+cantilever-Z-2-3,global force residual norm,kN,sum(force),0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Z-2-3,global moment residual norm,kN.m,sum(r x F + M),0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Z-2-3,joint force residual max,kN,joint balance,0.0,7.105427357601002e-15,7.105427357601002e-15,,1e-08,1e-09,True
+cantilever-Z-2-3,joint moment residual max,kN.m,joint balance,0.0,1.0658141036401503e-14,1.0658141036401503e-14,,1e-08,1e-09,True
+cantilever-Z-4-1,tip displacement,m,Euler-Bernoulli cantilever,0.017777777777777778,0.017777777777777795,1.734723475976807e-17,9.75781955236954e-16,1e-11,1e-09,True
+cantilever-Z-4-1,tip rotation,rad,Euler-Bernoulli cantilever,-0.006666666666666667,-0.006666666666666665,1.734723475976807e-18,2.6020852139652106e-16,1e-11,1e-09,True
+cantilever-Z-4-1,support force,kN,sum(F)=0,-10.0,-10.000000000000057,5.684341886080802e-14,5.684341886080802e-15,1e-08,1e-09,True
+cantilever-Z-4-1,support moment,kN.m,sum(M)=0,40.0,40.000000000000085,8.526512829121202e-14,2.1316282072803005e-15,1e-08,1e-09,True
+cantilever-Z-4-1,i-end moment,kN.m,root action,40.0,40.000000000000085,8.526512829121202e-14,2.1316282072803005e-15,1e-08,1e-09,True
+cantilever-Z-4-1,global force residual norm,kN,sum(force),0.0,5.684341886080802e-14,5.684341886080802e-14,,1e-08,1e-09,True
+cantilever-Z-4-1,global moment residual norm,kN.m,sum(r x F + M),0.0,8.526512829121202e-14,8.526512829121202e-14,,1e-08,1e-09,True
+cantilever-Z-4-1,joint force residual max,kN,joint balance,0.0,1.7053025658242404e-13,1.7053025658242404e-13,,1e-08,1e-09,True
+cantilever-Z-4-1,joint moment residual max,kN.m,joint balance,0.0,5.684341886080802e-14,5.684341886080802e-14,,1e-08,1e-09,True
+cantilever-Z-4-2,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.0040000000000000036,3.469446951953614e-18,8.673617379884035e-16,1e-11,1e-09,True
+cantilever-Z-4-2,tip rotation,rad,Euler-Bernoulli cantilever,-0.002,-0.002,0.0,0.0,1e-11,1e-09,True
+cantilever-Z-4-2,support force,kN,sum(F)=0,0.0,-1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Z-4-2,support moment,kN.m,sum(M)=0,6.0,6.000000000000018,1.7763568394002505e-14,2.960594732333751e-15,1e-08,1e-09,True
+cantilever-Z-4-2,i-end moment,kN.m,root action,6.0,6.000000000000018,1.7763568394002505e-14,2.960594732333751e-15,1e-08,1e-09,True
+cantilever-Z-4-2,global force residual norm,kN,sum(force),0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Z-4-2,global moment residual norm,kN.m,sum(r x F + M),0.0,1.7763568394002505e-14,1.7763568394002505e-14,,1e-08,1e-09,True
+cantilever-Z-4-2,joint force residual max,kN,joint balance,0.0,2.842170943040401e-14,2.842170943040401e-14,,1e-08,1e-09,True
+cantilever-Z-4-2,joint moment residual max,kN.m,joint balance,0.0,1.4210854715202004e-14,1.4210854715202004e-14,,1e-08,1e-09,True
+cantilever-Z-4-3,tip displacement,m,Euler-Bernoulli cantilever,0.008,0.00800000000000001,1.0408340855860843e-17,1.3010426069826053e-15,1e-11,1e-09,True
+cantilever-Z-4-3,tip rotation,rad,Euler-Bernoulli cantilever,-0.0026666666666666666,-0.002666666666666666,4.336808689942018e-19,1.6263032587282567e-16,1e-11,1e-09,True
+cantilever-Z-4-3,support force,kN,sum(F)=0,-12.0,-12.000000000000071,7.105427357601002e-14,5.921189464667502e-15,1e-08,1e-09,True
+cantilever-Z-4-3,support moment,kN.m,sum(M)=0,24.0,24.000000000000078,7.815970093361102e-14,3.2566542055671257e-15,1e-08,1e-09,True
+cantilever-Z-4-3,i-end moment,kN.m,root action,24.0,24.000000000000078,7.815970093361102e-14,3.2566542055671257e-15,1e-08,1e-09,True
+cantilever-Z-4-3,global force residual norm,kN,sum(force),0.0,7.105427357601002e-14,7.105427357601002e-14,,1e-08,1e-09,True
+cantilever-Z-4-3,global moment residual norm,kN.m,sum(r x F + M),0.0,7.815970093361102e-14,7.815970093361102e-14,,1e-08,1e-09,True
+cantilever-Z-4-3,joint force residual max,kN,joint balance,0.0,8.526512829121202e-14,8.526512829121202e-14,,1e-08,1e-09,True
+cantilever-Z-4-3,joint moment residual max,kN.m,joint balance,0.0,6.394884621840902e-14,6.394884621840902e-14,,1e-08,1e-09,True
+cantilever-Z-8-1,tip displacement,m,Euler-Bernoulli cantilever,0.017777777777777778,0.017777777777771907,5.870304242705515e-15,3.3020461365218523e-13,1e-11,1e-09,True
+cantilever-Z-8-1,tip rotation,rad,Euler-Bernoulli cantilever,-0.006666666666666667,-0.00666666666666465,2.0174834025610267e-15,3.02622510384154e-13,1e-11,1e-09,True
+cantilever-Z-8-1,support force,kN,sum(F)=0,-10.0,-9.999999999995566,4.433786671143025e-12,4.433786671143025e-13,1e-08,1e-09,True
+cantilever-Z-8-1,support moment,kN.m,sum(M)=0,40.0,39.99999999998418,1.581668129801983e-11,3.9541703245049574e-13,1e-08,1e-09,True
+cantilever-Z-8-1,i-end moment,kN.m,root action,40.0,39.99999999998418,1.581668129801983e-11,3.9541703245049574e-13,1e-08,1e-09,True
+cantilever-Z-8-1,global force residual norm,kN,sum(force),0.0,4.433786671143025e-12,4.433786671143025e-12,,1e-08,1e-09,True
+cantilever-Z-8-1,global moment residual norm,kN.m,sum(r x F + M),0.0,1.581668129801983e-11,1.581668129801983e-11,,1e-08,1e-09,True
+cantilever-Z-8-1,joint force residual max,kN,joint balance,0.0,1.1368683772161603e-12,1.1368683772161603e-12,,1e-08,1e-09,True
+cantilever-Z-8-1,joint moment residual max,kN.m,joint balance,0.0,1.4779288903810084e-12,1.4779288903810084e-12,,1e-08,1e-09,True
+cantilever-Z-8-2,tip displacement,m,Euler-Bernoulli cantilever,0.004,0.003999999999998796,1.2038980923279041e-15,3.0097452308197603e-13,1e-11,1e-09,True
+cantilever-Z-8-2,tip rotation,rad,Euler-Bernoulli cantilever,-0.002,-0.001999999999999583,4.172009959724221e-16,2.0860049798621105e-13,1e-11,1e-09,True
+cantilever-Z-8-2,support force,kN,sum(F)=0,0.0,1.0231815394945443e-12,1.0231815394945443e-12,,1e-08,1e-09,True
+cantilever-Z-8-2,support moment,kN.m,sum(M)=0,6.0,5.99999999999684,3.1601388172930456e-12,5.266898028821743e-13,1e-08,1e-09,True
+cantilever-Z-8-2,i-end moment,kN.m,root action,6.0,5.99999999999684,3.1601388172930456e-12,5.266898028821743e-13,1e-08,1e-09,True
+cantilever-Z-8-2,global force residual norm,kN,sum(force),0.0,1.0231815394945443e-12,1.0231815394945443e-12,,1e-08,1e-09,True
+cantilever-Z-8-2,global moment residual norm,kN.m,sum(r x F + M),0.0,3.1601388172930456e-12,3.1601388172930456e-12,,1e-08,1e-09,True
+cantilever-Z-8-2,joint force residual max,kN,joint balance,0.0,6.821210263296962e-13,6.821210263296962e-13,,1e-08,1e-09,True
+cantilever-Z-8-2,joint moment residual max,kN.m,joint balance,0.0,1.8474111129762605e-13,1.8474111129762605e-13,,1e-08,1e-09,True
+cantilever-Z-8-3,tip displacement,m,Euler-Bernoulli cantilever,0.008,0.007999999999997235,2.7651492207070305e-15,3.456436525883788e-13,1e-11,1e-09,True
+cantilever-Z-8-3,tip rotation,rad,Euler-Bernoulli cantilever,-0.0026666666666666666,-0.0026666666666657194,9.471590178833367e-16,3.5518463170625125e-13,1e-11,1e-09,True
+cantilever-Z-8-3,support force,kN,sum(F)=0,-12.0,-11.999999999998181,1.8189894035458565e-12,1.5158245029548803e-13,1e-08,1e-09,True
+cantilever-Z-8-3,support moment,kN.m,sum(M)=0,24.0,23.999999999992518,7.482015007553855e-12,3.1175062531474396e-13,1e-08,1e-09,True
+cantilever-Z-8-3,i-end moment,kN.m,root action,24.0,23.999999999992518,7.482015007553855e-12,3.1175062531474396e-13,1e-08,1e-09,True
+cantilever-Z-8-3,global force residual norm,kN,sum(force),0.0,1.8189894035458565e-12,1.8189894035458565e-12,,1e-08,1e-09,True
+cantilever-Z-8-3,global moment residual norm,kN.m,sum(r x F + M),0.0,7.482015007553855e-12,7.482015007553855e-12,,1e-08,1e-09,True
+cantilever-Z-8-3,joint force residual max,kN,joint balance,0.0,1.4779288903810084e-12,1.4779288903810084e-12,,1e-08,1e-09,True
+cantilever-Z-8-3,joint moment residual max,kN.m,joint balance,0.0,9.663381206337363e-13,9.663381206337363e-13,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08-25",axial displacement,m,PL/EA,2.5e-05,2.5e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08-25",signed tension at local j end,kN,local cut force convention,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08-25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08-25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08-25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08--25",axial displacement,m,PL/EA,-2.5e-05,-2.5e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08--25",support projected force,kN,sum(F)=0,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08--25",signed tension at local j end,kN,local cut force convention,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08--25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08--25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08--25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-2e+08--25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.04-2e+08-25",axial displacement,m,PL/EA,1.25e-05,1.25e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.04-2e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.04-2e+08-25",signed tension at local j end,kN,local cut force convention,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.04-2e+08-25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.04-2e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.04-2e+08-25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.04-2e+08-25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-1e+08-25",axial displacement,m,PL/EA,5e-05,5e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-1e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-1e+08-25",signed tension at local j end,kN,local cut force convention,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-1e+08-25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-1e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-1e+08-25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(4.0, 0.0, 0.0)-0.02-1e+08-25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08-25",axial displacement,m,PL/EA,4.375e-05,4.375e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08-25",signed tension at local j end,kN,local cut force convention,25.0,24.999999999999993,7.105427357601002e-15,2.842170943040401e-16,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08-25",global force residual norm,kN,sum(force),0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,6.59327079973392e-15,6.59327079973392e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08-25",joint force residual max,kN,joint balance,0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08-25",joint moment residual max,kN.m,joint balance,0.0,4.87896773977287e-17,4.87896773977287e-17,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08--25",axial displacement,m,PL/EA,-4.375e-05,-4.375e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08--25",support projected force,kN,sum(F)=0,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08--25",signed tension at local j end,kN,local cut force convention,-25.0,-24.999999999999993,7.105427357601002e-15,2.842170943040401e-16,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08--25",global force residual norm,kN,sum(force),0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08--25",global moment residual norm,kN.m,sum(r x F + M),0.0,6.59327079973392e-15,6.59327079973392e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08--25",joint force residual max,kN,joint balance,0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-2e+08--25",joint moment residual max,kN.m,joint balance,0.0,4.87896773977287e-17,4.87896773977287e-17,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.04-2e+08-25",axial displacement,m,PL/EA,2.1875e-05,2.1874999999999996e-05,3.3881317890172014e-21,1.5488602464078636e-16,1e-11,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.04-2e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.04-2e+08-25",signed tension at local j end,kN,local cut force convention,25.0,24.999999999999993,7.105427357601002e-15,2.842170943040401e-16,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.04-2e+08-25",global force residual norm,kN,sum(force),0.0,8.881784197001252e-16,8.881784197001252e-16,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.04-2e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,7.621130383671496e-15,7.621130383671496e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.04-2e+08-25",joint force residual max,kN,joint balance,0.0,8.881784197001252e-16,8.881784197001252e-16,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.04-2e+08-25",joint moment residual max,kN.m,joint balance,0.0,1.2600674285202291e-17,1.2600674285202291e-17,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-1e+08-25",axial displacement,m,PL/EA,8.75e-05,8.750000000000001e-05,1.3552527156068805e-20,1.5488602464078636e-16,1e-11,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-1e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-1e+08-25",signed tension at local j end,kN,local cut force convention,25.0,24.999999999999996,3.552713678800501e-15,1.4210854715202004e-16,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-1e+08-25",global force residual norm,kN,sum(force),0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-1e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,6.485455234952382e-15,6.485455234952382e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-1e+08-25",joint force residual max,kN,joint balance,0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True
+"axial-(2.0, 3.0, 6.0)-0.02-1e+08-25",joint moment residual max,kN.m,joint balance,0.0,6.406373949838919e-17,6.406373949838919e-17,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08-25",axial displacement,m,PL/EA,3.125e-05,3.125e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08-25",signed tension at local j end,kN,local cut force convention,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08-25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08-25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08-25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08--25",axial displacement,m,PL/EA,-3.125e-05,-3.125e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08--25",support projected force,kN,sum(F)=0,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08--25",signed tension at local j end,kN,local cut force convention,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08--25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08--25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08--25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-2e+08--25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.04-2e+08-25",axial displacement,m,PL/EA,1.5625e-05,1.5625e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.04-2e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.04-2e+08-25",signed tension at local j end,kN,local cut force convention,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.04-2e+08-25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.04-2e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.04-2e+08-25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.04-2e+08-25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-1e+08-25",axial displacement,m,PL/EA,6.25e-05,6.25e-05,0.0,0.0,1e-11,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-1e+08-25",support projected force,kN,sum(F)=0,-25.0,-25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-1e+08-25",signed tension at local j end,kN,local cut force convention,25.0,25.0,0.0,0.0,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-1e+08-25",global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-1e+08-25",global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-1e+08-25",joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+"axial-(0.0, 0.0, 5.0)-0.02-1e+08-25",joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-3,tip twist,rad,TL/GJ,0.006994113710093057,0.006994113710093057,0.0,0.0,1e-11,1e-09,True
+torsion-circle-3,support torque,kN.m,sum(Mx)=0,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+torsion-circle-3,i-end torque,kN.m,end action,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+torsion-circle-3,j-end torque,kN.m,end action,12.0,12.0,0.0,0.0,1e-08,1e-09,True
+torsion-circle-3,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-3,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-3,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-3,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-5,tip twist,rad,TL/GJ,-0.023313712366976855,-0.023313712366976855,0.0,0.0,1e-11,1e-09,True
+torsion-circle-5,support torque,kN.m,sum(Mx)=0,12.0,12.0,0.0,0.0,1e-08,1e-09,True
+torsion-circle-5,i-end torque,kN.m,end action,12.0,12.0,0.0,0.0,1e-08,1e-09,True
+torsion-circle-5,j-end torque,kN.m,end action,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+torsion-circle-5,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-5,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-5,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-circle-5,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-3,tip twist,rad,TL/GJ,0.006907766627252404,0.006907766627252404,0.0,0.0,1e-11,1e-09,True
+torsion-ellipse-3,support torque,kN.m,sum(Mx)=0,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+torsion-ellipse-3,i-end torque,kN.m,end action,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+torsion-ellipse-3,j-end torque,kN.m,end action,12.0,12.0,0.0,0.0,1e-08,1e-09,True
+torsion-ellipse-3,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-3,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-3,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-3,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-5,tip twist,rad,TL/GJ,-0.023025888757508012,-0.023025888757508012,0.0,0.0,1e-11,1e-09,True
+torsion-ellipse-5,support torque,kN.m,sum(Mx)=0,12.0,12.0,0.0,0.0,1e-08,1e-09,True
+torsion-ellipse-5,i-end torque,kN.m,end action,12.0,12.0,0.0,0.0,1e-08,1e-09,True
+torsion-ellipse-5,j-end torque,kN.m,end action,-12.0,-12.0,0.0,0.0,1e-08,1e-09,True
+torsion-ellipse-5,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-5,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-5,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+torsion-ellipse-5,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-free,tip translation,m,alpha dT L,0.00168,0.00168,0.0,0.0,1e-11,1e-09,True
+thermal-+35-free,axial tension at local j end,kN,N=-EA alpha dT,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-free,root axial reaction,kN,force balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-free,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-free,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-free,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-free,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-restrained,tip translation,m,alpha dT L,0.0,0.0,0.0,,1e-11,1e-09,True
+thermal-+35-restrained,axial tension at local j end,kN,N=-EA alpha dT,-1680.0,-1680.0,0.0,0.0,1e-08,1e-09,True
+thermal-+35-restrained,root axial reaction,kN,force balance,1680.0,1680.0,0.0,0.0,1e-08,1e-09,True
+thermal-+35-restrained,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-restrained,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-restrained,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal-+35-restrained,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-free,tip translation,m,alpha dT L,-0.00168,-0.00168,0.0,0.0,1e-11,1e-09,True
+thermal--35-free,axial tension at local j end,kN,N=-EA alpha dT,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-free,root axial reaction,kN,force balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-free,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-free,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-free,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-free,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-restrained,tip translation,m,alpha dT L,0.0,0.0,0.0,,1e-11,1e-09,True
+thermal--35-restrained,axial tension at local j end,kN,N=-EA alpha dT,1680.0,1680.0,0.0,0.0,1e-08,1e-09,True
+thermal--35-restrained,root axial reaction,kN,force balance,-1680.0,-1680.0,0.0,0.0,1e-08,1e-09,True
+thermal--35-restrained,global force residual norm,kN,sum(force),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-restrained,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-restrained,joint force residual max,kN,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+thermal--35-restrained,joint moment residual max,kN.m,joint balance,0.0,0.0,0.0,,1e-08,1e-09,True
+portal-gravity,N2 DX,m,independent dense planar energy integration,-2.9530129041000324e-22,0.0,2.9530129041000324e-22,,1e-11,1e-09,True
+portal-gravity,N2 DY,m,independent dense planar energy integration,-6e-06,-6e-06,0.0,0.0,1e-11,1e-09,True
+portal-gravity,N2 RZ,rad,independent dense planar energy integration,2.6442820161074604e-22,0.0,2.6442820161074604e-22,,1e-11,1e-09,True
+portal-gravity,N3 DX,m,independent dense planar energy integration,-2.946256836632958e-22,0.0,2.946256836632958e-22,,1e-11,1e-09,True
+portal-gravity,N3 DY,m,independent dense planar energy integration,-5.999999999999999e-06,-6e-06,8.470329472543003e-22,1.4117215787571674e-16,1e-11,1e-09,True
+portal-gravity,N3 RZ,rad,independent dense planar energy integration,1.209166612769771e-22,1.2091666127697717e-22,7.052966104933725e-38,,1e-11,1e-09,True
+portal-gravity,base N1 component 0,kN,independent dense planar energy integration,-5.404853973659507e-19,0.0,5.404853973659507e-19,,1e-08,1e-09,True
+portal-gravity,base N1 component 1,kN,independent dense planar energy integration,8.0,8.0,0.0,0.0,1e-08,1e-09,True
+portal-gravity,base N1 component 2,kN.m,independent dense planar energy integration,-2.469847103940577e-19,0.0,2.469847103940577e-19,,1e-08,1e-09,True
+portal-gravity,base N4 component 0,kN,independent dense planar energy integration,6.040036893217611e-19,-9.673332902158171e-19,1.5713369795375782e-18,,1e-08,1e-09,True
+portal-gravity,base N4 component 1,kN,independent dense planar energy integration,7.999999999999998,8.0,1.7763568394002505e-15,2.2204460492503136e-16,1e-08,1e-09,True
+portal-gravity,base N4 component 2,kN.m,independent dense planar energy integration,-1.3896721790905498e-18,9.673332902158171e-19,2.357005469306367e-18,,1e-08,1e-09,True
+portal-gravity,M1 local action 0,kN,independent dense planar energy integration,8.0,8.0,0.0,0.0,1e-08,1e-09,True
+portal-gravity,M1 local action 1,kN,independent dense planar energy integration,5.404853973659508e-19,-0.0,5.404853973659508e-19,,1e-08,1e-09,True
+portal-gravity,M1 local action 2,kN.m,independent dense planar energy integration,-2.469847103940579e-19,0.0,2.469847103940579e-19,,1e-08,1e-09,True
+portal-gravity,M1 local action 3,kN,independent dense planar energy integration,-8.0,-8.0,0.0,0.0,1e-08,1e-09,True
+portal-gravity,M1 local action 4,kN,independent dense planar energy integration,-5.404853973659508e-19,-0.0,5.404853973659508e-19,,1e-08,1e-09,True
+portal-gravity,M1 local action 5,kN.m,independent dense planar energy integration,1.86844090249191e-18,0.0,1.86844090249191e-18,,1e-08,1e-09,True
+portal-gravity,M2 local action 0,kN,independent dense planar energy integration,-5.404853973659188e-19,0.0,5.404853973659188e-19,,1e-08,1e-09,True
+portal-gravity,M2 local action 1,kN,independent dense planar energy integration,0.0,0.0,0.0,,1e-08,1e-09,True
+portal-gravity,M2 local action 2,kN.m,independent dense planar energy integration,6.938893903907228e-18,0.0,6.938893903907228e-18,,1e-08,1e-09,True
+portal-gravity,M2 local action 3,kN,independent dense planar energy integration,5.404853973659188e-19,0.0,5.404853973659188e-19,,1e-08,1e-09,True
+portal-gravity,M2 local action 4,kN,independent dense planar energy integration,0.0,0.0,0.0,,1e-08,1e-09,True
+portal-gravity,M2 local action 5,kN.m,independent dense planar energy integration,0.0,0.0,0.0,,1e-08,1e-09,True
+portal-gravity,M3 local action 0,kN,independent dense planar energy integration,7.999999999999998,8.0,1.7763568394002505e-15,2.2204460492503136e-16,1e-08,1e-09,True
+portal-gravity,M3 local action 1,kN,independent dense planar energy integration,-6.04003689321761e-19,9.673332902158171e-19,1.5713369795375782e-18,,1e-08,1e-09,True
+portal-gravity,M3 local action 2,kN.m,independent dense planar energy integration,-1.3896721790905498e-18,9.673332902158171e-19,2.357005469306367e-18,,1e-08,1e-09,True
+portal-gravity,M3 local action 3,kN,independent dense planar energy integration,-7.999999999999998,-8.0,1.7763568394002505e-15,2.2204460492503136e-16,1e-08,1e-09,True
+portal-gravity,M3 local action 4,kN,independent dense planar energy integration,6.04003689321761e-19,-9.673332902158171e-19,1.5713369795375782e-18,,1e-08,1e-09,True
+portal-gravity,M3 local action 5,kN.m,independent dense planar energy integration,-4.223388888747332e-19,1.9346665804316343e-18,2.3570054693063673e-18,,1e-08,1e-09,True
+portal-gravity,global force residual norm,kN,sum(force),0.0,9.673332902158171e-19,9.673332902158171e-19,,1e-08,1e-09,True
+portal-gravity,global moment residual norm,kN.m,sum(r x F + M),0.0,0.0,0.0,,1e-08,1e-09,True
+portal-gravity,joint force residual max,kN,joint balance,0.0,9.673332902158171e-19,9.673332902158171e-19,,1e-08,1e-09,True
+portal-gravity,joint moment residual max,kN.m,joint balance,0.0,4.256266476949596e-18,4.256266476949596e-18,,1e-08,1e-09,True
+portal-lateral,N2 DX,m,independent dense planar energy integration,0.0015340904394169175,0.0015340904394169287,1.1275702593849246e-17,7.350089867019154e-15,1e-11,1e-09,True
+portal-lateral,N2 DY,m,independent dense planar energy integration,2.369732951575506e-06,2.369732951575524e-06,1.7787691892340307e-20,7.506201017508847e-15,1e-11,1e-09,True
+portal-lateral,N2 RZ,rad,independent dense planar energy integration,-0.0002740527368807047,-0.00027405273688070673,2.0599841277224584e-18,7.516743496778764e-15,1e-11,1e-09,True
+portal-lateral,N3 DX,m,independent dense planar energy integration,0.0015415771816442232,0.0015415771816442345,1.1275702593849246e-17,7.314393809217356e-15,1e-11,1e-09,True
+portal-lateral,N3 DY,m,independent dense planar energy integration,-2.369732951575506e-06,-2.3697329515755235e-06,1.7364175418713157e-20,7.327481945663399e-15,1e-11,1e-09,True
+portal-lateral,N3 RZ,rad,independent dense planar energy integration,-0.0002763923438267378,-0.00027639234382673984,2.0599841277224584e-18,7.45311573830642e-15,1e-11,1e-09,True
+portal-lateral,base N1 component 0,kN,independent dense planar energy integration,-5.989393781844589,-5.9893937818446314,4.263256414560601e-14,7.118009885213492e-15,1e-08,1e-09,True
+portal-lateral,base N1 component 1,kN,independent dense planar energy integration,-3.159643935434008,-3.1596439354340315,2.353672812205332e-14,7.449171046806677e-15,1e-08,1e-09,True
+portal-lateral,base N1 component 2,kN.m,independent dense planar energy integration,10.080301620289703,10.080301620289775,7.283063041541027e-14,7.2250447614401e-15,1e-08,1e-09,True
+portal-lateral,base N4 component 0,kN,independent dense planar energy integration,-6.010606218155289,-6.01060621815533,4.1744385725905886e-14,6.945120710089976e-15,1e-08,1e-09,True
+portal-lateral,base N4 component 1,kN,independent dense planar energy integration,3.159643935434008,3.159643935434031,2.3092638912203256e-14,7.308620649697117e-15,1e-08,1e-09,True
+portal-lateral,base N4 component 2,kN.m,independent dense planar energy integration,10.121478702539884,10.121478702539957,7.283063041541027e-14,7.195651204318017e-15,1e-08,1e-09,True
+portal-lateral,M1 local action 0,kN,independent dense planar energy integration,-3.159643935434008,-3.1596439354340315,2.353672812205332e-14,7.449171046806677e-15,1e-08,1e-09,True
+portal-lateral,M1 local action 1,kN,independent dense planar energy integration,5.98939378184459,5.9893937818446314,4.1744385725905886e-14,6.9697180126048774e-15,1e-08,1e-09,True
+portal-lateral,M1 local action 2,kN.m,independent dense planar energy integration,10.080301620289703,10.080301620289775,7.283063041541027e-14,7.2250447614401e-15,1e-08,1e-09,True
+portal-lateral,M1 local action 3,kN,independent dense planar energy integration,3.159643935434008,3.1596439354340315,2.353672812205332e-14,7.449171046806677e-15,1e-08,1e-09,True
+portal-lateral,M1 local action 4,kN,independent dense planar energy integration,-5.98939378184459,-5.9893937818446314,4.1744385725905886e-14,6.9697180126048774e-15,1e-08,1e-09,True
+portal-lateral,M1 local action 5,kN.m,independent dense planar energy integration,7.887879725244064,7.8878797252441215,5.773159728050814e-14,7.319026061686283e-15,1e-08,1e-09,True
+portal-lateral,M2 local action 0,kN,independent dense planar energy integration,-5.989393781844683,-5.989393781844456,2.2737367544323206e-13,3.79627193878047e-14,1e-08,1e-09,True
+portal-lateral,M2 local action 1,kN,independent dense planar energy integration,-3.1596439354340076,-3.1596439354340315,2.398081733190338e-14,7.589721443916239e-15,1e-08,1e-09,True
+portal-lateral,M2 local action 2,kN.m,independent dense planar energy integration,-7.887879725244063,-7.887879725244121,5.773159728050814e-14,7.319026061686284e-15,1e-08,1e-09,True
+portal-lateral,M2 local action 3,kN,independent dense planar energy integration,5.989393781844683,5.989393781844456,2.2737367544323206e-13,3.79627193878047e-14,1e-08,1e-09,True
+portal-lateral,M2 local action 4,kN,independent dense planar energy integration,3.1596439354340076,3.1596439354340315,2.398081733190338e-14,7.589721443916239e-15,1e-08,1e-09,True
+portal-lateral,M2 local action 5,kN.m,independent dense planar energy integration,-7.910339951925977,-7.910339951926038,6.128431095930864e-14,7.747367538153325e-15,1e-08,1e-09,True
+portal-lateral,M3 local action 0,kN,independent dense planar energy integration,3.159643935434008,3.159643935434031,2.3092638912203256e-14,7.308620649697117e-15,1e-08,1e-09,True
+portal-lateral,M3 local action 1,kN,independent dense planar energy integration,6.010606218155289,6.01060621815533,4.1744385725905886e-14,6.945120710089976e-15,1e-08,1e-09,True
+portal-lateral,M3 local action 2,kN.m,independent dense planar energy integration,10.121478702539884,10.121478702539957,7.283063041541027e-14,7.195651204318017e-15,1e-08,1e-09,True
+portal-lateral,M3 local action 3,kN,independent dense planar energy integration,-3.159643935434008,-3.159643935434031,2.3092638912203256e-14,7.308620649697117e-15,1e-08,1e-09,True
+portal-lateral,M3 local action 4,kN,independent dense planar energy integration,-6.010606218155289,-6.01060621815533,4.1744385725905886e-14,6.945120710089976e-15,1e-08,1e-09,True
+portal-lateral,M3 local action 5,kN.m,independent dense planar energy integration,7.91033995192598,7.910339951926037,5.684341886080802e-14,7.185964093359602e-15,1e-08,1e-09,True
+portal-lateral,global force residual norm,kN,sum(force),0.0,3.8194253873848043e-14,3.8194253873848043e-14,,1e-08,1e-09,True
+portal-lateral,global moment residual norm,kN.m,sum(r x F + M),0.0,1.1368683772161603e-13,1.1368683772161603e-13,,1e-08,1e-09,True
+portal-lateral,joint force residual max,kN,joint balance,0.0,9.237082252896225e-14,9.237082252896225e-14,,1e-08,1e-09,True
+portal-lateral,joint moment residual max,kN.m,joint balance,0.0,1.7763568394002505e-15,1.7763568394002505e-15,,1e-08,1e-09,True

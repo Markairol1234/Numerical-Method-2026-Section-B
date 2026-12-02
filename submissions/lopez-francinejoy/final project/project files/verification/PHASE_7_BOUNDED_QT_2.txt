@@ -1,0 +1,1 @@
+8 ribbon categories, 49 shared icon actions; viewport 375 x 145; native Q and focused Q/W/R/F11 checks passed.

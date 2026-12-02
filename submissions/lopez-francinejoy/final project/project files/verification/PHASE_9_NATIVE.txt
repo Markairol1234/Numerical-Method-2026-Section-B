@@ -1,0 +1,10 @@
+Native DPR 1.25 report seconds 2.360218800000439
+Two member navigation steps 1.8491968999987876
+Basic-case envelope seconds 0.3498622000006435
+stations 21
+extrema 24
+envelope 150
+Take-off open seconds 4.258118300000206 {'pieces': 2008, 'unavailable_rows': 0, 'length_m': 40008.750911132374, 'volume_m3': 5552.553502859069, 'mass_kg': 43597621.993254416, 'weight_kN': 427546.6197201484, 'status': 'Complete'} 2.0954757928848267e-09
+grouped 1
+detailed 43
+Both renderer group selections, stale export rejection and saved-edit quantity update passed.

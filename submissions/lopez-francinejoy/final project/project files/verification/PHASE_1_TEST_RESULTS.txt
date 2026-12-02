@@ -1,0 +1,14 @@
+Phase 1 Windows test results, 25 November 2026
+Command: .venv\Scripts\python.exe -B -m unittest discover -s . -p "test*.py" -v
+Result: 149 passed, zero failures, errors or skips. The 141 baseline tests are unchanged.
+
+test_cantilever_and_individual_assignment_in_separate_process (test_phase_1_database.TestPhase1Database.test_cantilever_and_individual_assignment_in_separate_process) ... ok
+test_catalog_and_original_assignments (test_phase_1_database.TestPhase1Database.test_catalog_and_original_assignments) ... ok
+test_coordinate_writer_round_trip (test_phase_1_database.TestPhase1Database.test_coordinate_writer_round_trip) ... ok
+test_duplicate_identifiers (test_phase_1_database.TestPhase1Database.test_duplicate_identifiers) ... ok
+test_invalid_inputs (test_phase_1_database.TestPhase1Database.test_invalid_inputs) ... ok
+test_legacy_is_loaded_without_rewriting_inputs (test_phase_1_database.TestPhase1Database.test_legacy_is_loaded_without_rewriting_inputs) ... ok
+test_missing_and_malformed_database (test_phase_1_database.TestPhase1Database.test_missing_and_malformed_database) ... ok
+test_project_save_reopen_and_invalid_rollback (test_phase_1_database.TestPhase1Database.test_project_save_reopen_and_invalid_rollback) ... ok
+Ran 149 tests in 38.160s
+OK

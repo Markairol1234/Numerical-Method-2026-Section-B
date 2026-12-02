@@ -1,0 +1,9 @@
+pid=20876 state=idle exit=0 close_elapsed=0.0572s
+35 equilibrium passes
+pid=28752 state=editor exit=0 close_elapsed=0.1026s
+pid=10500 state=pending exit=0 close_elapsed=2.7306s
+pid=33120 state=failed exit=0 close_elapsed=0.0753s
+35 equilibrium passes
+pid=4556 state=repeat exit=0 close_elapsed=0.1191s
+Benchmark cancellation reaped the child process before normal app close
+pid=26424 state=cancel-job exit=0 close_elapsed=0.1044s

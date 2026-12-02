@@ -1,0 +1,1 @@
+Seven ribbon pages plus independent File menu, report action identity, full width, aligned docks, reset, five workspaces, constrained fit canvas sizing, and fixed text through zoom, pan and rotation passed.

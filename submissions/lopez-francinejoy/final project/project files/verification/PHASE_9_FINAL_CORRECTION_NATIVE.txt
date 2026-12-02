@@ -1,0 +1,19 @@
+Accepted baseline reproduction:
+M1658 C1 DPR 1.25, canvas wheel positions 1451, 1451, 1451
+
+Final corrected replay:
+M1658 C1 DPR 1.25, canvas wheel positions 1451, 1511, 1518
+Header, canvas margins, ordinary sections, technical details, scrollbar drag, PageDown and viewport zoom passed.
+Exact agreement with all 150 existing force-envelope rows.
+Independently checked 42 M1 local-translation rows and both case governors against nine executed cases.
+Generated 6 PDF pages.
+Envelope CSV: 150 full-precision rows.
+Translation Envelope CSV: 42 full-precision rows.
+Report reuse, detailed tabs, stale-result protection and native scale passed.
+M1658 C1 DPR 2, canvas wheel positions 1451, 1511, 1518
+Header, canvas margins, ordinary sections, technical details, scrollbar drag, PageDown and viewport zoom passed.
+Exact agreement with all 150 existing force-envelope rows.
+Independently checked 42 M1 local-translation rows and both case governors against nine executed cases.
+Report reuse, detailed tabs, stale-result protection and native scale passed.
+
+Poppler render comparison: PDF pages 1–3 matched the accepted sample byte-for-byte. Affected pages 4–6 were visually inspected.

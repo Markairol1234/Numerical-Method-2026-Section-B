@@ -1,0 +1,5 @@
+Junction plus case-insensitive protected name rejected.
+Read-only existing CSV rejected and original bytes preserved.
+Ordinary existing destination rewrites successfully.
+Companion preflight rejects a protected alias before publishing any file.
+Second output fails (PermissionError); first completed CSV and project inputs survive.

@@ -1,0 +1,5 @@
+Two scenarios: 2.265s, 25 Qt ticks
+Full C4 station export: 769644 rows, 2008 members in 30.878s
+Cancelled station export left no staged or published file.
+Full two-scenario station export: 792630 rows in 36.524s
+Selected station/nodal provenance agrees with envelope revision.

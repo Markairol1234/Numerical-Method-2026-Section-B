@@ -1,0 +1,28 @@
+GL version=b'4.6.0 - Build 32.0.101.6733' hardware=b'Intel(R) UHD Graphics' DPR=1.0
+Three shaded framebuffer timings, ms (min/median/max): 7.54 8.39 8.5
+Scale 0.8: 16 fixture clicks, wireframe, shading, pan, camera, load overlays and fallback passed.
+Three Matplotlib canvas draw timings, ms (min/median/max): 54.95 55.61 90.15
+GL version=b'4.6.0 - Build 32.0.101.6733' hardware=b'Intel(R) UHD Graphics' DPR=1.25
+Three shaded framebuffer timings, ms (min/median/max): 6.51 7.68 7.8
+UI analysis and initial result refresh: 3.789 s
+Axial 40580 display segments
+Shear Local Y 40580 display segments
+Shear Local Z 40580 display segments
+Torsion Local X 40580 display segments
+Moment Local Y 40580 display segments
+Moment Local Z 40580 display segments
+Six component scene update timings, ms (min/median/max): 472.5 525.43 547.56
+Scale 1: 16 fixture clicks, wireframe, shading, pan, camera, load overlays and fallback passed.
+GL version=b'4.6.0 - Build 32.0.101.6733' hardware=b'Intel(R) UHD Graphics' DPR=1.5
+Three shaded framebuffer timings, ms (min/median/max): 3.54 3.63 4.17
+Scale 1.2: 16 fixture clicks, wireframe, shading, pan, camera, load overlays and fallback passed.
+GL version=b'4.6.0 - Build 32.0.101.6733' hardware=b'Intel(R) UHD Graphics' DPR=2.0
+Three shaded framebuffer timings, ms (min/median/max): 5.49 5.8 6.1
+Traceback (most recent call last):
+  File "C:\Projects\Forth_Bridge_Project\verification\phase8_renderer_probe.py", line 244, in <module>
+    bridge_workflow(scale)
+    ~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Projects\Forth_Bridge_Project\verification\phase8_renderer_probe.py", line 166, in bridge_workflow
+    assert window._load_viewer_expanded
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

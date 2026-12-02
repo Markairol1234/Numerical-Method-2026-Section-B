@@ -1,0 +1,15 @@
+section_id,section_name,shape_classification,Iy_m4,Iz_m4,polar_Ip_m4,catalog_J_m4,effective_J_m4,catalog_to_legacy,difference_percent,unit,source,verification_status,torsion_basis
+MAIN_TOWER_LEG,Assumed-MAIN_TOWER_LEG,assumed built-up steel,0.8,0.8,1.6,1.0,1.5999999999999999,0.625,-37.5,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+PIER,Assumed-PIER,assumed built-up steel,2.0,2.0,4.0,3.0,4.0,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+UPPER_CHORD,Assumed-UPPER_CHORD,assumed built-up steel,0.3,0.3,0.6,0.4,0.6,0.6666666666666667,-33.33333333333333,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+LOWER_CHORD,Assumed-LOWER_CHORD,assumed built-up steel,0.25,0.25,0.5,0.35,0.5,0.7,-30.000000000000004,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+MAIN_DIAGONAL,Assumed-MAIN_DIAGONAL,assumed built-up steel,0.05,0.05,0.1,0.08,0.09999999999999999,0.8,-19.999999999999996,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+MAIN_POST,Assumed-MAIN_POST,assumed built-up steel,0.1,0.1,0.2,0.15,0.19999999999999998,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+DECK_CHORD,Assumed-DECK_CHORD,assumed built-up steel,0.02,0.02,0.04,0.03,0.04,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+DECK_WEB,Assumed-DECK_WEB,assumed built-up steel,0.005,0.005,0.01,0.008,0.01,0.8,-19.999999999999996,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+DECK_POST,Assumed-DECK_POST,assumed built-up steel,0.005,0.005,0.01,0.008,0.01,0.8,-19.999999999999996,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+FLOOR_BEAM,Assumed-FLOOR_BEAM,assumed built-up steel,0.01,0.01,0.02,0.015,0.02,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+DECK_PLAN_BRACE,Assumed-DECK_PLAN_BRACE,assumed built-up steel,0.002,0.002,0.004,0.003,0.004,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+BOTTOM_TRANSVERSE,Assumed-BOTTOM_TRANSVERSE,assumed built-up steel,0.01,0.01,0.02,0.015,0.02,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+TOP_TRANSVERSE,Assumed-TOP_TRANSVERSE,assumed built-up steel,0.01,0.01,0.02,0.015,0.02,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar
+TOP_LATERAL,Assumed-TOP_LATERAL,assumed built-up steel,0.004,0.004,0.008,0.006,0.008,0.75,-25.0,m^4,Phase 0.5 solver be6ccce; original_exports/section_properties.csv,PROVISIONAL_ACADEMIC,legacy_polar

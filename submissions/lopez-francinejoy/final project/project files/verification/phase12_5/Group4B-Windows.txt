@@ -1,0 +1,14 @@
+pid=21916 state=idle exit=0 close_elapsed=0.0356s
+35 equilibrium passes
+pid=26240 state=editor exit=0 close_elapsed=0.4643s
+pid=13212 state=pending exit=0 close_elapsed=3.4731s
+pid=17364 state=failed exit=0 close_elapsed=0.0590s
+35 equilibrium passes
+pid=5724 state=repeat exit=0 close_elapsed=0.3482s
+35 equilibrium passes
+M1 C1 moment_y_kNm: 18.929208667 at 17.13 m
+M1 C1 moment_z_kNm: 221.834387709 at 11.8034577632 m
+pid=32348 state=solved exit=0 close_elapsed=1.4022s
+Group 4A predecessor replay: native editor close returned true, emitted zero finished signals and retained the editor reference.
+Group 4B extended replay: OpenGL and fallback; numerical method, independent benchmark walkthrough, governing summary, take-off, drawings and offline Help.
+pid=13636 state=solved exit=0 close_elapsed=0.0543s

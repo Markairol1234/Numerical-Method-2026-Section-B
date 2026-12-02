@@ -1,0 +1,13 @@
+test_saved_validation_flags_draft_and_interrupted_save (test_phase_12_5_summary.SummaryTests.test_saved_validation_flags_draft_and_interrupted_save) ... ok
+test_signed_member_extrema_use_correct_station_and_side (test_phase_12_5_summary.SummaryTests.test_signed_member_extrema_use_correct_station_and_side) ... ok
+test_explicit_zero_is_stored_but_not_numerically_nonzero (test_phase_12_5_inspection.InspectionTests.test_explicit_zero_is_stored_but_not_numerically_nonzero) ... ok
+test_two_node_frame_equation_inventory_and_stale_filter (test_phase_12_5_inspection.InspectionTests.test_two_node_frame_equation_inventory_and_stale_filter) ... ok
+test_verified_rows_and_export_precision (test_phase_12_5_benchmarks.BenchmarkPresentationTests.test_verified_rows_and_export_precision) ... ok
+test_confirmed_credits_and_pdf_metadata (test_academic_identity.AcademicIdentityTests.test_confirmed_credits_and_pdf_metadata) ... ok
+test_help_destinations_exist_and_missing_file_is_reported (test_academic_identity.AcademicIdentityTests.test_help_destinations_exist_and_missing_file_is_reported) ... ok
+test_only_bundled_project_qualifies_for_reference_credits (test_academic_identity.AcademicIdentityTests.test_only_bundled_project_qualifies_for_reference_credits) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.289s
+
+OK

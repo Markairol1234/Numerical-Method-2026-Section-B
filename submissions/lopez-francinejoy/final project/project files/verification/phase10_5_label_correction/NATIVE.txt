@@ -1,0 +1,6 @@
+DPR 1.5625. Preview and SVG matching representative IDs: S-01=10, S-02=12, S-03=13, S-04=14, S-05=6
+Selected label appeared once; group filtering excluded it; individual PDF, vector set and five embedded sheets carried matching ID lists under matching visibility.
+Individual S-01 PDF and drawing-set S-01 are pixel-identical at 1800 px width.
+Drawing set and report embedded sheet rasters match apart from the report footer below the drawing border on all five sheets.
+Two protected PDFs, three protected CSVs and preceding Phase 10.5 archive matched their baseline values.
+Edited detached project replay passed: independent six-metre frame, current and stale reports, local provenance and regenerated vector IDs.

@@ -1,0 +1,1 @@
+C4 result CSV: all 16 reactions and 2008 member rows match signed source values.

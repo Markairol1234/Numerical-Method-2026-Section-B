@@ -1,0 +1,3 @@
+Previously verified archive extracted to a Unicode path with spaces.
+Extracted startup plus default solve, 3 runs. Seconds: 3.8272573999711312 4.7374024000018835 5.182577700004913
+Saved custom project reopened and exactly matched two fresh-process solves.

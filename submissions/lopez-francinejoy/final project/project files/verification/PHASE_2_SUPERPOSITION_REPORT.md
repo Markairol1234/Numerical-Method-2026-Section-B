@@ -1,0 +1,3 @@
+# Linear superposition
+
+A synthetic cantilever combines an axial case with transverse force and torque using signed coefficients (1.5,-2) and (-0.25,1.6). The test compares directly solved force/displacement vectors with factored single-case vectors, independently sums the member end actions and support force/moment vectors, and checks joint residuals. Absolute test tolerances are 1e-12 for displacement/active load comparison and 1e-9 for recovered end/support actions. Reusing a combination ID with new factors now uses a new cached vector. The returned vector is a copy, so caller writes cannot corrupt the cache. The 30 bridge definitions are preserved and only 26 are executed in default workflow and report generation.

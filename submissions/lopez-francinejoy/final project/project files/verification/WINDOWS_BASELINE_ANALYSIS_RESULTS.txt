@@ -1,0 +1,63 @@
+Windows full-model verification, 2026-11-25 (Asia/Manila)
+
+Command: bridge_core.run_rev3_workflow(run_analysis=True)
+Interpreter: C:\Projects\Forth_Bridge\.venv\Scripts\python.exe
+Working directory: C:\Projects\Forth_Bridge
+Historical exports hashed before run: 6
+Solver elapsed: 6.124 s
+Nodes=861 Members=2008 Supports=16 Basic cases=9 Executed combinations=26
+Maximum basic-case force residual: 2.520391717553139e-08 kN
+Basic cases: solver force residual (kN), supplementary moment residual vector (kN*m) about model origin
+1: BRIDGE SELF-WEIGHT | 1.57160684466362e-09 | [-3.632158041000366e-08, 4.190951585769653e-08, 1.084059476852417e-06]
+2: BRIDGE DECK DEAD LOAD | 9.458744898438454e-11 | [-2.6193447411060333e-10, -6.548361852765083e-10, 1.2386590242385864e-07]
+3: RAILWAY LIVE LOAD | 2.401066012680531e-10 | [-1.255102688446641e-09, 8.418282959610224e-09, 1.0058283805847168e-07]
+4: BRIDGE DECK POINT LOAD | 4.973799150320701e-14 | [7.425171588693047e-13, -8.79296635503124e-12, 6.480149750132114e-11]
+5: BRIDGE WIND X | 4.82032191939652e-11 | [-1.1420979717513546e-09, 1.232729118783027e-08, 1.7105776350945234e-08]
+6: BRIDGE WIND Z | 1.135413185693324e-08 | [4.3511681724339724e-07, -7.441267371177673e-06, 1.3597309589385986e-07]
+7: BRIDGE SEISMIC X | 2.169144863728434e-10 | [-7.843482308089733e-09, 6.535265129059553e-08, 1.8201535567641258e-07]
+8: BRIDGE SEISMIC Z | 2.520391717553139e-08 | [1.0140938684344292e-06, -1.6269739717245102e-05, -7.003545761108398e-07]
+9: BRIDGE TEMPERATURE +15 | 4.861249180976301e-10 | [1.501757651567459e-08, -2.5372719392180443e-07, 2.682209014892578e-07]
+Maximum basic-case moment component: 1.62697397172451e-05 kN*m
+Supplementary moment calculation uses full equivalent nodal couples and r x (applied and reaction forces). The solver returns translational reactions and no native moment equilibrium metric.
+Executed combinations: ID, name, design method, maximum absolute active load and displacement
+1: 1.4D | LRFD | 6726.83836658 | 0.528173901435
+2: 1.2D + 1.6L | LRFD | 5765.86145707 | 0.502439550553
+3: 1.2D + 0.5WX | LRFD | 5765.86145707 | 0.45353975343
+4: 1.2D + 0.5WZ | LRFD | 5765.86145707 | 0.530589948921
+5: 1.2D + 1.0WX + 1.0L | LRFD | 5765.86145707 | 0.485433434669
+6: 1.2D + 1.0WZ + 1.0L | LRFD | 5765.86145707 | 1.05000529162
+7: 1.2D + 1.0EX + 1.0L | LRFD | 5765.86145707 | 0.496791860383
+8: 1.2D + 1.0EZ + 1.0L | LRFD | 5765.86145707 | 2.43294776002
+9: 0.9D + 1.0WX | LRFD | 4324.3960928 | 0.341178898178
+10: 0.9D + 1.0WZ | LRFD | 4324.3960928 | 1.04574842734
+11: 0.9D + 1.0EX | LRFD | 4324.3960928 | 0.352537323892
+12: 0.9D + 1.0EZ | LRFD | 4324.3960928 | 2.43081908965
+13: D | ASD | 4804.88454756 | 0.377267072454
+14: D + L | ASD | 4804.88454756 | 0.408341487209
+15: D + 0.6WX | ASD | 4804.88454756 | 0.378250192236
+16: D + 0.6WZ | ASD | 4804.88454756 | 0.632181374025
+17: D + 0.7EX | ASD | 4804.88454756 | 0.386364943532
+18: D + 0.7EZ | ASD | 4804.88454756 | 1.70330245604
+19: D + 0.45WX + 0.75L | ASD | 4804.88454756 | 0.401310223357
+20: D + 0.45WZ + 0.75L | ASD | 4804.88454756 | 0.477585869904
+21: D + 0.525EX + 0.75L | ASD | 4804.88454756 | 0.407396286829
+22: D + 0.525EZ + 0.75L | ASD | 4804.88454756 | 1.27919017543
+23: 0.6D + 0.6WX | ASD | 2882.93072853 | 0.227343363254
+24: 0.6D + 0.6WZ | ASD | 2882.93072853 | 0.628066315224
+25: 0.6D + 0.7EX | ASD | 2882.93072853 | 0.23545811455
+26: 0.6D + 0.7EZ | ASD | 2882.93072853 | 1.701433166
+Solver validation output:
+Load Case 1 (BRIDGE SELF-WEIGHT, Dead Load) | self-weight 427546.620 kN | distributed 0.000 kN | point 0.000 kN | nodal 0.000 kN | thermal restraint 0.000 kN | computed total 427546.620 kN
+Load Case 2 (BRIDGE DECK DEAD LOAD, Dead Load) | self-weight 0.000 kN | distributed 44505.000 kN | point 0.000 kN | nodal 0.000 kN | thermal restraint 0.000 kN | computed total 44505.000 kN
+Load Case 3 (RAILWAY LIVE LOAD, Live Load) | self-weight 0.000 kN | distributed 26703.000 kN | point 0.000 kN | nodal 0.000 kN | thermal restraint 0.000 kN | computed total 26703.000 kN
+Load Case 4 (BRIDGE DECK POINT LOAD, Member Point Load) | self-weight 0.000 kN | distributed 0.000 kN | point 20.000 kN | nodal 0.000 kN | thermal restraint 0.000 kN | computed total 20.000 kN
+Load Case 5 (BRIDGE WIND X, Wind) | self-weight 0.000 kN | distributed 0.000 kN | point 0.000 kN | nodal 5951.178 kN | thermal restraint 0.000 kN | computed total 5951.178 kN
+Load Case 6 (BRIDGE WIND Z, Wind) | self-weight 0.000 kN | distributed 0.000 kN | point 0.000 kN | nodal 23804.712 kN | thermal restraint 0.000 kN | computed total 23804.712 kN
+Load Case 7 (BRIDGE SEISMIC X, Seismic) | self-weight 0.000 kN | distributed 0.000 kN | point 0.000 kN | nodal 47205.162 kN | thermal restraint 0.000 kN | computed total 47205.162 kN
+Load Case 8 (BRIDGE SEISMIC Z, Seismic) | self-weight 0.000 kN | distributed 0.000 kN | point 0.000 kN | nodal 47205.162 kN | thermal restraint 0.000 kN | computed total 47205.162 kN
+Load Case 9 (BRIDGE TEMPERATURE +15, Temperature) | self-weight 0.000 kN | distributed 0.000 kN | point 0.000 kN | nodal 0.000 kN | thermal restraint 8966160.000 kN | computed total 8966160.000 kN
+Python warnings captured: 0
+New workflow output files: []
+Historical export hashes unchanged: ['original_exports/combination_factors.csv', 'original_exports/load_cases.csv', 'original_exports/member_end_forces.csv', 'original_exports/nodal_displacements.csv', 'original_exports/section_properties.csv', 'original_exports/support_reactions.csv']
+
+The default workflow includes 12 LRFD and 14 ASD combinations. The GUI also lists four separate temperature combinations outside this workflow. The standalone thermal case was solved. The workflow provides no native combination force or moment equilibrium residuals.

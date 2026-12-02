@@ -1,0 +1,6 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+/verification/PHASE_2_VALIDATION.pdf binary
+
+/verification/PHASE_2_5_VALIDATION.pdf binary

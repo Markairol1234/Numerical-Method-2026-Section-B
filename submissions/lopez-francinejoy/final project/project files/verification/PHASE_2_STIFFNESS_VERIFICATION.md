@@ -1,0 +1,5 @@
+# Element stiffness and global assembly
+
+The independent test integrates strain energy in a prismatic two-node element. Axial and torsional gradients are constant and yield the EA/L and GJ/L blocks. The two Euler-Bernoulli bending planes use the second derivatives of cubic Hermite functions. Two-point Gauss integration is exact for the resulting quadratic integrands. The independent local-z displacement plane uses negative local-y rotation.
+
+The test doubles E, G, A, L, Iy, Iz and J one at a time with unequal Iy and Iz, then compares all 144 coefficients with the implemented matrix. It checks symmetry, positive semidefinite behavior to roundoff, rank six and six rigid modes. The active sparse assembly test uses two elements with different areas at a shared node. The independent axial block is [k1+k2,-k2;-k2,k2], where each k is independently EA/L. The independent planar portal also tests shared joints and both horizontal and vertical members. See test_phase_2_solver.py and solver_benchmarks.py.

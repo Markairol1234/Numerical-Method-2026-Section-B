@@ -1,0 +1,8 @@
+C:\Projects\Forth_Bridge_Project\model_data f53c10691d9483c8af8c3f63b691064dce3956c84d773c066e6693080bba13bd
+Orthographic undeformed wireframe, members and supports visible, node markers and loads hidden.
+OpenGL min-X M1182 pick and double-click report passed
+OpenGL max-X M1434 pick and double-click report passed
+OpenGL 2008 wireframe segments match the complete analytical member table.
+Matplotlib min-X M1182 pick and double-click report passed
+Matplotlib max-X M1434 pick and double-click report passed
+Matplotlib 2008 wireframe segments match the complete analytical member table.

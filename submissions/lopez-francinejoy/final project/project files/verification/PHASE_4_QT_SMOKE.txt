@@ -1,0 +1,1 @@
+﻿Qt offscreen: window, thermal control, reset and applied-load dialog exercised

@@ -1,0 +1,11 @@
+# Phase 6 continuation
+
+Starting checkpoint 5e047ea7cf4b0a07ade31496cc2779f0d065e384, partial ZIP digest matched. The GUI now supports member, category, executed scenario scope and individual station selection, candidate reference inspection and project-local metadata editing. The editor validates finite positive lengths in metres and known member IDs. Save replaces project.json without rewriting analysis CSVs; candidate metadata is excluded from the analysis identity. Native Qt verified the active revision remains current through metadata save, project reopen reads the inputs, and the exported eight rows have the current revision and blank resistance/utilization. Both PDF variants generated successfully with whole-bridge applicability counts. PDF layout review remains open.
+
+The full inventory contains 16,064 records for 2,008 members and 14 sections. All are unverified reference, insufficient information and unsupported numerical limit-state method with the baseline inputs. No instructor-approved resistance reference, effective lengths, unbraced lengths, verified section classification, restraints, connection properties or design factors have been established for the full model. No resistance method was implemented or numerically verified.
+
+The table is the availability visualization. Remaining software checks include expanded assessment classification test coverage, actual detached GUI project switching and full visual PDF verification. Phase 7 remains pending. Phase 6 stays partial.
+
+The continuation changes project metadata validation and persistence, GUI result provenance and assessment/report integration. Solver, recovery algorithms, dependency pins and baseline model inputs remain unchanged. The checkpoint 548 benchmarks, 35 default equilibrium checks and 2,666,982 exact legacy values are retained. No numerical solver change requires repeating those calculations. Separate 30-combination equilibrium evidence remains available from Phase 5.
+
+The final suite passed 206 tests. The follow-up native probe checked the LRFD and basic scope counts and the provisional-input filter. Material and section filters use the active model assignments. PDF output was smoke-tested; rendered layout was not inspected.

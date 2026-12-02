@@ -1,0 +1,1 @@
+Native Quick Access action solved 9 cases and 26 combinations; displacements, reactions and combination maxima match direct workflow exactly. Display changes preserve results; temperature edit marks them stale.

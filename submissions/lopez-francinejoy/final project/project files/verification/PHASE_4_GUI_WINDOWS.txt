@@ -1,0 +1,3 @@
+Qt draft validation, pending save, signed custom selection and stale guard passed.
+Matplotlib Model canvas initialized, arrow segments: 4
+OpenGL context and framebuffer valid; shared Model overlay geometry verified.

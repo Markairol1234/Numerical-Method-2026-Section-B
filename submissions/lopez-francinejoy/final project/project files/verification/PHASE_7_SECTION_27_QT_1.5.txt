@@ -1,0 +1,2 @@
+Central widget height with and without legacy bar: 439 -> 472 logical pixels.
+8 ribbon categories, 49 shared icon actions; viewport 629 x 311; native Q and focused Q/W/R/F11 checks passed.

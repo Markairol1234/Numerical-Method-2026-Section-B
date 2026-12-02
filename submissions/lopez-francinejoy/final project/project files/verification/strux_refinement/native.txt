@@ -1,0 +1,6 @@
+Layout: PyQt6.QtCore.QSize(1450, 844) 132 PyQt6.QtCore.QSize(1081, 398) 4 [58, 59, 62, 63, 66, 68, 69, 70, 71, 72, 74, 76, 77, 79, 80, 81, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 98, 99, 100, 101, 103, 106]
+Light OpenGL marker distance/fit/close: 2.6768276797771593 4.130434782608695 8.030483039331477
+Dark Matplotlib marker distance/fit/close: 5.395319047258981 5.395319047258981 10.790638094517961
+Draft Apply invalidated old results; case 100 FY=-3 kN and selected combination 101 equilibrated
+35/35 equilibrium, no unit-related invalidation, Member Detail and normal shutdown passed
+Unit selection restored on a new window

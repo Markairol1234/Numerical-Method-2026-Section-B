@@ -1,0 +1,30 @@
+25 November 2026 - Windows Phase 0.5 numerical parity
+
+Command: .venv\Scripts\python.exe -B verification\compare_phase_0_5.py
+The archived pre-fix source reads the same verified model CSV bytes as the current source, with a separate module namespace and the same Windows interpreter and libraries. The script compares every node component, support reaction and local member end-force component for all basic cases and all defined combinations. It additionally compares full nodal and equivalent member loads and the workflow response maxima. The four separately solved thermal combinations do not change the existing 26-combination workflow.
+
+Protected baseline SHA-256: 6411c4639006573eeec67a3fc20d4d9e8e5a60c287d25a1005387f18aa4b7363
+Input provenance: verified byte-identical CSVs used by both source versions
+Interpreter: C:\Projects\Forth_Bridge\.venv\Scripts\python.exe NumPy: 2.5.5
+Nodes=861 Members=2008 Supports=16
+Basic cases=9 Default workflow combinations=26
+Combinations compared including separate thermal combinations: 30
+Tolerance: atol=0, rtol=0. Same inputs, runtime, solver operations and recovery.
+Component counts and maximum absolute differences in native units:
+Case active loads: 46062; max delta 0
+Case full nodal loads: 46494; max delta 0
+Case force residuals: 9; max delta 0
+Case node displacements: 46494; max delta 0
+Case support reactions: 432; max delta 0
+Case member loads: 216864; max delta 0
+Case member end forces: 216864; max delta 0
+Workflow combination response maxima: 52; max delta 0
+Combination active loads: 153540; max delta 0
+Combination full nodal loads: 154980; max delta 0
+Combination node displacements: 154980; max delta 0
+Combination support reactions: 1440; max delta 0
+Combination member loads: 722880; max delta 0
+Combination member end forces: 722880; max delta 0
+Total numeric components compared: 2483971
+Captured warnings: []
+Elapsed seconds: 89.886

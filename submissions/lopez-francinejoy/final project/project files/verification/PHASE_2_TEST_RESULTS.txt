@@ -1,0 +1,19 @@
+Phase 2 Windows test verification
+Command: .venv\Scripts\python.exe -B -m unittest discover -s . -p "test*.py" -v
+149 original tests preserved; 12 added; 161 passed; 0 failures, errors or skips.
+The separate benchmark CSV records 548 response checks with zero failures.
+
+test_diaphragm_slave_input_order (test_phase_2_solver.TestSolverValidation.test_diaphragm_slave_input_order) ... ok
+test_disconnected_components_warn_or_fail_by_restraint_rank (test_phase_2_solver.TestSolverValidation.test_disconnected_components_warn_or_fail_by_restraint_rank) ... ok
+test_forces_and_couples_applied_directly_at_support (test_phase_2_solver.TestSolverValidation.test_forces_and_couples_applied_directly_at_support) ... ok
+test_frame_stiffness_energy_reference (test_phase_2_solver.TestSolverValidation.test_frame_stiffness_energy_reference) ... ok
+test_global_assembly_at_shared_node_with_unequal_properties (test_phase_2_solver.TestSolverValidation.test_global_assembly_at_shared_node_with_unequal_properties) ... ok
+test_inclined_equivalent_load_resultants_and_reference_point (test_phase_2_solver.TestSolverValidation.test_inclined_equivalent_load_resultants_and_reference_point) ... ok
+test_independent_benchmarks (test_phase_2_solver.TestSolverValidation.test_independent_benchmarks) ... ok
+test_instability_and_nonfinite_diagnostics (test_phase_2_solver.TestSolverValidation.test_instability_and_nonfinite_diagnostics) ... ok
+test_point_load_station_discontinuity (test_phase_2_solver.TestSolverValidation.test_point_load_station_discontinuity) ... ok
+test_release_input_is_rejected_without_modifying_databases (test_phase_2_solver.TestSolverValidation.test_release_input_is_rejected_without_modifying_databases) ... ok
+test_rotation_orientation_and_energy (test_phase_2_solver.TestSolverValidation.test_rotation_orientation_and_energy) ... ok
+test_superposition_and_combination_cache (test_phase_2_solver.TestSolverValidation.test_superposition_and_combination_cache) ... ok
+Ran 161 tests in 40.380s
+OK
