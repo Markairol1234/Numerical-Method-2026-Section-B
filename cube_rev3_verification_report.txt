@@ -1,0 +1,171 @@
+====================================================================================================
+CUBE SOLVER Rev. 3 - LOAD VERIFICATION REPORT   (Metric (SI): m, mm, kN, MPa/GPa, degC)
+====================================================================================================
+
+1. SCOPE AND LIMITATIONS
+   Rev. 3 defines, applies, audits, combines and draws loads. There is NO stiffness analysis: no reactions, member
+   forces, displacements or drift are produced; equilibrium of the SOLVED structure cannot be verified; diaphragm
+   equations are generated but not eliminated; partially restrained thermal forces are reported as indeterminate.
+   The viewer verifies load application and model interpretation only; it is not proof of correct analysis.
+
+2. MODEL
+   8 nodes, 12 members, cube edge 6.0000 m; supports: N1 Pinned, N2 Pinned, N3 Pinned, N4 Pinned
+   Column     M9, M10, M11, M12 -> section W250X49.1 [UNVERIFIED (embedded)], material ASTM A36; A = 6264.50 mm^2, E = 199.9 GPa, gamma = 76.973 kN/m^3
+   Roof Beam  M5, M6, M7, M8 -> section W310X38.7 [UNVERIFIED (embedded)], material ASTM A36; A = 4935.47 mm^2, E = 199.9 GPa, gamma = 76.973 kN/m^3
+   Tie Beam   M1, M2, M3, M4 -> section W310X38.7 [UNVERIFIED (embedded)], material ASTM A36; A = 4935.47 mm^2, E = 199.9 GPa, gamma = 76.973 kN/m^3
+
+3. LOAD CASES AND VALIDATION   (equilibrium compares the DEFINED loads with the assembled equivalent nodal vector)
+   Load Case 1 - DEAD / SELF WEIGHT  [Dead Load]  Direction Y, factor -1: gravity acts toward -Y.
+      Total intended load : 29.808 kN   Loaded nodes: 0   Loaded members: 12
+      Computed total      : 29.808 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+      Total structural weight (sum gamma*A*L): 29.808 kN
+   Load Case 2 - ROOF DEAD  [Dead Load]  Direction Y, factor -1: acts toward -Y.
+      Total intended load : 120.000 kN   Loaded nodes: 0   Loaded members: 4
+      Computed total      : 120.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+   Load Case 3 - ROOF LIVE  [Live Load]  Direction Y, factor -1: acts toward -Y.
+      Total intended load : 72.000 kN   Loaded nodes: 0   Loaded members: 4
+      Computed total      : 72.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+   Load Case 4 - ROOF BEAM CENTER LOAD  [Member Point Load]  Direction Y, factor -1. Treated as live load in combinations (assumption).
+      Total intended load : 20.000 kN   Loaded nodes: 0   Loaded members: 4
+      Computed total      : 20.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+   Load Case 5 - WIND X  [Wind]  Positive = toward +X.
+      Total intended load : 10.000 kN   Loaded nodes: 4   Loaded members: 0
+      Load/node           : 2.500 kN
+      Computed total      : 10.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+   Load Case 6 - WIND Z  [Wind]  Positive = toward +Z.
+      Total intended load : 10.000 kN   Loaded nodes: 4   Loaded members: 0
+      Load/node           : 2.500 kN
+      Computed total      : 10.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+   Load Case 7 - SEISMIC X  [Seismic]  Positive = toward +X.
+      Total intended load : 15.000 kN   Loaded nodes: 4   Loaded members: 0
+      Load/node           : 3.750 kN
+      Computed total      : 15.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+   Load Case 8 - SEISMIC Z  [Seismic]  Positive = toward +Z.
+      Total intended load : 15.000 kN   Loaded nodes: 4   Loaded members: 0
+      Load/node           : 3.750 kN
+      Computed total      : 15.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+   Load Case 9 - TEMPERATURE +15 degC  [Temperature]  Positive dT = heating = expansion (self-straining, zero net force).
+      Total intended load : 0.000 kN   Loaded nodes: 0   Loaded members: 12
+      Computed total      : 0.000 kN   Force equilibrium error: 0.000000 kN   Moment error: 0.000000 kN-m
+
+4. DIAPHRAGM (defined constraint; DOFs: UX UZ RY constrained, UY RX RZ free)
+   ROOF DIAPHRAGM: roof level Y = 6.000 m; master N5; constrained nodes N5, N6, N7, N8; 9 equations:
+      UX_N6 - UX_N5 - (+0.0000 m)*RY_N5 = 0
+      UZ_N6 - UZ_N5 + (+6.0000 m)*RY_N5 = 0
+      RY_N6 - RY_N5 = 0
+      UX_N7 - UX_N5 - (+6.0000 m)*RY_N5 = 0
+      UZ_N7 - UZ_N5 + (+6.0000 m)*RY_N5 = 0
+      RY_N7 - RY_N5 = 0
+      UX_N8 - UX_N5 - (+6.0000 m)*RY_N5 = 0
+      UZ_N8 - UZ_N5 + (+0.0000 m)*RY_N5 = 0
+      RY_N8 - RY_N5 = 0
+
+5. TEMPERATURE LOAD VERIFICATION (thermal DEFORMATION is not thermal FORCE)
+   LC9 M1: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: fully restrained (axially, between supports);  restrained force N = EA*eps: -173.190 kN (- = compression)
+   LC9 M2: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: fully restrained (axially, between supports);  restrained force N = EA*eps: -173.190 kN (- = compression)
+   LC9 M3: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: fully restrained (axially, between supports);  restrained force N = EA*eps: -173.190 kN (- = compression)
+   LC9 M4: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: fully restrained (axially, between supports);  restrained force N = EA*eps: -173.190 kN (- = compression)
+   LC9 M5: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 M6: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 M7: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 M8: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 986838.0 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 M9: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 1252574.7 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 M10: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 1252574.7 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 M11: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 1252574.7 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 M12: material ASTM A36, alpha = 11.700 1e-6/degC, dT = +15.0 degC, reference T not defined
+      eps = alpha*dT = 1.7550e-04   L = 6.000 m   free dL = eps*L = 1.0530 mm   EA = 1252574.7 kN
+      state: partially restrained by the frame (indeterminate until analysed);  restrained force N = EA*eps: indeterminate (needs analysis)
+   LC9 equivalent thermal load vector: non-empty = True; net force = 0.000000 kN (self-straining)
+
+6. LOAD COMBINATIONS (25 generated)
+   Transcribed in the pattern of NSCP 2015 sec. 203.3.1 (LRFD) / 203.4.1 (ASD), which follow ASCE 7-10. NOT verified against the printed code - check every factor (especially E, T and the ASD wind/seismic factors) before design use.
+   LRFD-1: 1.4D                                               1.4*LC1 + 1.4*LC2
+   LRFD-2: 1.2D + 1.6L                                        1.2*LC1 + 1.2*LC2 + 1.6*LC3 + 1.6*LC4
+   LRFD-3: 1.2D + 1.0W + 1.0L [WIND X]                        1.2*LC1 + 1.2*LC2 + 1*LC5 + 1*LC3 + 1*LC4
+   LRFD-4: 1.2D + 1.0W + 1.0L [WIND Z]                        1.2*LC1 + 1.2*LC2 + 1*LC6 + 1*LC3 + 1*LC4
+   LRFD-5: 1.2D + 1.0E + 1.0L [SEISMIC X]                     1.2*LC1 + 1.2*LC2 + 1*LC7 + 1*LC3 + 1*LC4
+   LRFD-6: 1.2D + 1.0E + 1.0L [SEISMIC Z]                     1.2*LC1 + 1.2*LC2 + 1*LC8 + 1*LC3 + 1*LC4
+   LRFD-7: 0.9D + 1.0W [WIND X]                               0.9*LC1 + 0.9*LC2 + 1*LC5
+   LRFD-8: 0.9D + 1.0W [WIND Z]                               0.9*LC1 + 0.9*LC2 + 1*LC6
+   LRFD-9: 0.9D + 1.0E [SEISMIC X]                            0.9*LC1 + 0.9*LC2 + 1*LC7
+   LRFD-10: 0.9D + 1.0E [SEISMIC Z]                           0.9*LC1 + 0.9*LC2 + 1*LC8
+   LRFD-11: 1.2D + 1.2T + 1.6L                                1.2*LC1 + 1.2*LC2 + 1.2*LC9 + 1.6*LC3 + 1.6*LC4
+   ASD-1: D                                                   1*LC1 + 1*LC2
+   ASD-2: D + L                                               1*LC1 + 1*LC2 + 1*LC3 + 1*LC4
+   ASD-3: D + 0.6W [WIND X]                                   1*LC1 + 1*LC2 + 0.6*LC5
+   ASD-4: D + 0.6W [WIND Z]                                   1*LC1 + 1*LC2 + 0.6*LC6
+   ASD-5: D + 0.7E [SEISMIC X]                                1*LC1 + 1*LC2 + 0.7*LC7
+   ASD-6: D + 0.7E [SEISMIC Z]                                1*LC1 + 1*LC2 + 0.7*LC8
+   ASD-7: D + 0.75L + 0.75(0.6W) [WIND X]                     1*LC1 + 1*LC2 + 0.75*LC3 + 0.75*LC4 + 0.45*LC5
+   ASD-8: D + 0.75L + 0.75(0.6W) [WIND Z]                     1*LC1 + 1*LC2 + 0.75*LC3 + 0.75*LC4 + 0.45*LC6
+   ASD-9: 0.6D + 0.6W [WIND X]                                0.6*LC1 + 0.6*LC2 + 0.6*LC5
+   ASD-10: 0.6D + 0.6W [WIND Z]                               0.6*LC1 + 0.6*LC2 + 0.6*LC6
+   ASD-11: 0.6D + 0.7E [SEISMIC X]                            0.6*LC1 + 0.6*LC2 + 0.7*LC7
+   ASD-12: 0.6D + 0.7E [SEISMIC Z]                            0.6*LC1 + 0.6*LC2 + 0.7*LC8
+   ASD-13: D + L + T                                          1*LC1 + 1*LC2 + 1*LC3 + 1*LC4 + 1*LC9
+   ASD-14: D + 0.75L + 0.75T                                  1*LC1 + 1*LC2 + 0.75*LC3 + 0.75*LC4 + 0.75*LC9
+
+7. AUTOMATED TESTS: not run (use --test)
+
+8. ASSUMPTIONS
+   - Roof dead/live loads are 5 / 3 kN/m uniform line loads (not moments) acting on roof beams in -Y.
+   - Wind/seismic totals are split equally over the roof-level nodes (end nodes of the Roof Beam members).
+   - Temperature +15 degC is applied to all members (edit TEMPERATURE_MEMBERS); reference temperature not defined.
+   - The centre point load (LC4) is treated as live load (L) in combinations (CENTER_LOAD_COMBO_CATEGORY).
+   - Tie beams use the beam section; A36 values are the US-native definitions (E = 29,000 ksi) converted exactly.
+   - Equivalent nodal loads are for the unreleased member; releases will modify them in the analysis revision.
+   - Self-weight uses the library weight density gamma (already includes g): w = gamma*A, never density*g*volume again.
+
+9. ITEMS REQUIRING MANUAL VERIFICATION
+   - NSCP 2015 load-combination factors (sec. 203.3.1 / 203.4.1), especially E, T and ASD wind/seismic factors.
+   - Section properties of embedded W310X38.7 / W250X49.1 against your Member Size workbook or --aisc.
+   - Material G, nu and alpha against your RISA materials library.
+   - Which members are temperature-sensitive; whether wind/seismic reversals (-W, -E) are required.
+
+10. CHECK SUMMARY
+   [PASS] 8 nodes and 12 members (cube model)  (8 nodes, 12 members)
+   [PASS] Node 1 at global origin
+   [PASS] All member lengths equal the cube edge  (6.0000 m)
+   [PASS] DOF numbering is 1..6*nodes without gaps
+   [PASS] DOF counts (total / restrained / free)  (48 / 12 / 36)
+   [PASS] Local axes orthonormal and right-handed
+   [PASS] No member has torsion (Mx) released at both ends
+   [PASS] Section/material properties retrieved and positive
+   [PASS] G consistent with E/(2(1+nu)) within 1 %
+   [PASS] EA/L identical when computed in Metric display units
+   [PASS] Unit conversion round-trip for every quantity
+   [PASS] LC1 DEAD / SELF WEIGHT: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC2 ROOF DEAD: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC3 ROOF LIVE: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC4 ROOF BEAM CENTER LOAD: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC5 WIND X: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC6 WIND Z: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC7 SEISMIC X: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC8 SEISMIC Z: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] LC9 TEMPERATURE +15 degC: load total and force/moment equilibrium  (force err 0.000000 kN)
+   [PASS] Temperature loads: non-empty vector, zero net force
+   [PASS] All load combinations reference existing load cases  (25 combinations)
+   [ATTENTION] Section properties verified against the AISC database  (UNVERIFIED sections in use: W250X49.1, W310X38.7)
+   [ATTENTION] NSCP combination factors verified against the printed code  (NOT verified - see report)
