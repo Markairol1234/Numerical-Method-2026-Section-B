@@ -1,0 +1,72 @@
+✅ Excel file 'outputs/cube_6m_rev1.xlsx' created successfully.
+  - Sheet 'Nodes': Node coordinates
+  - Sheet 'Members (Incidences)': Member i, j, beta angles
+  - Sheet 'Supports': Pinned support conditions
+  - Sheet 'Degrees of Freedom': DOF for each node
+  - Sheet 'Local Axes': Local axes vectors for each member
+
+======================================================================
+REV 1 - CUBE STRUCTURE SUMMARY WITH ENHANCED FEATURES
+======================================================================
+
+📌 NODES:
+----------------------------------------
+  Node 0: (0.0, 0.0, 0.0) m [PINNED]
+  Node 1: (6.0, 0.0, 0.0) m [PINNED]
+  Node 2: (6.0, 6.0, 0.0) m [PINNED]
+  Node 3: (0.0, 6.0, 0.0) m [PINNED]
+  Node 4: (0.0, 0.0, 6.0) m
+  Node 5: (6.0, 0.0, 6.0) m
+  Node 6: (6.0, 6.0, 6.0) m
+  Node 7: (0.0, 6.0, 6.0) m
+
+📌 MEMBER INCIDENCES (i=start, j=end) + Beta Angles:
+--------------------------------------------------
+  Member  0: Node 0 → Node 1
+  Member  1: Node 1 → Node 2
+  Member  2: Node 2 → Node 3
+  Member  3: Node 3 → Node 0
+  Member  4: Node 4 → Node 5
+  Member  5: Node 5 → Node 6
+  Member  6: Node 6 → Node 7
+  Member  7: Node 7 → Node 4
+  Member  8: Node 0 → Node 4 | Beta = 30.0°
+  Member  9: Node 1 → Node 5
+  Member 10: Node 2 → Node 6
+  Member 11: Node 3 → Node 7
+
+📌 SUPPORT CONDITIONS:
+----------------------------------------
+  Node 0: Pinned - Restrained DOF: DX, DY, DZ
+  Node 1: Pinned - Restrained DOF: DX, DY, DZ
+  Node 2: Pinned - Restrained DOF: DX, DY, DZ
+  Node 3: Pinned - Restrained DOF: DX, DY, DZ
+
+📌 DEGREES OF FREEDOM (per node):
+----------------------------------------
+  Each node has 6 DOF: DX, DY, DZ, RX, RY, RZ
+  Total DOF in system: 48
+  Restrained DOF: 12
+  Free DOF: 36
+
+📌 LOCAL AXES (for members with beta angles):
+----------------------------------------
+  Member 8 (Beta = 30.0°):
+    Local x: (0.000, 0.000, 1.000)
+    Local y: (-0.500, 0.866, 0.000)
+    Local z: (-0.866, -0.500, 0.000)
+
+======================================================================
+✅ Total nodes: 8
+✅ Total members: 12
+✅ Total DOF: 48
+✅ Excel file: outputs/cube_6m_rev1.xlsx
+======================================================================
+
+📁 Additional CSV files created:
+   - member_incidences_rev1.csv
+   - degrees_of_freedom_rev1.csv
+   - supports_rev1.csv
+   - local_axes_rev1.csv
+
+📂 Current working directory: /mnt/data/revise_work/sumabong-jhastinemecot/rev1
