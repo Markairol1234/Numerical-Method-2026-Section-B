@@ -1,0 +1,190 @@
+CUBE REV 3 VERIFICATION REPORT - TEN-SECTION AUDIT
+====================================================
+
+01. MODEL AND SCOPE
+    Nodes: 8; members: 12; units: Metric; load cases: 9.
+    This module defines loads, combinations, element thermal vectors, reports, and visualizations. It does not solve the global frame stiffness system.
+
+02. GEOMETRY AND MEMBER ASSIGNMENTS
+    Base nodes at Y=0: [1, 2, 3, 4].
+    Roof nodes at Y=6: [5, 6, 7, 8].
+    Roof beams: ['M5', 'M6', 'M7', 'M8'].
+    Actual materials: ['A36']; actual sections by type: columns=W8X31, roof beams=W12X26, tie beams=W10X19.
+    These are not the requested A992 / W310X38.7 / W250X49.1 assignments.
+
+03. SUPPORTS AND DIAPHRAGM
+    Base supports: pinned nodes [1, 2, 3, 4] at Y=0; translations restrained, rotations free by the model support convention.
+    Roof diaphragm master: N5; constrained nodes [6, 7, 8]; DOFs UX, UZ, RY.
+
+04. MATERIAL AND THERMAL COEFFICIENT
+    Active material: ASTM A36 Steel (A36); E=199948.0 MPa.
+    Stored A36 field alpha_1e5_per_F=0.65; converted alpha=11.700 × 10^-6/°C.
+    No RISA material workbook/sheet was found in the workspace; the coefficient is converted from the existing A36 source field.
+
+05. MECHANICAL LOAD CASE TOTALS
+    ROOF_DEAD: 120.000 kN; checklist target 120.000 kN; MATCH.
+    ROOF_LIVE: 72.000 kN; checklist target 72.000 kN; MATCH.
+    ROOF_BEAM_CENTER_LOAD: 20.000 kN; checklist target 20.000 kN; MATCH.
+    WIND_X: 10.000 kN; checklist target 10.000 kN; MATCH.
+    WIND_Z: 10.000 kN; checklist target 10.000 kN; MATCH.
+    SEISMIC_X: 15.000 kN; checklist target 15.000 kN; MATCH.
+    SEISMIC_Z: 15.000 kN; checklist target 15.000 kN; MATCH.
+    Wind/seismic per roof node: 2.500 kN / 3.750 kN respectively.
+    Temperature has a zero mechanical scalar total by design; its non-empty thermal vectors are detailed in Section 08.
+
+06. SELF-WEIGHT CROSS-CHECK
+    gamma*A*L using current section areas: 26.685 kN (checklist target 29.815 kN).
+    Nominal current shape masses times g: 26.619 kN (checklist target 29.773 kN).
+    Both totals differ from the checklist because this model uses W8X31/W12X26/W10X19 rather than the specified shapes.
+
+07. COMBINATIONS AND REPRESENTATIVE EXPORTS
+    Registered combinations: 10; this is not the checklist target of 30.
+    Export rev3_combination_1.png: LRFD_1_4D. Export rev3_combination_13.png: ASD_D_L (representative file index, not registry ordinal).
+    THERMAL_T_VERIFICATION is a T-only verification view, not a claimed NSCP design combination.
+    NSCP temperature factors were not verified from an authoritative provision and are not invented here.
+
+08. TEMPERATURE LOAD VERIFICATION
+Temperature Load Verification
+=============================
+Thermal deformation and the FE element load vector are separate from mechanical load totals.
+Rev. 3 has no global stiffness solver; frame restraint reactions and moments are not available.
+A36 alpha source: existing material entry alpha_1e5_per_F=0.65; conversion = 0.65 × 10^-5/°F × 1.8 = 11.7 × 10^-6/°C.
+NSCP T-combination coefficients are not adopted: the governing provision was not verifiable from an authoritative source in this workspace.
+THERMAL_T_VERIFICATION is an un-factored thermal verification view, not an NSCP strength-design combination.
+
+Member M1 (ID 1)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 723681.175 kN; FE thermal pair magnitude EA × eps_T: 127.006 kN
+  Local 12-DOF thermal vector: N_i=-127.006 kN, N_j=+127.006 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M2 (ID 2)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 723681.175 kN; FE thermal pair magnitude EA × eps_T: 127.006 kN
+  Local 12-DOF thermal vector: N_i=-127.006 kN, N_j=+127.006 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M3 (ID 3)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 723681.175 kN; FE thermal pair magnitude EA × eps_T: 127.006 kN
+  Local 12-DOF thermal vector: N_i=-127.006 kN, N_j=+127.006 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M4 (ID 4)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 723681.175 kN; FE thermal pair magnitude EA × eps_T: 127.006 kN
+  Local 12-DOF thermal vector: N_i=-127.006 kN, N_j=+127.006 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M5 (ID 5)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 986837.965 kN; FE thermal pair magnitude EA × eps_T: 173.190 kN
+  Local 12-DOF thermal vector: N_i=-173.190 kN, N_j=+173.190 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M6 (ID 6)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 986837.965 kN; FE thermal pair magnitude EA × eps_T: 173.190 kN
+  Local 12-DOF thermal vector: N_i=-173.190 kN, N_j=+173.190 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M7 (ID 7)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 986837.965 kN; FE thermal pair magnitude EA × eps_T: 173.190 kN
+  Local 12-DOF thermal vector: N_i=-173.190 kN, N_j=+173.190 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M8 (ID 8)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 986837.965 kN; FE thermal pair magnitude EA × eps_T: 173.190 kN
+  Local 12-DOF thermal vector: N_i=-173.190 kN, N_j=+173.190 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M9 (ID 9)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 1177755.637 kN; FE thermal pair magnitude EA × eps_T: 206.696 kN
+  Local 12-DOF thermal vector: N_i=-206.696 kN, N_j=+206.696 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M10 (ID 10)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 1177755.637 kN; FE thermal pair magnitude EA × eps_T: 206.696 kN
+  Local 12-DOF thermal vector: N_i=-206.696 kN, N_j=+206.696 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M11 (ID 11)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 1177755.637 kN; FE thermal pair magnitude EA × eps_T: 206.696 kN
+  Local 12-DOF thermal vector: N_i=-206.696 kN, N_j=+206.696 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+Member M12 (ID 12)
+  Reference temperature: not specified; temperature change: +15 °C
+  Material: ASTM A36 Steel (A36); alpha = 11.700 × 10^-6/°C
+  Thermal strain eps_T = alpha × dT = 0.0001755 (dimensionless)
+  Length: 6.000 m; free thermal expansion dL = eps_T × L = 1.053 mm
+  Axial rigidity EA: 1177755.637 kN; FE thermal pair magnitude EA × eps_T: 206.696 kN
+  Local 12-DOF thermal vector: N_i=-206.696 kN, N_j=+206.696 kN; net global force=(0.0, 0.0, 0.0)
+  Restraint: indeterminate; frame restrained force/moment: indeterminate / indeterminate without solver; actual expansion: indeterminate
+  Uniform temperature gives no direct element thermal moment; any frame moment requires structural solution.
+  Solver result: NOT AVAILABLE. Indeterminate without the global stiffness solver; no restraint force or displacement is guessed.
+
+Analytical benchmark - M5, W12X26, 6 m, idealized fully restrained axial bar (not a frame solver result)
+  eps_T = 11.7 × 10^-6/°C × 15 °C = 0.0001755.
+  Free: dL = 1.053 mm; axial restraint force = 0 kN.
+  Fully restrained: N = -EA × eps_T = -173.190 kN (compression); expansion = 0 mm.
+  Element FE vector is ±173.190 kN and has zero net force.
+  Partially restrained frame response remains indeterminate; no force or moment is guessed.
+
+09. EQUILIBRIUM AND SOLVER VALIDATION
+    Equilibrium error: NOT COMPUTED for every case. A zero value cannot be claimed without an equilibrium/stiffness solver.
+    The thermal element vectors are self-equilibrating pairs with zero net applied force; this is not a global frame equilibrium solution.
+
+10. TESTS AND DELIVERABLES
+    Run: python test_cube_solver_rev3.py (95 automated regression checks).
+    Deliverables: cube_solver_rev3.py; test_cube_solver_rev3.py; cube_rev3_verification_report.txt; rev3_load_case_1.png through rev3_load_case_9.png; rev3_combination_1.png and rev3_combination_13.png.
+    Rev H files are left untouched as fallback. Images visualize defined loads, not proof of structural analysis.

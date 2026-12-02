@@ -1,0 +1,1259 @@
+"""Rev 3 Structural Load Solver – PyQt6
+(Fixed toolbar + scrollable canvas in Cases/Model + scroll in Validation/Combinations)
+"""
+
+from __future__ import annotations
+import importlib, re, sys
+from pathlib import Path
+from PyQt6.QtCore import Qt, QSettings, QPoint, QSize
+from PyQt6.QtGui import QAction, QActionGroup, QColor, QFont, QIcon, QPainter, QPalette, QPixmap, QPolygon
+from PyQt6.QtWidgets import (
+    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QTabWidget,
+    QLabel, QPushButton, QTreeWidget, QTreeWidgetItem, QSplitter, QTextEdit,
+    QCheckBox, QFileDialog, QMessageBox, QDialog, QFormLayout, QDialogButtonBox,
+    QColorDialog, QGroupBox, QFrame, QScrollArea, QInputDialog, QToolBar, QSpinBox, QSizePolicy
+)
+import matplotlib
+matplotlib.use("QtAgg")
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator, FuncFormatter
+from matplotlib.colors import to_rgb, to_rgba, to_hex
+from matplotlib.text import Text
+from mpl_toolkits.mplot3d.art3d import Line3D, Line3DCollection, Path3DCollection
+
+
+def load_solver():
+    return importlib.import_module("cube_solver_rev3")
+
+
+DEFAULT_LOAD_COLORS = {
+    "Dead": "#808080", "Live": "#0000FF", "Wind": "#00AA00",
+    "Seismic": "#FF0000", "Temperature": "#FF00FFDD", "Custom": "#FFA500",
+}
+
+DEFAULT_MEMBER_COLOR = "#2868bd"
+DEFAULT_NODE_COLOR   = "#dc6b6b"
+DEFAULT_FONT_FAMILY  = "Segoe UI"
+DEFAULT_FONT_COLOR   = "#1a1a1a"
+
+# Units: F = unit per kN, L = unit per m; labels for force / length / line load / area load / moment
+UNITS = {
+    "kN-m":   dict(F=1.0, L=1.0, f="kN", l="m", d="kN/m", a="kN/m²", m="kN·m"),
+    "kip-ft": dict(F=1 / 4.4482216152605, L=1 / 0.3048, f="kip", l="ft", d="kip/ft", a="ksf", m="kip-ft"),
+    "N-mm":   dict(F=1000.0, L=1000.0, f="N", l="mm", d="N/mm", a="N/mm²", m="N·mm"),
+}
+DEFAULT_PREC = {"loads": 3, "forces": 3, "lengths": 2, "reactions": 3}
+LAYERS = ("nodes", "members", "supports", "diaphragm")
+GID_LAYER = {"node": "nodes", "member": "members", "support": "supports", "diaphragm": "diaphragm"}
+# name: (elevation, azimuth, projection)
+VIEWS = {
+    "Isometric": (35.264, -45, "ortho"), "Front": (0, -90, "ortho"),
+    "Side": (0, 0, "ortho"), "Top": (90, -90, "ortho"), "Perspective": (24, -58, "persp"),
+}
+THEMES = {
+    "light": dict(win="#f3f3f3", base="#ffffff", fg="#1a1a1a", muted="#555555", bar="#e9e9ec",
+                  hover="#d6d9de", card="#ffffff", border="#c8d0d8", accent="#1a3a5c",
+                  plot="#ffffff", pane=(0.95, 0.95, 0.95, 0.3), edge="#CCCCCC", grid="#AAAAAA"),
+    "dark":  dict(win="#252526", base="#1e1e1e", fg="#e8e8e8", muted="#a0a0a0", bar="#2b2b2b",
+                  hover="#3e3e42", card="#2d2d30", border="#3e3e42", accent="#7fb7ff",
+                  plot="#1e1e1e", pane=(0.2, 0.2, 0.2, 0.3), edge="#555555", grid="#666666"),
+}
+_UNIT_RE = re.compile(
+    r"(?<![\w.])(?P<n>[-+]?\d+(?:\.\d+)?)(?P<sp>\s*)"
+    r"(?P<u>kN/m²|kN/m\^2|kN/m2|kN/m|kN[·\-*]m|kNm|kN|m)(?![\w/²·])")
+
+
+def convert_text(text, units, prec):
+    """Convert every 'number + unit' in text (kN, kN/m, kN/m², kN·m, m) to the chosen units/precision."""
+    u, out = UNITS[units], []
+    for line in text.split("\n"):
+        react = bool(re.search(r"react|\bR[xyz]?\b", line, re.I))
+
+        def rep_(mo):
+            v, sp, unit = float(mo["n"]), mo["sp"], mo["u"]
+            if unit == "m":
+                val, lab, k = v * u["L"], u["l"], "lengths"
+            elif unit.startswith("kN/m") and unit.endswith(("²", "2")):
+                val, lab, k = v * u["F"] / u["L"] ** 2, u["a"], "loads"
+            elif unit == "kN/m":
+                val, lab, k = v * u["F"] / u["L"], u["d"], "loads"
+            elif unit == "kN":
+                val, lab, k = v * u["F"], u["f"], "reactions" if react else "forces"
+            else:
+                val, lab, k = v * u["F"] * u["L"], u["m"], "reactions" if react else "forces"
+            return f"{val:.{prec[k]}f}{sp}{lab}"
+        out.append(_UNIT_RE.sub(rep_, line))
+    return "\n".join(out)
+
+
+def _lum(c):
+    r, g, b = to_rgb(c)
+    return 0.299 * r + 0.587 * g + 0.114 * b
+
+
+def make_house_icon() -> QIcon:
+    pix = QPixmap(64, 64)
+    pix.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pix)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.setBrush(QColor("#E8D5B7"))
+    p.setPen(QColor("#5C4033"))
+    p.drawRect(14, 30, 36, 26)
+    p.setBrush(QColor("#8B4513"))
+    p.drawPolygon(QPolygon([QPoint(10, 30), QPoint(32, 10), QPoint(54, 30)]))
+    p.setBrush(QColor("#5C4033"))
+    p.drawRect(28, 40, 10, 16)
+    p.setBrush(QColor("#87CEEB"))
+    p.drawRect(18, 36, 8, 8)
+    p.end()
+    return QIcon(pix)
+
+
+class LoadColorDialog(QDialog):
+    def __init__(self, colors, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Load Colors")
+        self.colors = colors.copy()
+        self.buttons = {}
+        lay = QVBoxLayout(self)
+        form = QFormLayout()
+        for name, hex_c in self.colors.items():
+            btn = QPushButton()
+            btn.setFixedSize(90, 28)
+            btn.setStyleSheet(f"background:{hex_c};border:1px solid #444;border-radius:4px;")
+            btn.clicked.connect(lambda _, n=name: self._pick(n))
+            self.buttons[name] = btn
+            form.addRow(f"{name}:", btn)
+        lay.addLayout(form)
+        box = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok |
+            QDialogButtonBox.StandardButton.Cancel |
+            QDialogButtonBox.StandardButton.RestoreDefaults
+        )
+        box.accepted.connect(self.accept)
+        box.rejected.connect(self.reject)
+        box.button(QDialogButtonBox.StandardButton.RestoreDefaults).clicked.connect(self._reset)
+        lay.addWidget(box)
+
+    def _pick(self, name):
+        c = QColorDialog.getColor(QColor(self.colors[name]), self)
+        if c.isValid():
+            self.colors[name] = c.name()
+            self.buttons[name].setStyleSheet(
+                f"background:{c.name()};border:1px solid #444;border-radius:4px;"
+            )
+
+    def _reset(self):
+        self.colors = DEFAULT_LOAD_COLORS.copy()
+        for n, h in self.colors.items():
+            self.buttons[n].setStyleSheet(
+                f"background:{h};border:1px solid #444;border-radius:4px;"
+            )
+
+    def get_colors(self):
+        return self.colors
+
+
+class Rev3SolverApp(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.solver = load_solver()
+        self.model = self.solver.build_rev3_model()
+        self.audit_report_path = Path(self.solver.__file__).resolve().with_name(
+            "rev3_verification_report.txt"
+        )
+        self.audit_report_text = self.solver.build_verification_report(self.model)
+        try:
+            self.audit_report_path.write_text(self.audit_report_text, encoding="utf-8")
+        except OSError:
+            pass
+        self.audit_sections = self._parse_audit(self.audit_report_text)
+
+        self.settings = QSettings("CubeSolver", "Rev3")
+        self.load_colors = {
+            k: self.settings.value(f"LoadColors/{k}", v)
+            for k, v in DEFAULT_LOAD_COLORS.items()
+        }
+        self.member_color = self.settings.value("MemberColor", DEFAULT_MEMBER_COLOR)
+        self.node_color   = self.settings.value("NodeColor",   DEFAULT_NODE_COLOR)
+        self.font_family  = self.settings.value("FontFamily",  DEFAULT_FONT_FAMILY)
+        self.font_color   = self.settings.value("FontColor",   DEFAULT_FONT_COLOR)
+
+        self.theme = self.settings.value("Theme", "light")
+        if self.theme not in THEMES:
+            self.theme = "light"
+        self.units = self.settings.value("Units", "kN-m")
+        if self.units not in UNITS:
+            self.units = "kN-m"
+        self.prec = {k: int(self.settings.value(f"Precision/{k}", v)) for k, v in DEFAULT_PREC.items()}
+        self.view = "Perspective"
+
+        self.current_selection = None
+
+        self.setWindowTitle("Rev 3 – Structural Load Solver (PyQt6)")
+        self.setWindowIcon(make_house_icon())
+        self.resize(1450, 920)
+
+        self._build_menu()
+        self._build_toolbar()
+        self._apply_theme()
+        self._build_ui()
+        self._populate()
+        self.statusBar().showMessage("Ready")
+
+    def _apply_theme(self, refresh=False):
+        t = THEMES[self.theme]
+        CR, CG = QPalette.ColorRole, QPalette.ColorGroup
+        p = QPalette()
+        for role, key in ((CR.Window, "win"), (CR.Base, "base"), (CR.AlternateBase, "win"),
+                          (CR.Button, "bar"), (CR.ToolTipBase, "bar")):
+            p.setColor(role, QColor(t[key]))
+        for role in (CR.WindowText, CR.Text, CR.ButtonText, CR.ToolTipText):
+            p.setColor(role, QColor(t["fg"]))
+            p.setColor(CG.Disabled, role, QColor(t["muted"]))
+        p.setColor(CR.Highlight, QColor("#0078d4"))
+        p.setColor(CR.HighlightedText, QColor("#ffffff"))
+        p.setColor(CR.PlaceholderText, QColor(t["muted"]))
+        QApplication.setPalette(p)
+        qss = """
+            QMenuBar { background:@bar; color:@fg; padding:3px 6px; font-size:13px; }
+            QMenuBar::item { background:transparent; color:@fg; padding:6px 14px; border-radius:3px; }
+            QMenuBar::item:selected { background:@hover; }
+            QMenu { background:@bar; color:@fg; border:1px solid @border; padding:4px 0; }
+            QMenu::item { padding:6px 28px 6px 20px; background:transparent; }
+            QMenu::item:selected { background:#0078d4; color:#ffffff; }
+            QMenu::separator { height:1px; background:@border; margin:4px 10px; }
+            QToolBar#mainBar { background:@bar; border:none; padding:3px; spacing:4px; }
+            QToolBar#mainBar QToolButton { color:@fg; padding:4px 10px; border:1px solid transparent; border-radius:3px; }
+            QToolBar#mainBar QToolButton:hover { background:@hover; }
+            QToolBar#mainBar QToolButton:checked { background:#0078d4; color:#ffffff; }
+            QFrame#card { background:@card; border:1px solid @border; border-radius:8px; padding:14px; }
+            QLabel#cardTitle { color:@muted; font-size:12px; }
+            QLabel#cardValue { color:@accent; }
+        """
+        for k in ("win", "base", "fg", "muted", "bar", "hover", "card", "border", "accent"):
+            qss = qss.replace("@" + k, t[k])
+        self.setStyleSheet(qss)
+        if refresh:
+            self._refresh_views()
+
+    def _fg(self):
+        if self.theme == "dark" and _lum(self.font_color) < 0.4:
+            return THEMES["dark"]["fg"]
+        return self.font_color
+
+    @staticmethod
+    def _parse_audit(text):
+        sec, cur = {}, None
+        for line in text.splitlines():
+            m = re.match(r"^(\d{2})\.\s+", line)
+            if m:
+                cur = int(m.group(1))
+                sec[cur] = [line]
+            elif cur is not None:
+                sec[cur].append(line)
+        return {k: "\n".join(v).strip() for k, v in sec.items()}
+
+    def _build_menu(self):
+        m = self.menuBar()
+
+        f = m.addMenu("&File")
+        f.addAction("Export Deliverables…", self.export_deliverables)
+        f.addAction("Save Changes", self.save_changes)
+        f.addSeparator()
+        f.addAction("Exit", self.close)
+
+        # shared actions (used by menus and toolbar)
+        self.layer_acts = {}
+        for k in LAYERS:
+            a = QAction(k.capitalize(), self, checkable=True, checked=True)
+            a.toggled.connect(self._on_layers)
+            self.layer_acts[k] = a
+        vg = QActionGroup(self)
+        vg.setExclusive(True)
+        self.view_acts = {}
+        for name in VIEWS:
+            a = QAction(name, self, checkable=True)
+            a.setActionGroup(vg)
+            a.triggered.connect(lambda _=False, n=name: self.set_view(n))
+            self.view_acts[name] = a
+        self.view_acts[self.view].setChecked(True)
+        self.act_dark = QAction("Dark Mode", self, checkable=True, checked=(self.theme == "dark"))
+        self.act_dark.toggled.connect(self.set_dark)
+
+        v = m.addMenu("&View")
+        for a in self.layer_acts.values():
+            v.addAction(a)
+        v.addSeparator()
+        for a in self.view_acts.values():
+            v.addAction(a)
+
+        s = m.addMenu("&Settings")
+
+        colors_menu = s.addMenu("Colors")
+        colors_menu.addAction("Load Colors…", self.open_colors)
+        colors_menu.addAction("Member Color…", self.open_member_color)
+        colors_menu.addAction("Node Color…", self.open_node_color)
+
+        fonts_menu = s.addMenu("Fonts")
+        fonts_menu.addAction("Font Style…", self.open_font_style)
+        fonts_menu.addAction("Font Color…", self.open_font_color)
+
+        um = s.addMenu("Units")
+        ug = QActionGroup(self)
+        ug.setExclusive(True)
+        for name in UNITS:
+            a = QAction(name, self, checkable=True, checked=(name == self.units))
+            a.setActionGroup(ug)
+            a.triggered.connect(lambda _=False, n=name: self.set_units(n))
+            um.addAction(a)
+        s.addAction("Display Precision…", self.open_precision)
+        s.addAction(self.act_dark)
+
+        s.addSeparator()
+        s.addAction("Restore Defaults…", self.restore_defaults)
+
+        h = m.addMenu("&Help")
+        h.addAction("About", lambda: QMessageBox.about(
+            self, "About", "Rev 3 PyQt6 – Structural Load Solver"))
+
+    def _build_toolbar(self):
+        tb = QToolBar("Layers and Views", self)
+        tb.setObjectName("mainBar")
+        tb.setMovable(False)
+        self.addToolBar(tb)
+        tb.addWidget(QLabel(" Layers: "))
+        for a in self.layer_acts.values():
+            tb.addAction(a)
+        tb.addSeparator()
+        tb.addWidget(QLabel(" View: "))
+        for a in self.view_acts.values():
+            tb.addAction(a)
+        sp = QWidget()
+        sp.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        tb.addWidget(sp)
+        tb.addAction(self.act_dark)
+
+    def _build_ui(self):
+        central = QWidget()
+        self.setCentralWidget(central)
+        lay = QVBoxLayout(central)
+        self.tabs = QTabWidget()
+        lay.addWidget(self.tabs)
+
+        self.dash_tab = QWidget()
+        self.cases_tab = QWidget()
+        self.val_tab = QWidget()
+        self.combo_tab = QWidget()
+        self.model_tab = QWidget()
+
+        self.tabs.addTab(self.dash_tab, "Dashboard")
+        self.tabs.addTab(self.cases_tab, "Cases")
+        self.tabs.addTab(self.val_tab, "Validation")
+        self.tabs.addTab(self.combo_tab, "Combinations")
+        self.tabs.addTab(self.model_tab, "Model")
+
+        self._build_dash()
+        self._build_cases()
+        self._build_val()
+        self._build_combo()
+        self._build_model()
+
+    def _card(self, title: str):
+        f = QFrame()
+        f.setObjectName("card")
+        l = QVBoxLayout(f)
+        t = QLabel(title)
+        t.setObjectName("cardTitle")
+        l.addWidget(t)
+        value_lbl = QLabel("–")
+        value_lbl.setObjectName("cardValue")
+        value_lbl.setFont(QFont("Segoe UI", 22, QFont.Weight.Bold))
+        l.addWidget(value_lbl)
+        return f, value_lbl
+
+    def _build_dash(self):
+        l = QVBoxLayout(self.dash_tab)
+        l.addWidget(QLabel("Project Dashboard", font=QFont("Segoe UI", 16, QFont.Weight.Bold)))
+        cards = QHBoxLayout()
+        self.c_nodes, self.lbl_nodes = self._card("Nodes")
+        self.c_mem, self.lbl_mem = self._card("Members")
+        self.c_cases, self.lbl_cases = self._card("Load Cases")
+        self.c_combos, self.lbl_combos = self._card("Combinations")
+        for c in (self.c_nodes, self.c_mem, self.c_cases, self.c_combos):
+            cards.addWidget(c)
+        l.addLayout(cards)
+
+        info = QGroupBox("Model Information")
+        il = QVBoxLayout(info)
+        self.lbl_info = QLabel()
+        il.addWidget(self.lbl_info)
+        l.addWidget(info)
+
+        row = QHBoxLayout()
+        row.addWidget(QPushButton("Export Deliverables", clicked=self.export_deliverables))
+        row.addWidget(QPushButton("Load Colors…", clicked=self.open_colors))
+        row.addWidget(QPushButton("View Audit Report", clicked=self.show_audit))
+        row.addStretch()
+        l.addLayout(row)
+        l.addStretch()
+
+    def _build_cases(self):
+        layout = QHBoxLayout(self.cases_tab)
+
+        self.left_panel = QWidget()
+        self.left_panel.setMaximumWidth(310)
+        left = QVBoxLayout(self.left_panel)
+
+        left.addWidget(QLabel("<b>Load Cases & Combinations</b>"))
+
+        ctrl = QHBoxLayout()
+        self.chk_loads = QCheckBox("Show loads")
+        self.chk_loads.setChecked(True)
+        self.chk_grid = QCheckBox("Grid")
+        self.chk_grid.setChecked(True)
+        self.chk_bands = QCheckBox("Load bands")
+        self.chk_bands.setChecked(True)
+        self.chk_loads.stateChanged.connect(self._on_case)
+        self.chk_grid.stateChanged.connect(self._on_case)
+        self.chk_bands.stateChanged.connect(self._on_case)
+        ctrl.addWidget(self.chk_loads)
+        ctrl.addWidget(self.chk_grid)
+        ctrl.addWidget(self.chk_bands)
+        left.addLayout(ctrl)
+
+        self.case_tree = QTreeWidget()
+        self.case_tree.setHeaderHidden(True)
+        self.case_tree.itemSelectionChanged.connect(self._on_case)
+        left.addWidget(self.case_tree)
+
+        self.btn_toggle = QPushButton("◀")
+        self.btn_toggle.setFixedWidth(22)
+        self.btn_toggle.clicked.connect(self._toggle_left)
+
+        # Right side
+        right = QWidget()
+        right_l = QVBoxLayout(right)
+        right_l.setContentsMargins(0, 0, 0, 0)
+        right_l.setSpacing(4)
+
+        # Fixed toolbar (never scrolls)
+        self.plot_toolbar_host = QWidget()
+        self.plot_toolbar_layout = QVBoxLayout(self.plot_toolbar_host)
+        self.plot_toolbar_layout.setContentsMargins(0, 0, 0, 0)
+        self.plot_toolbar_layout.setSpacing(0)
+        right_l.addWidget(self.plot_toolbar_host)
+
+        # Scrollable canvas area
+        self.plot_scroll = QScrollArea()
+        self.plot_scroll.setWidgetResizable(True)
+        self.plot_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.plot_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.plot_inner = QWidget()
+        self.plot_layout = QVBoxLayout(self.plot_inner)
+        self.plot_layout.setContentsMargins(0, 0, 0, 0)
+        self.plot_scroll.setWidget(self.plot_inner)
+        right_l.addWidget(self.plot_scroll, stretch=1)
+
+        self.case_summary = QLabel("")
+        self.case_summary.setWordWrap(True)
+        right_l.addWidget(self.case_summary)
+
+        layout.addWidget(self.left_panel)
+        layout.addWidget(self.btn_toggle)
+        layout.addWidget(right, stretch=1)
+        self.current_fig = None
+
+    def _toggle_left(self):
+        if self.left_panel.isVisible():
+            self.left_panel.hide()
+            self.btn_toggle.setText("▶")
+        else:
+            self.left_panel.show()
+            self.btn_toggle.setText("◀")
+
+    def _build_val(self):
+        # Make the whole Validation tab scrollable
+        outer = QVBoxLayout(self.val_tab)
+        outer.setContentsMargins(0, 0, 0, 0)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+
+        content = QWidget()
+        l = QVBoxLayout(content)
+
+        row = QHBoxLayout()
+        row.addWidget(QLabel("<b>Validation Summary</b>"))
+        row.addStretch()
+        row.addWidget(QPushButton("View Audit Report", clicked=self.show_audit))
+        l.addLayout(row)
+
+        self.val_tree = QTreeWidget()
+        self.val_tree.setHeaderLabels(["Case / Combo", "Category", "Total [kN]"])
+        self.val_tree.itemSelectionChanged.connect(self._on_val)
+        l.addWidget(self.val_tree)
+
+        self.val_detail = QTextEdit(readOnly=True)
+        self.val_detail.setMinimumHeight(180)
+        self.val_detail.setFont(QFont("Consolas", 9))
+        l.addWidget(self.val_detail)
+
+        scroll.setWidget(content)
+        outer.addWidget(scroll)
+
+    def _build_combo(self):
+        # Make the whole Combinations tab scrollable
+        outer = QVBoxLayout(self.combo_tab)
+        outer.setContentsMargins(0, 0, 0, 0)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+
+        content = QWidget()
+        l = QVBoxLayout(content)
+
+        row = QHBoxLayout()
+        row.addWidget(QLabel("<b>NSCP 2015 Combinations</b>"))
+        row.addStretch()
+        row.addWidget(QPushButton("View Audit Report", clicked=self.show_audit))
+        l.addLayout(row)
+
+        split = QSplitter()
+        self.combo_tree = QTreeWidget()
+        self.combo_tree.setHeaderLabels(["ID", "Method", "Combination"])
+        self.combo_tree.itemSelectionChanged.connect(self._on_combo)
+        split.addWidget(self.combo_tree)
+
+        right = QWidget()
+        rl = QVBoxLayout(right)
+        rl.addWidget(QLabel("<b>Details</b>"))
+        self.combo_detail = QTextEdit(readOnly=True)
+        self.combo_detail.setFont(QFont("Consolas", 9))
+        rl.addWidget(self.combo_detail)
+        split.addWidget(right)
+
+        l.addWidget(split)
+        scroll.setWidget(content)
+        outer.addWidget(scroll)
+
+    def _build_model(self):
+        l = QVBoxLayout(self.model_tab)
+        row = QHBoxLayout()
+        row.addWidget(QLabel("<b>Model Explorer</b>"))
+        self.chk_model_loads = QCheckBox("Show loads")
+        self.chk_model_loads.setChecked(True)
+        self.chk_model_grid = QCheckBox("Grid")
+        self.chk_model_grid.setChecked(True)
+        self.chk_model_bands = QCheckBox("Load bands")
+        self.chk_model_bands.setChecked(True)
+        self.chk_model_loads.stateChanged.connect(self._draw_model)
+        self.chk_model_grid.stateChanged.connect(self._draw_model)
+        self.chk_model_bands.stateChanged.connect(self._draw_model)
+        row.addWidget(self.chk_model_loads)
+        row.addWidget(self.chk_model_grid)
+        row.addWidget(self.chk_model_bands)
+        row.addStretch()
+        row.addWidget(QPushButton("Save PNG", clicked=self.save_model_png))
+        l.addLayout(row)
+
+        # Fixed toolbar
+        self.model_toolbar_host = QWidget()
+        self.model_toolbar_layout = QVBoxLayout(self.model_toolbar_host)
+        self.model_toolbar_layout.setContentsMargins(0, 0, 0, 0)
+        self.model_toolbar_layout.setSpacing(0)
+        l.addWidget(self.model_toolbar_host)
+
+        # Scrollable canvas
+        self.model_scroll = QScrollArea()
+        self.model_scroll.setWidgetResizable(True)
+        self.model_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.model_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.model_inner = QWidget()
+        self.model_layout = QVBoxLayout(self.model_inner)
+        self.model_layout.setContentsMargins(0, 0, 0, 0)
+        self.model_scroll.setWidget(self.model_inner)
+        l.addWidget(self.model_scroll, stretch=1)
+
+        self.model_fig = None
+
+    def _populate(self):
+        self.lbl_nodes.setText(str(len(self.model["nodes"])))
+        self.lbl_mem.setText(str(len(self.model["members"])))
+        self.lbl_cases.setText(str(len(self.model["load_cases"])))
+        self.lbl_combos.setText(str(len(self.model["load_combinations"])))
+
+        self.case_tree.clear()
+        cr = QTreeWidgetItem(self.case_tree, ["LOAD CASES"])
+        cr.setExpanded(True)
+        for i, (cid, c) in enumerate(self.model["load_cases"].items(), 1):
+            it = QTreeWidgetItem(cr, [f"Load Case {i} – {c.name}"])
+            it.setData(0, Qt.ItemDataRole.UserRole, ("case", cid))
+        co = QTreeWidgetItem(self.case_tree, ["LOAD COMBINATIONS"])
+        co.setExpanded(True)
+        for i, (cid, c) in enumerate(self.model["load_combinations"].items(), 1):
+            it = QTreeWidgetItem(co, [f"{c.design_method} {i} – {c.name}"])
+            it.setData(0, Qt.ItemDataRole.UserRole, ("combo", cid))
+        if cr.childCount():
+            self.case_tree.setCurrentItem(cr.child(0))
+
+        self._refresh_tables()
+
+        self.combo_tree.clear()
+        for i, (cid, c) in enumerate(self.model["load_combinations"].items(), 1):
+            it = QTreeWidgetItem([str(i), c.design_method, c.name])
+            it.setData(0, Qt.ItemDataRole.UserRole, cid)
+            self.combo_tree.addTopLevelItem(it)
+
+        self._draw_model()
+
+    def _fv(self, kN, kind="loads"):
+        return f"{kN * UNITS[self.units]['F']:.{self.prec[kind]}f}"
+
+    def _fmt(self, text):
+        return convert_text(text, self.units, self.prec)
+
+    def _refresh_tables(self):
+        u = UNITS[self.units]
+        d = f"{6 * u['L']:.{self.prec['lengths']}f} {u['l']}"
+        self.lbl_info.setText(
+            f"{d} × {d} × {d} space frame\nNSCP 2015 combinations\nThermal loads kept separate")
+        self.val_tree.setHeaderLabels(["Case / Combo", "Category", f"Total [{u['f']}]"])
+        self.val_tree.clear()
+        self.val_detail.clear()
+        for cid, c in self.model["load_cases"].items():
+            if c.category == "Temperature":
+                tot = f"{self._fv(0.0)} (thermal)"
+            else:
+                tot = self._fv(self.solver.calculate_load_case_total(c, self.model)["total_kN"])
+            it = QTreeWidgetItem([c.name, c.category, tot])
+            it.setData(0, Qt.ItemDataRole.UserRole, ("case", cid))
+            self.val_tree.addTopLevelItem(it)
+        for cid, c in self.model["load_combinations"].items():
+            r = self.solver.assemble_combination_load_vector(c, self.model)
+            tot = self._fv(r["total_kN"]) + (" (T sep)" if r.get("thermal_components") else "")
+            it = QTreeWidgetItem([c.name, c.design_method, tot])
+            it.setData(0, Qt.ItemDataRole.UserRole, ("combo", cid))
+            self.val_tree.addTopLevelItem(it)
+
+    def _apply_font_to_figure(self, fig):
+        if fig is None:
+            return
+        try:
+            for ax in fig.get_axes():
+                title = ax.get_title()
+                if title:
+                    ax.set_title(title, fontname=self.font_family, color=self._fg(),
+                                 fontsize=13, fontweight="bold")
+                ax.xaxis.label.set_fontname(self.font_family)
+                ax.yaxis.label.set_fontname(self.font_family)
+                if hasattr(ax, "zaxis"):
+                    ax.zaxis.label.set_fontname(self.font_family)
+                ax.xaxis.label.set_color(self._fg())
+                ax.yaxis.label.set_color(self._fg())
+                if hasattr(ax, "zaxis"):
+                    ax.zaxis.label.set_color(self._fg())
+        except Exception:
+            pass
+
+    def _on_case(self):
+        items = self.case_tree.selectedItems()
+        if not items:
+            return
+        data = items[0].data(0, Qt.ItemDataRole.UserRole)
+        if not data:
+            return
+        self.current_selection = data
+        kind, key = data
+
+        show_loads = self.chk_loads.isChecked()
+        g = self.chk_grid.isChecked()
+        b = self.chk_bands.isChecked()
+
+        try:
+            if show_loads:
+                if kind == "case":
+                    case = self.model["load_cases"][key]
+                    fig = self.solver.plot_load_case(
+                        self.model, key, show_grid=g, show_load_bands=b
+                    )
+                    tot = self.solver.calculate_load_case_total(case, self.model)["total_kN"]
+                    self.case_summary.setText(f"{case.category} | {self._fv(tot)} {UNITS[self.units]['f']}")
+                else:
+                    combo = self.model["load_combinations"][key]
+                    fig = self.solver.render_combination_figure(
+                        self.model, key, show_grid=g, show_load_bands=b
+                    )
+                    self.case_summary.setText(f"{combo.design_method} | T kept separate")
+            else:
+                fig = self._make_pure_geometry(g)
+                self.case_summary.setText("Loads hidden")
+        except Exception as e:
+            self.case_summary.setText(str(e))
+            return
+
+        self._apply_font_to_figure(fig)
+        self._set_plot(fig)
+        self._draw_model()
+
+    def _make_pure_geometry(self, show_grid=True):
+        fig = plt.figure(figsize=(10.5, 8))
+        ax = fig.add_subplot(111, projection="3d")
+        ax.computed_zorder = False
+
+        label_specs = []
+        for member in self.model["members"]:
+            start = self.solver._plot_coordinates(
+                self.solver._node_coordinates(self.model, member["start_node"]))
+            end = self.solver._plot_coordinates(
+                self.solver._node_coordinates(self.model, member["end_node"]))
+            ax.plot((start[0], end[0]), (start[1], end[1]), (start[2], end[2]),
+                    color=self.member_color, linewidth=2.1, gid="member")
+            mid = tuple((start[i] + end[i]) / 2 for i in range(3))
+            label_specs.append((member["name"], mid, "#16478f", "bold", "member", (start, end)))
+
+        for node in self.model["nodes"]:
+            point = self.solver._plot_coordinates((node["x_m"], node["y_m"], node["z_m"]))
+            ax.scatter(*point, color=self.node_color, s=45, depthshade=False, gid="node")
+            label_specs.append((f"N{node['id']}", point, "#8f3439", "bold", "node", None))
+
+        for node_id in sorted(getattr(self.solver, "BOTTOM_NODES", [])):
+            ax.scatter(*self.solver._plot_coordinates(
+                self.solver._node_coordinates(self.model, node_id)),
+                marker="^", color="#263442", s=90, depthshade=False, gid="support")
+
+        diaphragm = self.model.get("diaphragm")
+        if diaphragm:
+            for node_id in (diaphragm.master_node, *diaphragm.constrained_nodes):
+                ax.scatter(*self.solver._plot_coordinates(
+                    self.solver._node_coordinates(self.model, node_id)),
+                    marker="s", facecolors="none", edgecolors="#2166f3", s=130, linewidths=1.5, gid="diaphragm")
+
+        ax.set_xlabel("X (m)")
+        ax.set_ylabel("Z (m)")
+        ax.set_zlabel("Y (m) - vertical")
+
+        ax.set_xlim(-1.0, 7.0)
+        ax.set_ylim(-1.0, 7.0)
+        ax.set_zlim(-1.0, 7.0)
+
+        ax.xaxis.set_major_locator(MultipleLocator(1))
+        ax.yaxis.set_major_locator(MultipleLocator(1))
+        ax.zaxis.set_major_locator(MultipleLocator(1))
+
+        ax.xaxis.pane.set_facecolor((0.95, 0.95, 0.95, 0.3))
+        ax.yaxis.pane.set_facecolor((0.95, 0.95, 0.95, 0.3))
+        ax.zaxis.pane.set_facecolor((0.95, 0.95, 0.95, 0.3))
+        ax.xaxis.pane.set_edgecolor("#CCCCCC")
+        ax.yaxis.pane.set_edgecolor("#CCCCCC")
+        ax.zaxis.pane.set_edgecolor("#CCCCCC")
+
+        ax.set_box_aspect((1, 1, 1))
+        self._apply_view(ax)
+
+        ax.set_title("6 m × 6 m × 6 m frame | drag to rotate",
+                     fontname=self.font_family, color=self._fg(),
+                     fontsize=13, fontweight="bold")
+
+        if show_grid:
+            ax.grid(True, linestyle="-", linewidth=0.3, alpha=0.4, color="#AAAAAA")
+        else:
+            ax.grid(False)
+
+        fig.canvas.draw()
+        try:
+            self.solver._place_projected_labels(ax, label_specs)
+        except Exception:
+            pass
+        return fig
+
+    def _set_plot(self, fig):
+        # Clear old toolbar
+        while self.plot_toolbar_layout.count():
+            w = self.plot_toolbar_layout.takeAt(0).widget()
+            if w:
+                w.deleteLater()
+
+        # Clear old canvas
+        while self.plot_layout.count():
+            w = self.plot_layout.takeAt(0).widget()
+            if w:
+                w.deleteLater()
+
+        if self.current_fig:
+            plt.close(self.current_fig)
+        self.current_fig = fig
+
+        fig.set_size_inches(10.5, 8)
+        fig.subplots_adjust(top=0.90, bottom=0.08, left=0.05, right=0.95)
+        self._finalize(fig)
+
+        canvas = FigureCanvasQTAgg(fig)
+        canvas.setMinimumSize(QSize(850, 650))
+
+        toolbar = NavigationToolbar2QT(canvas, self)
+
+        # Toolbar stays fixed above the scroll area
+        self.plot_toolbar_layout.addWidget(toolbar)
+        # Canvas goes into the scrollable area
+        self.plot_layout.addWidget(canvas)
+
+    def _on_val(self):
+        items = self.val_tree.selectedItems()
+        if not items:
+            return
+        data = items[0].data(0, Qt.ItemDataRole.UserRole)
+        if not data:
+            return
+        kind, key = data
+        self.val_detail.clear()
+        if kind == "case":
+            case = self.model["load_cases"][key]
+            self.val_detail.append(self._fmt(self.audit_sections.get(5, "")) + "\n")
+            if key != "TEMPERATURE":
+                try:
+                    self.val_detail.append(
+                        self._fmt(self.solver.validate_load_case(case, self.model)["summary"]))
+                except Exception:
+                    pass
+        else:
+            combo = self.model["load_combinations"][key]
+            r = self.solver.assemble_combination_load_vector(combo, self.model)
+            self.val_detail.append(f"{combo.name}\n")
+            for cid, f in combo.factors.items():
+                self.val_detail.append(f"{f:g} × {self.model['load_cases'][cid].name}")
+            self.val_detail.append(f"\nTotal: {self._fv(r['total_kN'])} {UNITS[self.units]['f']}")
+
+    def _on_combo(self):
+        items = self.combo_tree.selectedItems()
+        if not items:
+            return
+        cid = items[0].data(0, Qt.ItemDataRole.UserRole)
+        if not cid:
+            return
+        combo = self.model["load_combinations"][cid]
+        r = self.solver.assemble_combination_load_vector(combo, self.model)
+        self.combo_detail.clear()
+        self.combo_detail.append(f"{combo.name} [{combo.design_method}]\n")
+        for cid2, f in combo.factors.items():
+            self.combo_detail.append(f"{f:g} × {self.model['load_cases'][cid2].name}")
+        self.combo_detail.append(f"\nTotal: {self._fv(r['total_kN'])} {UNITS[self.units]['f']}")
+
+    def _draw_model(self):
+        show_loads = self.chk_model_loads.isChecked()
+        show_grid = self.chk_model_grid.isChecked()
+        show_bands = self.chk_model_bands.isChecked()
+
+        if show_loads and self.current_selection:
+            kind, key = self.current_selection
+            try:
+                if kind == "case":
+                    fig = self.solver.plot_load_case(
+                        self.model, key, show_grid=show_grid, show_load_bands=show_bands)
+                else:
+                    fig = self.solver.render_combination_figure(
+                        self.model, key, show_grid=show_grid, show_load_bands=show_bands)
+                self._apply_font_to_figure(fig)
+                self._set_model_fig(fig)
+                return
+            except Exception:
+                pass
+
+        fig = self._make_pure_geometry(show_grid)
+        self._set_model_fig(fig)
+
+    def _set_model_fig(self, fig):
+        # Clear old toolbar
+        while self.model_toolbar_layout.count():
+            w = self.model_toolbar_layout.takeAt(0).widget()
+            if w:
+                w.deleteLater()
+
+        # Clear old canvas
+        while self.model_layout.count():
+            w = self.model_layout.takeAt(0).widget()
+            if w:
+                w.deleteLater()
+
+        if self.model_fig:
+            plt.close(self.model_fig)
+        self.model_fig = fig
+
+        fig.set_size_inches(10.5, 8)
+        fig.subplots_adjust(top=0.90, bottom=0.08, left=0.05, right=0.95)
+        self._finalize(fig)
+
+        canvas = FigureCanvasQTAgg(fig)
+        canvas.setMinimumSize(QSize(850, 650))
+
+        toolbar = NavigationToolbar2QT(canvas, self)
+
+        # Toolbar stays fixed
+        self.model_toolbar_layout.addWidget(toolbar)
+        # Canvas is scrollable
+        self.model_layout.addWidget(canvas)
+
+    # ------------------------------------------------------------------
+    # Layers, views, theme, units, precision
+    # ------------------------------------------------------------------
+    def _apply_view(self, ax):
+        elev, azim, proj = VIEWS[self.view]
+        try:
+            ax.view_init(elev=elev, azim=azim)
+            ax.set_proj_type(proj)
+        except Exception:
+            pass
+
+    def _ctx(self):
+        nodes = set()
+        for n in self.model["nodes"]:
+            c = self.solver._plot_coordinates((n["x_m"], n["y_m"], n["z_m"]))
+            nodes.add(tuple(round(float(v), 6) for v in c))
+        return (nodes, {f"N{n['id']}" for n in self.model["nodes"]},
+                {m["name"] for m in self.model["members"]})
+
+    @staticmethod
+    def _layer_of(a, ctx):
+        """Which layer an artist belongs to (nodes/members/supports/diaphragm) or None."""
+        nodes, node_lbl, mem_lbl = ctx
+        k = GID_LAYER.get(a.get_gid())
+        if k:
+            return k
+        pt = lambda x, y, z: (round(float(x), 6), round(float(y), 6), round(float(z), 6))
+        try:
+            if isinstance(a, Text):
+                t = a.get_text().strip()
+                return "nodes" if t in node_lbl else "members" if t in mem_lbl else None
+            if isinstance(a, Line3D):
+                x, y, z = a.get_data_3d()
+                if len(x) == 2 and all(pt(x[i], y[i], z[i]) in nodes for i in (0, 1)):
+                    return "members"
+            elif isinstance(a, Line3DCollection):
+                segs = getattr(a, "_segments3d", [])
+                if len(segs) and all(pt(*sg[i][:3]) in nodes for sg in segs for i in (0, -1)):
+                    return "members"
+            elif isinstance(a, Path3DCollection):
+                fc = a.get_facecolor()
+                if len(fc) == 0 or fc[0][3] == 0:
+                    return "diaphragm"              # hollow squares
+                paths = a.get_paths()
+                nv = len(paths[0].vertices) if paths else 99
+                return "supports" if nv <= 4 else "nodes" if nv > 5 else None
+        except Exception:
+            pass
+        return None
+
+    def _apply_layers(self, fig):
+        ctx = self._ctx()
+        for a in fig.findobj():
+            k = self._layer_of(a, ctx)
+            if k:
+                a.set_visible(self.layer_acts[k].isChecked())
+
+    def _recolor(self, fig):
+        """Apply custom member / node / load colors to solver-drawn figures (only when changed from default)."""
+        want_m = self.member_color != DEFAULT_MEMBER_COLOR
+        want_n = self.node_color != DEFAULT_NODE_COLOR
+        lc = None
+        sel = self.current_selection
+        if sel and sel[0] == "case":
+            cat = self.model["load_cases"][sel[1]].category
+            if self.load_colors.get(cat) and self.load_colors[cat].lower() != DEFAULT_LOAD_COLORS[cat].lower():
+                lc = self.load_colors[cat]
+        if not (want_m or want_n or lc):
+            return
+        ctx, cmap = self._ctx(), {}
+
+        def old_color(a):
+            try:
+                if isinstance(a, Line3D):
+                    return to_hex(a.get_color())
+                for arr in (getattr(a, "_facecolor3d", a.get_facecolor()), getattr(a, "_edgecolor3d", a.get_edgecolor())):
+                    if len(arr):
+                        return to_hex(arr[0])
+            except Exception:
+                pass
+            return None
+
+        def paint(a, new):
+            old = old_color(a)
+            if old:
+                cmap[old] = new
+            if isinstance(a, Line3D):
+                a.set_color(new)
+            elif isinstance(a, Line3DCollection):
+                a.set_color(new)
+            else:
+                fc = getattr(a, "_facecolor3d", a.get_facecolor())
+                ec = getattr(a, "_edgecolor3d", a.get_edgecolor())
+                if len(fc):
+                    a.set_facecolor(to_rgba(new, fc[0][3]))
+                if len(ec):
+                    a.set_edgecolor(to_rgba(new, ec[0][3]))
+
+        for ax in fig.axes:
+            for a in list(ax.lines) + list(ax.collections):
+                try:
+                    k = self._layer_of(a, ctx)
+                    if k == "members" and want_m:
+                        paint(a, self.member_color)
+                    elif k == "nodes" and want_n:
+                        paint(a, self.node_color)
+                    elif k is None and lc:
+                        paint(a, lc)
+                except Exception:
+                    pass
+        for leg in [ax.get_legend() for ax in fig.axes] + list(fig.legends):
+            for h in (getattr(leg, "legend_handles", []) if leg else []):
+                try:
+                    if hasattr(h, "get_color") and to_hex(h.get_color()) in cmap:
+                        h.set_color(cmap[to_hex(h.get_color())])
+                    elif hasattr(h, "get_facecolor") and to_hex(h.get_facecolor()) in cmap:
+                        h.set_facecolor(to_rgba(cmap[to_hex(h.get_facecolor())], h.get_alpha() or 1))
+                except Exception:
+                    pass
+
+    def _finalize(self, fig):
+        """Apply view preset, theme, units/precision and layer visibility to a fresh figure."""
+        u, t, fg = UNITS[self.units], THEMES[self.theme], self._fg()
+        dark = self.theme == "dark"
+        fig.set_facecolor(t["plot"])
+        fmt = FuncFormatter(lambda v, _: f"{v * u['L']:.{self.prec['lengths']}f}")
+        for ax in fig.axes:
+            ax.set_facecolor(t["plot"])
+            if hasattr(ax, "zaxis"):
+                self._apply_view(ax)
+                for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+                    axis.set_major_formatter(fmt)
+                    axis.pane.set_facecolor(t["pane"])
+                    axis.pane.set_edgecolor(t["edge"])
+                    axis.label.set_text(axis.label.get_text().replace("(m)", f"({u['l']})"))
+                    try:
+                        axis._axinfo["grid"]["color"] = t["grid"]
+                    except Exception:
+                        pass
+            for name in ("x", "y", "z"):
+                try:
+                    ax.tick_params(axis=name, colors=fg)
+                except Exception:
+                    pass
+        self._recolor(fig)
+        for a in fig.findobj(Text):
+            s = a.get_text()
+            if s:
+                new = convert_text(s, self.units, self.prec)
+                if new != s:
+                    a.set_text(new)
+            a.set_fontfamily(self.font_family)
+            if dark:
+                try:
+                    lum = _lum(a.get_color())
+                    if lum < 0.2:
+                        a.set_color(t["fg"])
+                    elif lum < 0.55:
+                        a.set_color(tuple(c + (1 - c) * 0.65 for c in to_rgb(a.get_color())))
+                    bp = a.get_bbox_patch()
+                    if bp is not None:            # boxed labels: dark box, light text
+                        bp.set_facecolor(t["card"])
+                        bp.set_edgecolor(t["border"])
+                except Exception:
+                    pass
+        for leg in [ax.get_legend() for ax in fig.axes] + list(fig.legends):
+            if leg is None:
+                continue
+            fr = leg.get_frame()
+            fr.set_facecolor(t["card"])
+            fr.set_edgecolor(t["border"])
+            fr.set_alpha(0.95)
+            for tx in leg.get_texts():
+                tx.set_color(fg)
+                tx.set_fontsize(9)
+        self._apply_layers(fig)
+
+    def _on_layers(self, *_):
+        for fig in (getattr(self, "current_fig", None), getattr(self, "model_fig", None)):
+            if fig is not None:
+                self._apply_layers(fig)
+                fig.canvas.draw_idle()
+
+    def set_view(self, name):
+        self.view = name
+        self._refresh_views()
+
+    def set_dark(self, on):
+        self.theme = "dark" if on else "light"
+        self.settings.setValue("Theme", self.theme)
+        self._apply_theme(refresh=True)
+
+    def set_units(self, name):
+        self.units = name
+        self.settings.setValue("Units", name)
+        self._refresh_tables()
+        self._refresh_views()
+
+    def open_precision(self):
+        d = QDialog(self)
+        d.setWindowTitle("Display Precision")
+        form = QFormLayout(d)
+        spins = {}
+        for k in DEFAULT_PREC:
+            sp = QSpinBox()
+            sp.setRange(0, 6)
+            sp.setValue(self.prec[k])
+            spins[k] = sp
+            form.addRow(f"{k.capitalize()} (decimals):", sp)
+        box = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        box.accepted.connect(d.accept)
+        box.rejected.connect(d.reject)
+        form.addRow(box)
+        if d.exec():
+            self.prec = {k: sp.value() for k, sp in spins.items()}
+            for k, v in self.prec.items():
+                self.settings.setValue(f"Precision/{k}", v)
+            self._refresh_tables()
+            self._refresh_views()
+
+    # ------------------------------------------------------------------
+    # Settings helpers
+    # ------------------------------------------------------------------
+    def open_colors(self):
+        dlg = LoadColorDialog(self.load_colors, self)
+        if dlg.exec():
+            self.load_colors = dlg.get_colors()
+            for k, v in self.load_colors.items():
+                self.settings.setValue(f"LoadColors/{k}", v)
+            self._refresh_views()
+
+    def open_member_color(self):
+        c = QColorDialog.getColor(QColor(self.member_color), self, "Member Color")
+        if c.isValid():
+            self.member_color = c.name()
+            self.settings.setValue("MemberColor", self.member_color)
+            self._refresh_views()
+
+    def open_node_color(self):
+        c = QColorDialog.getColor(QColor(self.node_color), self, "Node Color")
+        if c.isValid():
+            self.node_color = c.name()
+            self.settings.setValue("NodeColor", self.node_color)
+            self._refresh_views()
+
+    def open_font_style(self):
+        fonts = ["Segoe UI", "Arial", "Calibri", "Consolas", "Courier New",
+                 "DejaVu Sans", "Helvetica", "Times New Roman", "Verdana"]
+        current = self.font_family if self.font_family in fonts else "Segoe UI"
+        font, ok = QInputDialog.getItem(
+            self, "Font Style", "Select font family for titles & labels:",
+            fonts, fonts.index(current) if current in fonts else 0, False
+        )
+        if ok and font:
+            self.font_family = font
+            self.settings.setValue("FontFamily", self.font_family)
+            self._refresh_views()
+
+    def open_font_color(self):
+        c = QColorDialog.getColor(QColor(self.font_color), self, "Font Color")
+        if c.isValid():
+            self.font_color = c.name()
+            self.settings.setValue("FontColor", self.font_color)
+            self._refresh_views()
+
+    def save_changes(self):
+        self.settings.sync()
+        QMessageBox.information(self, "Save Changes",
+                                "All settings (colors & fonts) have been saved.")
+
+    def restore_defaults(self):
+        reply = QMessageBox.question(
+            self, "Restore Defaults",
+            "Reset all colors and fonts to the original values?\n\n"
+            "• Load Colors\n• Member Color\n• Node Color\n"
+            "• Font Style\n• Font Color",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        self.load_colors  = DEFAULT_LOAD_COLORS.copy()
+        self.member_color = DEFAULT_MEMBER_COLOR
+        self.node_color   = DEFAULT_NODE_COLOR
+        self.font_family  = DEFAULT_FONT_FAMILY
+        self.font_color   = DEFAULT_FONT_COLOR
+
+        for k, v in self.load_colors.items():
+            self.settings.setValue(f"LoadColors/{k}", v)
+        self.settings.setValue("MemberColor", self.member_color)
+        self.settings.setValue("NodeColor",   self.node_color)
+        self.settings.setValue("FontFamily",  self.font_family)
+        self.settings.setValue("FontColor",   self.font_color)
+        self.settings.sync()
+
+        self._refresh_views()
+        QMessageBox.information(self, "Restore Defaults",
+                                "All colors and fonts have been restored to the original values.")
+
+    def _refresh_views(self):
+        if hasattr(self, "case_tree") and self.case_tree.selectedItems():
+            self._on_case()      # also redraws the Model tab
+        else:
+            self._draw_model()
+
+    def show_audit(self):
+        d = QDialog(self)
+        d.setWindowTitle("Audit Report")
+        d.resize(900, 700)
+        t = QTextEdit(readOnly=True)
+        t.setFont(QFont("Consolas", 9))
+        t.setPlainText(self._fmt(self.audit_report_text))
+        QVBoxLayout(d).addWidget(t)
+        d.exec()
+
+    def save_model_png(self):
+        if not self.model_fig:
+            return
+        path, _ = QFileDialog.getSaveFileName(self, "Save PNG", "", "PNG (*.png)")
+        if path:
+            self.model_fig.savefig(path, dpi=180, facecolor=self.model_fig.get_facecolor())
+
+    def export_deliverables(self):
+        folder = QFileDialog.getExistingDirectory(self, "Export folder")
+        if not folder:
+            return
+        out = Path(folder)
+        try:
+            self.solver.validate_model()
+            self.solver.create_structural_diagram(out / "cube_6m_structural_diagram_rev3.png")
+            self.solver.create_workbook(
+                out / "cube_6m_structure_rev3.xlsx",
+                out / "cube_6m_structural_diagram_rev3.png")
+            for i, cid in enumerate(self.model["load_cases"], 1):
+                f = self.solver.plot_load_case(self.model, cid)
+                f.savefig(out / f"rev3_load_case_{i}.png", dpi=180, facecolor="white")
+                plt.close(f)
+            for num, cid in self.solver.REPRESENTATIVE_COMBINATION_EXPORTS:
+                f = self.solver.render_combination_figure(self.model, cid)
+                f.savefig(out / f"rev3_combination_{num}.png", dpi=180, facecolor="white")
+                plt.close(f)
+            txt = self.solver.build_verification_report(self.model)
+            (out / "rev3_verification_report.txt").write_text(txt, encoding="utf-8")
+            QMessageBox.information(self, "Done", f"Exported to:\n{out}")
+        except Exception as e:
+            QMessageBox.critical(self, "Error", str(e))
+
+
+def main():
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    w = Rev3SolverApp()
+    w.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
