@@ -1,0 +1,4 @@
+STUDENT: SUMABONG, JHASTINE MECOT
+GITHUB FOLDER: sumabong-jhastinemecot
+SECTION: BSCE - 3H
+COURSE: Numerical Methods
